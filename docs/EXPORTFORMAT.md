@@ -87,7 +87,7 @@ KCSB1.<Daten>.<Prüfsumme>
 | `essen` | Freitext, leer wenn nichts eingetragen |
 | `siege`, `tore`, `vorlagen` | Gab es am Abend Fußball (eine Fußball-Wertung oder ein Tor bzw. eine Vorlage), dann Zahlen für alle Anwesenden, auch `0`. Sonst `null`. So bekommen Abwesende in der Kasse richtig den kleinsten Wert der Anwesenden. |
 | `*_sicher` | immer `true` |
-| `zeilen` | fertige Schnaps-Runden in zeitlicher Reihenfolge. Gestrichene Runden fehlen, `durchgestrichen` ist also immer `false`. |
+| `zeilen` | fertige Schnaps-Runden in zeitlicher Reihenfolge. Gelöschte Runden fehlen. `durchgestrichen` ist `true`, wenn die Runde in der App als bestellt abgehakt ist. Wie auf dem Papier heißt das nur „erledigt“; die Runde zählt in der Kasse mit (dort `SPEC.md` Abschnitt 11). |
 | `hinweise` | leer |
 
 **Nicht im Export:** die angefangene Schnaps-Runde (verfällt), wer die erste 5 geworfen hat, Uhrzeiten und einzelne Einträge, entfernte Einträge, Abwesende. Die Rechnung kennt die App nicht.

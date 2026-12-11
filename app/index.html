@@ -135,6 +135,17 @@ p{margin:0}
 .vz{min-height:52px;border-radius:12px;background:var(--flaeche2);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:500;width:100%}
 .vz:disabled{background:var(--flaeche)}
 .vz .pr{flex:none}
+/* Schnaps-Runden: Haken = bestellt (auf Papier durchgestrichen, zählt mit) */
+.rz{display:flex;gap:6px}
+.rz .vz{flex:1}
+.rz.best .vz{color:var(--leise)}
+.rz.best .vz b{text-decoration:line-through}
+.haken{width:52px;flex:none;border-radius:12px;border:1px solid var(--kachel-rand);display:grid;place-items:center;color:var(--leise)}
+.haken[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#161313}
+.haken:disabled{border-color:transparent}
+.offen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:8px}
+.offen span{font-weight:600}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--rot);color:#fff;font-size:13px}
 .gefahr{margin-top:20px;padding-top:12px;border-top:1px solid var(--linie)}
 .rosatext{color:var(--rosa)}
 
@@ -252,6 +263,7 @@ let speicherFehler=false,wl=null;
 // Clubregel: Bei diesen Vergehen zahlt der Werfer nicht, sondern alle anderen Anwesenden je einen Strich
 const ANDERE_ZAHLEN=['Alle 9','Kranz Hand'];
 const prText=v=>eur(preis[v])+(ANDERE_ZAHLEN.includes(v)?' · alle anderen':'');
+const HAKEN='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MINUS='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -341,7 +353,10 @@ function kopf(){return '<header class="kopf"><div class="marke"><b>KCSB</b><span
   '<div class="seg2">'+[['zettel','Zettel'],['kacheln','Kacheln']].map(([v,l])=>'<button data-a="tview" data-v="'+v+'" aria-pressed="'+(S.tview===v)+'">'+l+'</button>').join('')+'</div>'+
   (S.closed?'':'<button class="btn '+(S.korr?'rot':'ghost')+'" data-a="korr" aria-pressed="'+S.korr+'">Korrigieren</button>'):'')+'<button class="btn ghost" data-a="menu">Menü</button></header>'}
 function banner(){return (speicherFehler?'<div class="banner" role="alert"><span><b>Speichern fehlgeschlagen</b><small>Einträge gehen beim Schließen der App verloren. Bitte zusätzlich auf Papier notieren.</small></span></div>':'')+(S.closed?'<div class="banner" role="status"><span><b>Abend abgeschlossen</b><small>Änderungen sind gesperrt.</small></span><button class="btn" data-a="ergebnis">Ergebnis</button><button class="btn ghost" data-a="auf">Wieder öffnen</button></div>':'')}
-function nav(){return '<nav class="nav" aria-label="Bereiche">'+[['strafen','Strafen'],['schnaps','Schnaps'],['zettel','Zettel']].map(([v,l])=>'<button data-a="view" data-v="'+v+'"'+(S.view===v?' aria-current="page"':'')+'>'+l+'</button>').join('')+'</nav>'}
+function nav(){
+  const k=S.closed?0:S.runden.filter(r=>!r.bestellt).length;
+  return '<nav class="nav" aria-label="Bereiche">'+[['strafen','Strafen'],['schnaps','Schnaps'],['zettel','Zettel']].map(([v,l])=>'<button data-a="view" data-v="'+v+'"'+(S.view===v?' aria-current="page"':'')+'>'+l+(v==='schnaps'&&k?'<span class="badge">'+k+'</span><span class="sr"> nicht bestellt</span>':'')+'</button>').join('')+'</nav>';
+}
 function aktionen(){return '<div class="akt">'+(S.fb?'':'<button class="btn gruen" data-a="fbstart">Fußball starten</button>')+'<button class="btn rot" data-a="ende">Spielende</button></div>'}
 function toastHtml(){return '<div class="toast" role="status"><span>'+esc(S.toast.txt)+'</span>'+(S.toast.undo?'<button data-a="toastundo">Rückgängig</button>':'')+'</div>'}
 
@@ -374,11 +389,13 @@ function rail(){
   return h+rundenListe();
 }
 function rundenListe(){
-  const fertig=[...S.runden].reverse();
+  const fertig=[...S.runden].reverse(),offen=S.runden.filter(r=>!r.bestellt);
   let h='<h3>Fertige Runden</h3>';
   if(!fertig.length)return h+'<p class="leer-s">Noch keine fertige Runde. Drei Fünfen ergeben eine Runde.</p>';
-  h+='<div class="liste">'+fertig.map((x,i)=>'<button class="vz" data-a="runde" data-id="'+x.id+'"'+(S.closed?' disabled':'')+'><span><b>'+esc(x.drink||'Getränk nachtragen')+'</b><br><span class="pr">'+esc(x.zahlt)+' zahlt · '+esc(x.trinkt)+' trinkt</span></span><span class="pr">'+x.t+'</span></button>').join('')+'</div>';
-  return h+(S.closed?'':'<p class="hinweis">Fertige Runden bleiben, wie sie sind. Antippen, um das Getränk zu ändern oder eine Runde zu streichen.</p>');
+  if(offen.length&&!S.closed)h+='<div class="offen"><span>Offen: '+esc(zaehlen(offen.map(r=>r.drink||'ohne Getränk')).map(([d,k])=>k+'× '+d).join(', '))+'</span><button class="btn" data-a="allebestellt">Alle bestellt</button></div>';
+  h+='<div class="liste">'+fertig.map(x=>'<div class="rz'+(x.bestellt?' best':'')+'"><button class="vz" data-a="runde" data-id="'+x.id+'"'+(S.closed?' disabled':'')+'><span><b>'+esc(x.drink||'Getränk nachtragen')+'</b><br><span class="pr">'+esc(x.zahlt)+' zahlt · '+esc(x.trinkt)+' trinkt'+(x.bestellt?' · bestellt':'')+'</span></span><span class="pr">'+x.t+'</span></button>'+
+    '<button class="haken" data-a="bestellt" data-id="'+x.id+'" aria-pressed="'+!!x.bestellt+'" aria-label="'+esc((x.drink||'Runde')+' von '+x.t)+' bestellt"'+(S.closed?' disabled':'')+'>'+HAKEN+'</button></div>').join('')+'</div>';
+  return h+(S.closed?'':'<p class="hinweis">Haken heißt bestellt; die Runde bleibt für die Abrechnung erhalten. Runde antippen, um das Getränk zu ändern oder sie zu löschen.</p>');
 }
 // t: Zellen sind antippbar (Tablet quer), sonst nur Anzeige (Handy)
 function vZettel(t){
@@ -474,7 +491,7 @@ function overlay(){
   if(o.k==='runde'){
     const x=S.runden.find(r=>r.id===o.id);if(!x)return '';
     return rahmen('Schnaps-Runde '+x.t,'<p>'+esc(x.zahlt)+' zahlt, '+esc(x.trinkt)+' trinkt.</p>'+drinkWahl(String(x.id),x.drink),
-      zwei('<button class="btn ghost" data-a="rundeweg" data-id="'+x.id+'">Runde streichen</button>','<button class="btn rot" data-a="ovzu">Fertig</button>'));
+      zwei('<button class="btn ghost" data-a="rundeweg" data-id="'+x.id+'">Runde löschen</button>','<button class="btn rot" data-a="ovzu">Fertig</button>'));
   }
   if(o.k==='sonder')return rahmen('Sonderbetrag für '+o.p,'<p class="leise">Jeder Tipp addiert.</p><div class="betrag" style="margin:8px 0 12px">'+eur(o.c)+'</div><div class="chips">'+SCHNELL.map(c=>'<button class="chip" data-a="plus" data-c="'+c+'">+ '+eur(c)+'</button>').join('')+'<button class="chip" data-a="null0">Auf 0</button></div>',
     zwei('<button class="btn ghost" data-a="ovzu">Abbrechen</button>','<button class="btn rot" data-a="sonderok"'+(o.c?'':' disabled')+'>'+(o.c?eur(o.c)+' buchen':'Betrag antippen')+'</button>'));
@@ -500,13 +517,14 @@ function overlay(){
   if(o.k==='essenEdit'){const g=[...new Set(Object.values(S.essen))];return rahmen('Essen: '+o.p,'<input id="gericht" value="'+esc(S.essen[o.p]||'')+'" maxlength="40" placeholder="Gericht" autocomplete="off" aria-label="Gericht">'+(g.length?'<h3>Schon bestellt</h3><div class="chips">'+g.map(x=>'<button class="chip" data-a="gericht" data-g="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>':''),
     zwei('<button class="btn ghost" data-a="essen">Zurück</button>','<button class="btn rot" data-a="essenok">Speichern</button>'))}
   if(o.k==='ab'){
-    const fehlt=ps.filter(p=>!S.essen[p]),r=S.runde,ang=(r.drink?1:0)+(r.zahlt?1:0),ohne=S.runden.filter(x=>!x.drink).length;
+    const fehlt=ps.filter(p=>!S.essen[p]),r=S.runde,ang=(r.drink?1:0)+(r.zahlt?1:0),ohne=S.runden.filter(x=>!x.drink).length,nb=S.runden.filter(x=>!x.bestellt).length;
     let h='<h3>Lückenprüfung</h3><ul class="pruef">';
     if(fehlt.length)h+='<li class="warn"><span>Essen fehlt bei '+esc(fehlt.join(', '))+'</span><button class="btn" data-a="essen" data-from="ab">Eintragen</button></li>';
     if(ohne)h+='<li class="warn"><span>'+ohne+(ohne>1?' Schnaps-Runden':' Schnaps-Runde')+' ohne Getränk</span><button class="btn" data-a="zuschnaps">Ansehen</button></li>';
+    if(nb)h+='<li class="warn"><span>'+nb+(nb>1?' Schnaps-Runden':' Schnaps-Runde')+' noch nicht bestellt</span><button class="btn" data-a="zuschnaps">Ansehen</button></li>';
     if(S.fb)h+='<li class="warn"><span>Fußballspiel läuft noch</span><button class="btn" data-a="fbaus">Ohne Wertung beenden</button></li>';
     if(ang)h+='<li><span>Angefangene Schnaps-Runde ('+ang+' von 3 Fünfen) verfällt beim Abschluss</span></li>';
-    if(!fehlt.length&&!ohne&&!S.fb&&!ang)h+='<li class="ok"><span>Keine Lücken</span></li>';
+    if(!fehlt.length&&!ohne&&!nb&&!S.fb&&!ang)h+='<li class="ok"><span>Keine Lücken</span></li>';
     const ges=ps.reduce((a,p)=>a+summe(p),0);
     h+='</ul><h3>Strafen pro Person</h3><table class="summen">'+ps.map(p=>'<tr><td>'+esc(p)+'</td><td>'+eur(summe(p))+'</td></tr>').join('')+'<tr class="ges"><td>Gesamt</td><td>'+eur(ges)+'</td></tr></table>';
     return rahmen('Abend abschließen',h,'<div class="zwei weit-r"><button class="btn ghost" data-a="ovzu">Abbrechen</button><button class="btn rot" data-a="abok">Abschließen</button></div>');
@@ -546,7 +564,7 @@ function exportDaten(){
         geldbetraege:zaehlen(meine.filter(e=>e.type==='sonder').map(e=>e.c)).map(([c,anzahl])=>({betrag:betragText(+c),anzahl,sicher:true})),
         essen:S.essen[p]||'',essen_sicher:true,siege:fb('sieg'),tore:fb('tor'),vorlagen:fb('vorlage'),fussball_sicher:true};
     })},
-    schnapsliste:{hinweise:[],zeilen:S.runden.map(r=>({getraenk:r.drink,zahlt:r.zahlt,trinkt:r.trinkt,durchgestrichen:false,sicher:true}))}};
+    schnapsliste:{hinweise:[],zeilen:S.runden.map(r=>({getraenk:r.drink,zahlt:r.zahlt,trinkt:r.trinkt,durchgestrichen:!!r.bestellt,sicher:true}))}};
 }
 // KCSB1.<JSON, gzip, Base64url ohne =>.<erste 8 Hex-Zeichen von SHA-256 über den Daten-Teil>
 async function machCode(){
@@ -569,7 +587,7 @@ const tog=(s,p)=>{s.has(p)?s.delete(p):s.add(p)};
 const JA={
   buche:d=>buche(d.p,d.v),
   neu:()=>{if(!archivieren())return;const h=hist;S=leer();oeffneOv({k:'start',neu:true});hist=h},
-  rundeweg:d=>{const i=S.runden.findIndex(r=>r.id===d.id);if(i<0)return;const snap=schnapsSnap();S.runden.splice(i,1);toast('Schnaps-Runde gestrichen',[{typ:'schnaps',snap}])}
+  rundeweg:d=>{const i=S.runden.findIndex(r=>r.id===d.id);if(i<0)return;const snap=schnapsSnap();S.runden.splice(i,1);toast('Schnaps-Runde gelöscht',[{typ:'schnaps',snap}])}
 };
 const A={
   view:d=>{S.view=d.v},
@@ -619,7 +637,9 @@ const A={
     return A.drink({ziel:d.ziel,g});
   },
   runde:d=>{if(!S.closed)oeffneOv({k:'runde',id:+d.id})},
-  rundeweg:d=>oeffneOv({k:'confirm',titel:'Runde streichen?',text:'Die Runde verschwindet aus der Schnaps-Liste. Andere Runden bleiben, wie sie sind.',ok:'Runde streichen',aktion:'rundeweg',daten:{id:+d.id}}),
+  bestellt:d=>{const r=S.runden.find(x=>x.id===+d.id);if(!r||S.closed)return;const snap=schnapsSnap();r.bestellt=!r.bestellt;vib(20);toast((r.drink||'Runde')+' von '+r.t+(r.bestellt?' bestellt':' wieder offen'),[{typ:'schnaps',snap}])},
+  allebestellt:()=>{const o=S.runden.filter(r=>!r.bestellt);if(!o.length||S.closed)return;const snap=schnapsSnap();o.forEach(r=>{r.bestellt=true});vib(30);toast(o.length+(o.length===1?' Runde':' Runden')+' bestellt',[{typ:'schnaps',snap}])},
+  rundeweg:d=>oeffneOv({k:'confirm',titel:'Runde löschen?',text:'Die Runde verschwindet aus der Schnaps-Liste und aus der Abrechnung. Andere Runden bleiben, wie sie sind.',ok:'Runde löschen',aktion:'rundeweg',daten:{id:+d.id}}),
   sonder:()=>oeffneOv({k:'sonder',p:S.sheet,c:0}),
   plus:d=>{S.ov.c+=+d.c},
   null0:()=>{S.ov.c=0},

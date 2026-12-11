@@ -50,6 +50,24 @@ try {
   await klick('[data-a="strich"][data-v="Pudel"]');
   assert.match(await js(benno), /1 Strich.*0,25/);
 
+  // Schnaps: drei Fünfen ergeben eine Runde, „Alle bestellt“ hakt sie ab, sie bleibt aber erhalten
+  await klick('[data-a="fuenfblatt"]');
+  await klick('[data-a="drink"][data-g="Korn"]');
+  await klick('[data-a="fuenfblatt"]');
+  await klick('[data-a="fuenf"][data-p="Kim"]');
+  await klick('[data-a="fuenfblatt"]');
+  await klick('[data-a="fuenf"][data-p="Benno"]');
+  const reiter = `document.querySelector('[data-a="view"][data-v="schnaps"]').textContent`;
+  assert.match(await js(reiter), /Schnaps1/);
+  await klick('[data-a="menu"]');
+  await klick('[data-a="ab"]');
+  assert.match(await js(`document.querySelector('.pruef').textContent`), /1 Schnaps-Runde noch nicht bestellt/);
+  await klick('[data-a="zuschnaps"]');
+  await klick('[data-a="allebestellt"]');
+  assert.equal(await js(`document.querySelector('[data-a="bestellt"]').getAttribute('aria-pressed')`), 'true');
+  assert.equal(await js(reiter), 'Schnaps');
+  await klick('[data-a="view"][data-v="strafen"]');
+
   // iPad quer: Zelle setzt einen Strich, Korrigieren nimmt ihn zurück, Kacheln in beliebiger Reihenfolge
   await cdp('Emulation.setDeviceMetricsOverride', { width: 1180, height: 820, deviceScaleFactor: 1, mobile: true });
   const zelle = `document.querySelector('.z[data-p="Benno"][data-k="Pudel"]')?.textContent`;
@@ -99,8 +117,9 @@ try {
   const d = JSON.parse(gunzipSync(Buffer.from(teil, 'base64url')));
   assert.deepEqual(d.strafenzettel.spalten.map(s => [s.name, s.striche.map(x => x.vergehen + ' ' + x.anzahl).join(', '), s.siege]),
     [['Kim', 'Alle 9 1', null], ['Benno', 'Pudel 1, Gasse 1', null]]);
+  assert.deepEqual(d.schnapsliste.zeilen.map(z => [z.getraenk, z.zahlt, z.trinkt, z.durchgestrichen]), [['Korn', 'Kim', 'Benno', true]]);
   assert.deepEqual(fehler, []);
-  console.log('ok: Reihenfolge, Strich, iPad quer (Zelle, Korrigieren, Kacheln, Alle 9, Fußball oben), Speichern, Neustart offline mit Schriften, Export');
+  console.log('ok: Reihenfolge, Strich, iPad quer (Zelle, Korrigieren, Kacheln, Alle 9, Fußball oben), Speichern, Schnaps bestellt, Neustart offline mit Schriften, Export');
   ws.close();
 } finally {
   server.kill();

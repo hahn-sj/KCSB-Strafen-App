@@ -100,7 +100,7 @@ Jede geworfene 5 ist ein Tipp auf den 5er-Streifen. Die App führt den Dreier-Zy
 2. **Zweite 5:** „Wer zahlt?“ Person antippen. Das Getränk lässt sich hier noch ändern.
 3. **Dritte 5:** „Wer trinkt?“ Person antippen. Die Runde ist fertig, der Zyklus beginnt neu.
 
-Dieselbe Person darf zahlen und trinken. Fünfen zählen in jedem Spiel, auch beim Fußball. „Letzte 5 zurücknehmen“ wirkt nur auf die laufende Runde. Fertige Runden sind eigene Einträge: Sie lassen sich im Bereich Schnaps antippen, um das Getränk zu ändern oder die Runde zu streichen, und verschieben sich dabei nie gegenseitig. Ein angefangener Zyklus verfällt beim Abschluss.
+Dieselbe Person darf zahlen und trinken. Fünfen zählen in jedem Spiel, auch beim Fußball. „Letzte 5 zurücknehmen“ wirkt nur auf die laufende Runde. Fertige Runden sind eigene Einträge: Sie lassen sich im Bereich Schnaps antippen, um das Getränk zu ändern oder die Runde zu löschen, und verschieben sich dabei nie gegenseitig. Ist eine Runde bestellt, hakt man sie rechts mit einem Tipp ab; darüber steht, was noch offen ist (etwa „2× Korn, 1× Ouzo“), mit „Alle bestellt“ für alle auf einmal. Bestellte Runden bleiben an ihrem Platz, erscheinen durchgestrichen und gehen als `durchgestrichen` an die Kasse, wo sie mitzählen. Am Handy zeigt der Reiter Schnaps die Zahl der offenen Runden. Ein angefangener Zyklus verfällt beim Abschluss.
 
 ### Essen
 
@@ -116,7 +116,7 @@ Einen eigenen Verlauf gibt es nicht; jeder Eintrag trägt intern weiter seine Uh
 
 ## Abschluss und Export
 
-1. Menü, „Abend abschließen“, dann die Lückenprüfung: fehlendes Essen (führt zum Eintragen und zurück), laufendes Fußballspiel (ohne Wertung beenden), angefangene Schnaps-Runde (verfällt).
+1. Menü, „Abend abschließen“, dann die Lückenprüfung: fehlendes Essen (führt zum Eintragen und zurück), nicht bestellte Schnaps-Runden (führt zum Schnaps), laufendes Fußballspiel (ohne Wertung beenden), angefangene Schnaps-Runde (verfällt).
 2. Summen pro Person und gesamt.
 3. „Abschließen“ sperrt den Abend. Ein Banner zeigt „Abend abgeschlossen“ mit „Ergebnis“ und „Wieder öffnen“; Aktionsleiste und 5er-Streifen verschwinden, Personenblätter sind nur noch lesbar.
 4. Ergebnis: Gesamtbetrag groß, Personen nach Betrag sortiert, dann die Exporte:

@@ -81,3 +81,9 @@ Ergebnis 29 von 40 Punkten, Details in `KRITIK-2026-11-17.md`. Entscheidungen da
 - **Ergebnis nach dem Abschluss:** Summen, dann „Für die Kasse“ mit QR-Code, Datum und Uhrzeit darunter, „Code als Text teilen“ (Teilen-Menü, sonst Kopieren), dann „Für die Gruppe“. Der Zeitpunkt `erstellt` wird beim Abschluss festgehalten; nach „Wieder öffnen“ und neuem Abschluss entsteht ein neuer Code.
 - **Gäste werden vollständig exportiert**, auch mit Strichen (etwa aus „Alle 9“); die Kasse ignoriert diese Striche mit Hinweis.
 - **QR-Bibliothek:** qrcode-generator 2.0.4 (MIT) als einzelne Datei `app/qrcode.js`, Fehlerkorrektur M. Ein großer Abend ergab 137 × 137 Punkte und blieb auch auf 640 px verkleinert als JPEG lesbar.
+
+## Schnaps bestellt (11.12.2026)
+
+- **Fertige Runden lassen sich als bestellt abhaken.** Rechts an jeder Runde ein Haken (ein Tipp, nochmal tippen hebt es auf), darüber die offenen Runden nach Getränk gezählt mit „Alle bestellt“. Bestellte Runden bleiben an ihrem Platz und erscheinen durchgestrichen. Am Handy zeigt der Reiter Schnaps die Zahl der offenen Runden. Die Lückenprüfung beim Abschluss warnt vor nicht bestellten Runden. Nach dem Abschluss gesperrt wie alles andere.
+- **Export ohne Formatänderung:** bestellt wird zu `durchgestrichen: true`. In der Kasse heißt durchgestrichen schon „erledigt“, die Runde zählt mit (Kasse `SPEC.md` Abschnitt 11); dort ändert sich nichts.
+- **„Runde streichen“ heißt jetzt „Runde löschen“**, damit niemand eine Runde entfernt, die nur als bestellt markiert werden sollte.

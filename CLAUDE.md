@@ -15,6 +15,7 @@ Handy-App, mit der der Schriftführer des KC Spritney Biers (KCSB) am Kegelabend
 - Auslieferung über GitHub Pages aus dem Hauptverzeichnis; die App liegt unter `/app/`.
 - Erster Test am Kegeltisch auf einem iPad (Safari/Chrome). Hochkant zeigt die App die Handy-Ansicht, quer ab 1000 px Breite die Tablet-Ansicht mit Zettel-Matrix und Kacheln (umschaltbar) und der Schnaps-Leiste rechts.
 - Rauchtest: `node test/smoke.mjs` (braucht `chromium` und `python3`). Prüft Anwesenheit, Strich, die Queransicht (Zelle, Korrigieren, Kacheln), Speichern, den Neustart ohne Netz und den Export (Prüfsumme, Inhalt).
+- End-to-End-Test: `node test/e2e_kasse.mjs [Ausgabeordner]` (braucht zusätzlich die KCSB-Kasse mit `.venv` daneben oder `KCSB_KASSE=<Ordner>`). Spielt einen ganzen Abend in der App durch, lädt das QR-Bildschirmfoto in eine Kasse mit Wegwerf-Datenordner, übernimmt, rechnet ab, schließt ab und prüft das PDF. Die Rechnungserkennung ist simuliert (`test/e2e_kasse.py`), die echte Bilderkennung wird nie aufgerufen. Schreibt `index.html` mit Bildschirmfotos als Protokoll.
 - Export: Nach dem Abschluss zeigt die App den Code `KCSB1.<Daten>.<Prüfsumme>` als QR-Code und als Text. Format festgelegt in der KCSB-Kasse (`SPEC.md` 7.1), Felder in `docs/EXPORTFORMAT.md`; der Import dort ist gebaut. Der QR-Code kommt aus `app/qrcode.js` (fremde MIT-Bibliothek, nicht bearbeiten).
 
 ## Regeln für die Arbeit

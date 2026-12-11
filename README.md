@@ -21,6 +21,7 @@ Die App entsteht als installierbare Web-App (PWA) in `app/`, die offline läuft.
 | `daten/stammdaten.json` | Mitglieder und Strafenkatalog wie in der KCSB-Kasse |
 | `app/` | Die App (PWA): `index.html`, Service Worker `sw.js`, Manifest, Icons, Schriften |
 | `test/smoke.mjs` | Rauchtest im Headless-Chromium, auch offline |
+| `test/e2e_kasse.mjs`, `test/e2e_kasse.py` | End-to-End-Test App → KCSB-Kasse mit Protokoll und Bildschirmfotos |
 
 ## App lokal starten
 
@@ -28,7 +29,7 @@ Die App entsteht als installierbare Web-App (PWA) in `app/`, die offline läuft.
 python3 -m http.server 8000
 ```
 
-Dann `http://localhost:8000/app/` öffnen. Rauchtest: `node test/smoke.mjs` (braucht `chromium`).
+Dann `http://localhost:8000/app/` öffnen. Rauchtest: `node test/smoke.mjs` (braucht `chromium`). End-to-End-Test mit der KCSB-Kasse: `node test/e2e_kasse.mjs [Ausgabeordner]` (braucht die Kasse mit `.venv` im Nachbarordner).
 
 Auf dem iPad: die Adresse von GitHub Pages in Safari öffnen, Teilen, „Zum Home-Bildschirm“. Danach nur noch die App vom Home-Bildschirm benutzen; sie hat ihren eigenen Speicher, getrennt vom Safari-Tab.
 

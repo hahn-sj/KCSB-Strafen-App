@@ -90,13 +90,11 @@ p{margin:0}
 .kachel{min-height:96px;border-radius:0;background:none;border:0;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-align:left;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .kn{font-family:var(--anzeige);font-size:24px;line-height:1.05;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .kachel:active{background:var(--flaeche2)}
-.kt{font-family:var(--anzeige);font-size:22px;line-height:1.15;letter-spacing:.06em;color:var(--text)}
-.kt i{font-style:normal;display:inline-block}
-.kt s{text-decoration-thickness:2px}
-.kt.leer{color:var(--leise)}
+.ks{font-size:14px;color:var(--leise)}
+.kb.null{color:var(--leise)}
 .kb{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);min-height:1.2em;margin-top:auto;padding-top:4px}
 .kachel.plus{color:var(--leise);font-size:15px;justify-content:center}
-.gesperrt .kachel,.gesperrt .kt{color:var(--leise)}
+.gesperrt .kachel{color:var(--leise)}
 .hinweis{font-size:14px;color:var(--leise);margin-top:12px}
 
 .dock{position:relative;flex:none}
@@ -297,7 +295,7 @@ details[open] summary::before{transform:rotate(45deg)}
 .pg .kachel{min-height:72px}
 .vg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kachel.an,.vt.an{border-color:var(--text);background:var(--text);color:#161313}
-.kachel.an .kt,.kachel.an .kb,.vt.an .pr{color:#5a0a17}
+.kachel.an .kb,.vt.an .pr{color:#5a0a17}
 </style>
 </head>
 <body>
@@ -368,9 +366,9 @@ const anwesend=()=>S.people.filter(p=>S.present.has(p));
 const hatEintraege=p=>S.ev.some(e=>e.p===p&&!e.del)||S.runden.some(r=>r.zahlt===p||r.trinkt===p)||S.runde.zahlt===p;
 const naechste=()=>!S.runde.drink?0:!S.runde.zahlt?1:2;
 const tally=k=>'<s>||||</s> '.repeat(Math.floor(k/5))+'|'.repeat(k%5);
-// Kachel wie eine Zettelspalte: Name, Striche als Bündel (ab 20 nur die Zahl), Betrag
-function kachelInhalt(p){const k=striche(p),s=summe(p);
-  return '<span class="kn">'+esc(p)+'</span><span class="kt'+(k?'':' leer')+'" aria-hidden="true">'+(k>=20?k+' Striche':k?'<s>||||</s> '.repeat(Math.floor(k/5))+'<i>|</i>'.repeat(k%5):'–')+'</span><span class="kb">'+(s?eur(s):'')+'</span>'}
+// Kachel: Name, auf dem Handy die Zahl der Striche, Betrag
+function kachelInhalt(p,mitZahl){const k=striche(p),s=summe(p);
+  return '<span class="kn">'+esc(p)+'</span>'+(mitZahl?'<span class="ks">'+k+(k===1?' Strich':' Striche')+'</span>':'')+'<span class="kb'+(s?'':' null')+'">'+eur(s)+'</span>'}
 const kachelName=p=>{const k=striche(p);return esc(p+': '+k+(k===1?' Strich, ':' Striche, ')+eur(summe(p)))};
 function name(e){return {strich:e.v,sonder:'Geldbetrag '+eur(e.c),tor:'Tor',vorlage:'Vorlage',sieg:'Fußball-Sieg'}[e.type]}
 function vib(x){try{if(navigator.vibrate)navigator.vibrate(x)}catch(e){}}
@@ -423,9 +421,7 @@ function render(){
   const jetzt={};S.people.forEach(p=>{jetzt[p]=[striche(p),summe(p)]});
   if(vorher)S.people.forEach(p=>{const a=vorher[p],b=jetzt[p];if(!a||(a[0]===b[0]&&a[1]===b[1]))return;const kc=$('.kachel[data-p="'+CSS.escape(p)+'"]');if(!kc)return;
     const kb=kc.querySelector('.kb');if(kb&&b[1]>a[1])kb.animate([{color:'#ff4a5c'},{color:'#f3eeea'}],{duration:1400,easing:'ease-in'});
-    if(b[0]!==a[0]+1||b[0]>=20||ruhig.matches)return;const t=kc.querySelector('.kt');if(!t)return;
-    if(b[0]%5){const i=t.querySelectorAll('i');if(i.length)i[i.length-1].animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'})}
-    else{const z=t.querySelectorAll('s');if(z.length)z[z.length-1].animate([{textDecorationColor:'rgba(243,238,234,0)'},{textDecorationColor:'#f3eeea'}],{duration:320,easing:'ease-out'})}});
+  });
   vorher=jetzt;
   if(blitz){const sel='[data-p="'+CSS.escape(blitz.p)+'"]',z=$('.z'+sel+'[data-k="'+CSS.escape(blitz.k)+'"]');blitz=null;
     if(z)[z,z.closest('tr').firstElementChild,$('.kopfbtn'+sel)].forEach(el=>el&&el.animate([{backgroundColor:'rgba(255,154,167,.4)'},{backgroundColor:'transparent'}],{duration:800,easing:'ease-out'}))}
@@ -451,7 +447,7 @@ function streifen(){
 }
 function vStrafen(){
   return (S.closed?'':streifen())+'<div class="grid'+(S.closed?' gesperrt':'')+'">'+
-  anwesend().map(p=>'<button class="kachel" data-a="person" data-p="'+esc(p)+'" aria-label="'+kachelName(p)+'">'+kachelInhalt(p)+'</button>').join('')+
+  anwesend().map(p=>'<button class="kachel" data-a="person" data-p="'+esc(p)+'" aria-label="'+kachelName(p)+'">'+kachelInhalt(p,true)+'</button>').join('')+
   (S.closed?'':'<button class="kachel plus" data-a="start">+ Weitere Person</button>')+'</div>'+
   (S.closed||S.ev.length?'':'<p class="hinweis">Name antippen, dann Vergehen. Lang drücken hält das Blatt für mehrere Striche offen.</p>');
 }

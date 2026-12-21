@@ -39,7 +39,7 @@ Drei Bereiche in der Hauptleiste unten decken den laufenden Abend ab; alles Selt
 
 | Bereich | Inhalt |
 | --- | --- |
-| Strafen (Start) | 5er-Streifen („+5“ · Getränk · zahlt · trinkt), Personenkacheln als Zettelraster mit Name, Fünferbündeln (ab 20 nur die Zahl) und Betrag, Aktionsleiste „Fußball starten“ und „Spielende“ |
+| Strafen (Start) | 5er-Streifen („+5“ · Getränk · zahlt · trinkt), Personenkacheln als Raster mit Name, Zahl der Striche und Betrag, Aktionsleiste „Fußball starten“ und „Spielende“ |
 | Schnaps | Laufende Runde mit drei Feldern und „5 eintragen“, darunter die fertigen Runden (neueste oben) |
 | Zettel | Übersicht in Papierform: Vergehen als Zeilen (gruppiert wie im Personenblatt: häufige, weitere, versch. Geldbeträge, Spielende mit den Fußball-Zeilen), Personen als Spalten, Strichbündel. Namenszeile und Summe bleiben beim Scrollen stehen; Namen antippen öffnet das Blatt nur zum Lesen, „Bearbeiten“ zeigt die Vergehen |
 | Menü | Anwesenheit und Gäste, Essen, Abend abschließen, Frühere Abende, abgesetzt darunter „Neuen Abend beginnen“ |

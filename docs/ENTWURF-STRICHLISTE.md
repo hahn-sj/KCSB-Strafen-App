@@ -60,7 +60,7 @@ Skizze Handy, Strafen (Ausschnitt):
 
 ## 7. Entscheidungen (21.12.2026)
 
-1. Ab 20 Strichen zeigt die Kachel nur die Zahl („23 Striche“), darunter Fünferbündel.
+1. Ab 20 Strichen zeigt die Kachel nur die Zahl („23 Striche“), darunter Fünferbündel. **Zurückgenommen (21.12.2026):** Die Bündel auf den Kacheln ergeben keinen Sinn; die Kachel zeigt wieder „N Striche“, auch der gezogene Strich entfällt.
 2. Logo farbig.
 3. Beträge weiß; nur ein eben gestiegener Betrag leuchtet kurz rot auf.
 4. Die neue Kachel gilt auch für die Tablet-Kacheln.

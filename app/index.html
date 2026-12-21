@@ -272,7 +272,7 @@ const kurz=c=>c%100?(c/100).toFixed(2).replace('.',','):String(c/100);
 let n=0,tt=null,lpT=null,lp=false,hist=0,histOk=true,drag=null,S;
 
 // Format sv-SE ist JJJJ-MM-TT in Ortszeit
-function leer(){return {datum:new Date().toLocaleDateString('sv-SE'),erstellt:'',code:null,view:'strafen',people:[...M],gaeste:new Set(),present:new Set(),deckel:new Set(),ev:[],runde:{drink:'',zahlt:null},runden:[],drinks:['Korn','Ouzo','Sambuca','Jägermeister','Berliner Luft'],fb:false,essen:{},closed:false,sheet:null,sticky:false,letzte:null,ov:null,toast:null,fokus:false,neu:null,kopiert:null,kopierFehler:null,tview:'zettel',korr:false,selP:null,selV:null}}
+function leer(){return {datum:new Date().toLocaleDateString('sv-SE'),erstellt:'',code:null,view:'strafen',people:[...M],gaeste:new Set(),present:new Set(),deckel:new Set(),ev:[],runde:{drink:'',zahlt:null},runden:[],drinks:['Korn','Ouzo','Sambuca','Jägermeister','Berliner Luft','Grüner Kümmerling','Bailey’s','Dirty Harry'],fb:false,essen:{},closed:false,sheet:null,sticky:false,letzte:null,ov:null,toast:null,fokus:false,neu:null,kopiert:null,kopierFehler:null,tview:'zettel',korr:false,selP:null,selV:null}}
 function zeit(){return new Date().toTimeString().slice(0,5)}
 function add(e){e.id=++n;e.t=zeit();e.c=e.c||0;S.ev.push(e);return e}
 function speichern(){

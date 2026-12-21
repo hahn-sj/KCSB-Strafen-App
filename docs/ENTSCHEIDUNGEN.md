@@ -94,5 +94,5 @@ Wunsch aus dem ersten Kegelabend mit der App: ein Zufallsgenerator für 2er-Spie
 
 - **Knopf:** kleiner Würfel links neben „Fußball starten“ und „Spielende“, am Handy unten, am Tablet unten in der Schnaps-Leiste. Er öffnet das Fenster; erst „Auslosen“ zieht. Nach dem Abschluss ist er weg wie die anderen Spielknöpfe.
 - **Topf:** immer alle Anwesenden samt Gästen, ohne Abwählen. Bei ungerader Zahl liegt „Garfield“ (fiktiv) von Anfang an mit im Topf und kann in jedem Team landen.
-- **Ablauf:** Eine Lostrommel dreht, eine Kugel fällt und wird zum ersten Namen, dann zum zweiten (zusammen gut 4 Sekunden). Kein Ton, keine Vibration. Das Los gilt: Es gibt nur „Team bestätigen“, danach „Nächstes Team auslosen“. Gezogene sind raus.
+- **Ablauf:** Eine Lostrommel dreht, eine Kugel fällt und wird zum ersten Namen, dann zum zweiten (zusammen gut 4 Sekunden). Kein Ton, keine Vibration. Das Los gilt: Es gibt nur „Team bestätigen“, danach „Nächstes Team auslosen“. Gezogene sind raus. Sind nur noch zwei im Topf, erscheinen sie ohne Trommel sofort als Team, bestätigt wird trotzdem (Nachtrag 21.12.2026).
 - **Dauer:** Die Teams bleiben stehen, auch nach einem Neustart, bis „Neu auslosen“ (mit Rückfrage). Ändert sich die Anwesenheit, beginnt die Auslosung von vorn. Ein neuer Abend beginnt ohne Teams.

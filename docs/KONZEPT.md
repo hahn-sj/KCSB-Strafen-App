@@ -104,7 +104,7 @@ Dieselbe Person darf zahlen und trinken. Fünfen zählen in jedem Spiel, auch be
 
 ### Team-Auslosung
 
-Für Spiele mit zugelosten 2er-Teams. Der Würfelknopf neben „Spielende“ öffnet das Fenster mit der Lostrommel; im Topf sind alle Anwesenden, bei ungerader Zahl zusätzlich Garfield. „Auslosen“ dreht die Trommel und zeigt nacheinander zwei Namen, „Team bestätigen“ setzt das Team in die Liste, „Nächstes Team auslosen“ zieht weiter, bis der Topf leer ist. „Neu auslosen“ fragt nach und beginnt von vorn, ebenso jede Änderung der Anwesenheit. Die Teams haben keine Folgen für Strafen oder Export.
+Für Spiele mit zugelosten 2er-Teams. Der Würfelknopf neben „Spielende“ öffnet das Fenster mit der Lostrommel; im Topf sind alle Anwesenden, bei ungerader Zahl zusätzlich Garfield. „Auslosen“ dreht die Trommel und zeigt nacheinander zwei Namen, „Team bestätigen“ setzt das Team in die Liste, „Nächstes Team auslosen“ zieht weiter. Sind nur noch zwei im Topf, stehen sie ohne Trommel sofort als letztes Team da und werden wie jedes Team bestätigt. „Neu auslosen“ fragt nach und beginnt von vorn, ebenso jede Änderung der Anwesenheit. Die Teams haben keine Folgen für Strafen oder Export.
 
 ### Essen
 

@@ -54,9 +54,14 @@ try {
     assert.equal(await js(`getComputedStyle(document.querySelector('[data-a="losok"]')).visibility`), 'hidden');
     await klick('[data-a="losok"]');
   };
+  // Bleiben zwei übrig, stehen sie ohne Trommel gleich als Team da
+  const direkt = async () => {
+    assert.equal(await js(`!document.querySelector('.dreht') && getComputedStyle(document.querySelector('[data-a="losok"]')).visibility`), 'visible');
+    await klick('[data-a="losok"]');
+  };
   const ulf = async () => { await klick('[data-a="menu"]'); await klick('[data-a="start"]'); await klick('[data-a="anw"][data-p="Ulf"]'); await klick('.fuss [data-a="ovzu"]'); };
   await klick('[data-a="los"]');
-  await losen();
+  await direkt();
   assert.deepEqual(await js(teams), ['Benno+Kim']);
   assert.match(await js(`document.querySelector('.lteam').textContent`), /Alle Teams sind ausgelost/);
   await klick('[data-a="ovzu"]');
@@ -64,7 +69,7 @@ try {
   await klick('[data-a="los"]');
   assert.equal(await js(`document.querySelector('.lteam').textContent`), 'Im Topf: Ulf, Kim, Benno, Garfield');
   await losen();
-  await losen();
+  await direkt();
   assert.deepEqual((await js(teams)).flatMap(x => x.split('+')).sort(), ['Benno', 'Garfield', 'Kim', 'Ulf']);
   await klick('[data-a="losneu"]');
   await klick('[data-a="ja"]');
@@ -72,7 +77,7 @@ try {
   await klick('[data-a="ovzu"]');
   await ulf();
   await klick('[data-a="los"]');
-  await losen();
+  await direkt();
   await klick('[data-a="ovzu"]');
 
   await klick('.kachel[data-p="Benno"]');

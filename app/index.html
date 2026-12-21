@@ -422,8 +422,11 @@ function rail(){
 function losStand(){
   const da=anwesend(),basis=da.join('|');
   if(!S.los||S.los.basis!==basis)S.los={basis,teams:[],offen:null};
-  const raus=new Set([...S.los.teams.flat(),...(S.los.offen||[])]);
-  return {L:S.los,topf:[...da,...(da.length%2?[GARFIELD]:[])].filter(p=>!raus.has(p))};
+  const L=S.los,raus=new Set([...L.teams.flat(),...(L.offen||[])]);
+  const topf=[...da,...(da.length%2?[GARFIELD]:[])].filter(p=>!raus.has(p));
+  // Die letzten zwei sind ohnehin ein Team: sofort zeigen, ohne Trommel; bestätigt wird trotzdem
+  if(!L.offen&&topf.length===2){L.offen=topf.splice(0);ansage('Team '+(L.teams.length+1)+': '+L.offen.join(' und '))}
+  return {L,topf};
 }
 function trommel(k,an){
   k=Math.min(k,14);

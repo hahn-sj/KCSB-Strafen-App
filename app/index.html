@@ -227,30 +227,25 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 
 /* Team-Auslosung: Lostrommel für 2er-Teams; reiner Zufall, ohne Folgen für den Abend */
 .akt .btn.wuerfel{flex:none;width:52px;padding:0;display:grid;place-items:center}
-.trommel{position:relative;width:168px;height:168px;margin:4px auto 0;border-radius:50%;border:3px solid var(--kachel-rand);background:radial-gradient(circle at 50% 40%,var(--flaeche2),var(--bg))}
-.trommel::after{content:'';position:absolute;left:50%;bottom:-15px;width:30px;height:15px;margin-left:-15px;border-radius:0 0 8px 8px;background:var(--kachel-rand)}
-.kugeln{position:absolute;inset:0}
-.kugel{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--text);transform:translate(var(--x),var(--y))}
-.kugel:nth-child(3n){background:var(--rot)}.kugel:nth-child(3n+2){background:var(--rosa)}
-.dreht .kugeln{animation:drehen 3.7s both}
-.dreht .w1{animation:weg .2s 1.6s both}.dreht .w2{animation:weg .2s 3.7s both}
-@keyframes drehen{0%{transform:rotate(0)}43%{transform:rotate(900deg)}57%{transform:rotate(900deg)}100%{transform:rotate(1800deg)}}
-@keyframes weg{to{opacity:0}}
+.trommel{position:relative;isolation:isolate;width:180px;height:180px;margin:6px auto 0;border-radius:50%;border:3px solid var(--kachel-rand);background:radial-gradient(circle at 50% 36%,#2e2626,var(--bg) 74%);transition:border-color .3s}
+.trommel::before{content:'';position:absolute;left:20%;top:11%;width:36%;height:17%;border-radius:50%;background:rgba(255,255,255,.07);transform:rotate(-26deg);z-index:1}
+.trommel::after{content:'';position:absolute;left:50%;bottom:-16px;width:32px;height:16px;margin-left:-16px;border-radius:0 0 9px 9px;background:var(--kachel-rand);z-index:-1}
+.trommel.dreht{border-color:var(--rot)}
+.kugel{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.7) 0 2px,transparent 7px),var(--c);transform:translate(var(--x),var(--y))}
+.kugel{--c:var(--text)}.kugel:nth-child(3n){--c:var(--rot)}.kugel:nth-child(3n+2){--c:var(--rosa)}
 .lteam{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;min-height:80px;margin-top:24px;text-align:center}
 .lteam small{flex-basis:100%;color:var(--leise);font-size:14px}
 .lname{font-family:var(--anzeige);font-size:30px;line-height:1;padding:10px 18px;border-radius:999px;background:var(--text);color:#161313}
 .lname.garfield,.lliste .gf{background:#f28c28;color:#161313}
 .und{font-family:var(--anzeige);font-size:24px;color:var(--leise)}
-.los1{animation:raus .5s 1.6s both}.los2{animation:raus .5s 3.7s both}
-@keyframes raus{from{opacity:0;transform:translateY(-64px) scale(.25)}to{opacity:1;transform:none}}
-.spaet{animation:zeigen 0s 4.2s both}
-@keyframes zeigen{from{visibility:hidden}to{visibility:visible}}
+.lflug,.lfall{display:inline-block}
+.lfall{position:relative}
+.lname{display:block}
+.puls{position:absolute;inset:-4px;border-radius:999px;border:3px solid var(--rot);opacity:0;pointer-events:none}
 .lliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .lliste li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:48px;padding:6px 14px;border-radius:12px;background:var(--flaeche2);font-weight:600}
 .lliste li>span{font-family:var(--anzeige);font-size:20px;color:var(--leise);min-width:1.4em}
 .lliste .gf{padding:2px 8px;border-radius:999px}
-@media (prefers-reduced-motion:reduce){.dreht .kugeln,.dreht .kugel{animation:none}.los1,.los2{animation:einblenden .3s both}.spaet{animation:none}}
-@keyframes einblenden{from{opacity:0}}
 
 /* Tablet quer */
 .quer{flex:1;display:flex;min-height:0}
@@ -293,7 +288,12 @@ const prText=v=>eur(preis[v])+(ANDERE_ZAHLEN.includes(v)?' · alle anderen':'');
 const HAKEN='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MINUS='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const WUERFEL='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></g></svg>';
-const GARFIELD='Garfield',LOS_MS=4200,ruhig=matchMedia('(prefers-reduced-motion: reduce)');
+const GARFIELD='Garfield',ruhig=matchMedia('(prefers-reduced-motion: reduce)');
+// Ziehung, Zeiten in ms: Kugel 1 und 2 fallen, Flug bis zur Landung, Trommel läuft aus, danach „Team bestätigen“
+const LOS_FALL=[1500,3300],LOS_FLUG=560,LOS_DREH=4400,LOS_MS=4600,AUS='cubic-bezier(.16,1,.3,1)';
+// Ruheplätze: ein Haufen unten in der Trommel (innen 87 px Radius, Kugel 24 px), Reihen versetzt gestapelt
+const PLATZ=[[62,4],[41,5],[20,6],[-1,5]].flatMap(([y,k])=>Array.from({length:k},(_,i)=>[(i-(k-1)/2)*24,y-(i%2)*2]));
+const bahn=(a,r)=>'rotate('+a+'deg) translateX('+r+'px) rotate('+(-a)+'deg)';
 const zufall=k=>crypto.getRandomValues(new Uint32Array(1))[0]%k;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -429,9 +429,49 @@ function losStand(){
   return {L,topf};
 }
 function trommel(k,an){
-  k=Math.min(k,14);
-  return '<div class="trommel'+(an?' dreht':'')+'" aria-hidden="true"><div class="kugeln">'+Array.from({length:k},(_,i)=>{const w=i*2.4,r=20+(i%3)*18;
-    return '<span class="kugel'+(an&&i>=k-2?' w'+(i-k+3):'')+'" style="--x:'+Math.round(Math.cos(w)*r)+'px;--y:'+Math.round(Math.sin(w)*r)+'px"></span>'}).join('')+'</div></div>';
+  return '<div class="trommel'+(an?' dreht':'')+'" aria-hidden="true">'+PLATZ.slice(0,k).map(([x,y])=>'<span class="kugel" style="--x:'+x+'px;--y:'+y+'px"></span>').join('')+'</div>';
+}
+// Die Ziehung als kleine Show. Das HTML zeigt schon den Endzustand; hier läuft nur der Weg dorthin:
+// Jede Kugel wirbelt auf eigener Bahn und landet nach ganzen Umläufen wieder auf ihrem Platz. Die zwei gezogenen
+// laufen in den Auslass, fallen im Bogen auf ihren Platz in der Teamzeile, stauchen und öffnen sich zum Namen.
+function losShow(){
+  const ov=$('.ov'),tr=ov&&ov.querySelector('.trommel'),ok=ov&&ov.querySelector('[data-a="losok"]'),und=ov&&ov.querySelector('.und');
+  if(!tr||!ok||!und)return;
+  const flug=[...ov.querySelectorAll('.lflug')];
+  const frei=()=>{tr.classList.remove('dreht');ok.style.visibility='';ok.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:AUS})};
+  ok.style.visibility='hidden';
+  try{
+    if(ruhig.matches){
+      [flug[0],und,flug[1]].forEach((el,i)=>el.animate([{opacity:0},{opacity:1}],{duration:260,delay:i*350,fill:'backwards'}));
+      setTimeout(frei,1000);return;
+    }
+    tr.animate([{transform:'none'},{transform:'rotate(-6deg)',offset:.3},{transform:'rotate(3deg)',offset:.65},{transform:'none'}],{duration:520,easing:'ease-out'});
+    const ks=[...tr.querySelectorAll('.kugel')],erste=ks.length-2;
+    ks.forEach((k,i)=>{
+      const [x,y]=PLATZ[i],a0=Math.atan2(y,x)*180/Math.PI,r0=Math.hypot(x,y),z=i-erste,dauer=z<0?LOS_DREH:LOS_FALL[z]-200;
+      let a1=a0+360*(i%2?-1:1)*Math.max(1,Math.round((3+i%3)*dauer/LOS_DREH)),r1=r0;
+      if(z>=0){a1=90+360*Math.round((a1-90)/360);r1=72}
+      const rs=[r0,r0*.55+20,Math.min(72,r0*1.2+10),r0*.7+12,r1];
+      k.animate(rs.map((ri,j)=>({transform:bahn(a0+(a1-a0)*j/4,ri)})),{duration:dauer,easing:'cubic-bezier(.5,0,.3,1)',fill:z<0?'none':'forwards'});
+      // durch den Auslass nach unten, dort übernimmt der Name in derselben Farbe
+      if(z>=0){k.animate([{transform:bahn(a1,72)},{transform:bahn(a1,108)}],{duration:200,delay:dauer,easing:'cubic-bezier(.6,0,1,.6)',fill:'forwards'});
+        k.animate([{opacity:1},{opacity:0}],{duration:40,delay:dauer+200,fill:'forwards'});flug[z].dataset.c=getComputedStyle(k).getPropertyValue('--c')}
+    });
+    const t=tr.getBoundingClientRect(),ox=t.left+t.width/2,oy=t.top+t.height/2+108,ganz=LOS_FLUG+160+400,zu='circle(12px at 50% 50%)';
+    flug.forEach((f,i)=>{
+      const fall=f.firstElementChild,n=fall.querySelector('.lname'),b=n.getBoundingClientRect(),cs=getComputedStyle(n),los=LOS_FALL[i];
+      const kugel={clipPath:zu,backgroundColor:f.dataset.c||'#c8102e',color:'transparent'};
+      f.animate([{transform:'translateX('+(ox-b.left-b.width/2)+'px)'},{transform:'none'}],{duration:LOS_FLUG,delay:los,easing:'cubic-bezier(.45,0,.55,1)',fill:'backwards'});
+      fall.animate([{transform:'translateY('+(oy-b.top-b.height/2)+'px)'},{transform:'none'}],{duration:LOS_FLUG,delay:los,easing:'cubic-bezier(.35,0,.85,.55)',fill:'backwards'});
+      // beim Zurückfedern nimmt die Kugel die Farbe des Namens an, dann öffnet sie sich wie eine Blende (72 % = halbe Diagonale)
+      n.animate([{offset:0,opacity:0,...kugel,transform:'none'},{offset:.04,opacity:1},{offset:LOS_FLUG/ganz,...kugel,transform:'none'},
+        {offset:(LOS_FLUG+70)/ganz,...kugel,transform:'scale(1.4,.66)'},{offset:(LOS_FLUG+160)/ganz,...kugel,backgroundColor:cs.backgroundColor,transform:'none',easing:AUS},
+        {offset:1,opacity:1,clipPath:'circle(72% at 50% 50%)',backgroundColor:cs.backgroundColor,color:cs.color,transform:'none'}],{duration:ganz,delay:los,fill:'backwards'});
+      fall.querySelector('.puls').animate([{opacity:.9,transform:'scale(.85)'},{opacity:0,transform:'scale(1.25)'}],{duration:650,delay:los+LOS_FLUG+160,easing:AUS});
+    });
+    und.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'none'}],{duration:300,delay:LOS_FALL[1]+LOS_FLUG+160,easing:AUS,fill:'backwards'});
+    setTimeout(frei,LOS_MS);
+  }catch(e){frei()}
 }
 function rundenListe(){
   const fertig=[...S.runden].reverse(),offen=S.runden.filter(r=>!r.bestellt);
@@ -526,14 +566,14 @@ function overlay(){
   }
   if(o.k==='confirm')return rahmen(o.titel,(o.betrag!=null?'<div class="betrag">'+eur(o.betrag)+'</div>':'')+(o.text?'<p style="margin-top:8px">'+esc(o.text)+'</p>':''),zwei('<button class="btn ghost" data-a="'+(o.zurueck||'ovzu')+'">Abbrechen</button>','<button class="btn rot" data-a="ja">'+esc(o.ok)+'</button>'));
   if(o.k==='los'){
-    const {L,topf}=losStand(),an=!!o.zieht&&Date.now()-o.zieht<LOS_MS,weit=(a,b)=>'<div class="zwei weit-r">'+a+b+'</div>',zu='<button class="btn ghost" data-a="ovzu">Schließen</button>';
-    const pill=(p,i)=>'<span class="lname'+(p===GARFIELD?' garfield':'')+(an?' los'+i:'')+'">'+esc(p)+'</span>';
+    const {L,topf}=losStand(),an=!!o.show,weit=(a,b)=>'<div class="zwei weit-r">'+a+b+'</div>',zu='<button class="btn ghost" data-a="ovzu">Schließen</button>';
+    const pill=p=>'<span class="lflug"><span class="lfall"><span class="puls" aria-hidden="true"></span><span class="lname'+(p===GARFIELD?' garfield':'')+'">'+esc(p)+'</span></span></span>';
     let h=trommel(topf.length+(an?2:0),an);
-    h+=L.offen?'<p class="lteam"><small>Team '+(L.teams.length+1)+'</small>'+pill(L.offen[0],1)+'<span class="und'+(an?' los2':'')+'">&amp;</span>'+pill(L.offen[1],2)+'</p>':
+    h+=L.offen?'<p class="lteam"><small>Team '+(L.teams.length+1)+'</small>'+pill(L.offen[0])+'<span class="und">&amp;</span>'+pill(L.offen[1])+'</p>':
       '<p class="lteam leise">'+(topf.length?'Im Topf: '+esc(topf.join(', ')):L.teams.length?'Alle Teams sind ausgelost.':'Noch niemand anwesend.')+'</p>';
     if(L.teams.length)h+='<h3>Teams</h3><ol class="lliste">'+L.teams.map((t,i)=>'<li><span>'+(i+1)+'</span>'+t.map(p=>'<b'+(p===GARFIELD?' class="gf"':'')+'>'+esc(p)+'</b>').join(' &amp; ')+'</li>').join('')+'</ol>';
     if(!an&&(L.teams.length||L.offen)&&(topf.length||L.offen))h+='<button class="lnk" data-a="losneu">Neu auslosen</button>';
-    return rahmen('Teams auslosen',h,L.offen?weit(zu,'<button class="btn rot'+(an?' spaet':'')+'" data-a="losok">Team bestätigen</button>'):
+    return rahmen('Teams auslosen',h,L.offen?weit(zu,'<button class="btn rot" data-a="losok">Team bestätigen</button>'):
       topf.length?weit(zu,'<button class="btn rot" data-a="losen">'+(L.teams.length?'Nächstes Team auslosen':'Auslosen')+'</button>'):
       L.teams.length?weit(zu,'<button class="btn rot" data-a="losneu">Neu auslosen</button>'):'<button class="btn breit" data-a="ovzu">Schließen</button>');
   }
@@ -729,8 +769,9 @@ const A={
   los:()=>{if(!S.closed)oeffneOv({k:'los'})},
   // Das Los steht sofort fest; die Trommel zeigt es nur. Bestätigen ist der einzige Weg weiter.
   losen:()=>{const {L,topf}=losStand();if(S.closed||L.offen||topf.length<2)return;const a=topf.splice(zufall(topf.length),1)[0],b=topf[zufall(topf.length)];
-    L.offen=[a,b];S.ov.zieht=Date.now();setTimeout(()=>ansage('Team '+(L.teams.length+1)+': '+a+' und '+b),ruhig.matches?0:LOS_MS)},
-  losok:()=>{const L=S.los;if(!L||!L.offen)return;L.teams.push(L.offen);L.offen=null;S.ov.zieht=0},
+    L.offen=[a,b];S.ov.show=true;render();S.ov.show=false;losShow();
+    const txt='Team '+(L.teams.length+1)+': '+a+' und '+b;setTimeout(()=>ansage(txt),ruhig.matches?0:LOS_MS);return 'nr'},
+  losok:()=>{const L=S.los;if(!L||!L.offen)return;L.teams.push(L.offen);L.offen=null},
   losneu:()=>oeffneOv({k:'confirm',titel:'Neu auslosen?',text:'Alle bisher gezogenen Teams werden verworfen.',ok:'Neu auslosen',aktion:'losneu',zurueck:'los'}),
   anw:d=>{tog(S.present,d.p);if(!S.present.has(d.p))S.deckel.delete(d.p)},
   deckel:d=>{if(S.present.has(d.p))tog(S.deckel,d.p)},

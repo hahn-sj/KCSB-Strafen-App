@@ -87,3 +87,12 @@ Ergebnis 29 von 40 Punkten, Details in `KRITIK-2026-11-17.md`. Entscheidungen da
 - **Fertige Runden lassen sich als bestellt abhaken.** Rechts an jeder Runde ein Haken (ein Tipp, nochmal tippen hebt es auf), darüber die offenen Runden nach Getränk gezählt mit „Alle bestellt“. Bestellte Runden bleiben an ihrem Platz und erscheinen durchgestrichen. Am Handy zeigt der Reiter Schnaps die Zahl der offenen Runden. Die Lückenprüfung beim Abschluss warnt vor nicht bestellten Runden. Nach dem Abschluss gesperrt wie alles andere.
 - **Export ohne Formatänderung:** bestellt wird zu `durchgestrichen: true`. In der Kasse heißt durchgestrichen schon „erledigt“, die Runde zählt mit (Kasse `SPEC.md` Abschnitt 11); dort ändert sich nichts.
 - **„Runde streichen“ heißt jetzt „Runde löschen“**, damit niemand eine Runde entfernt, die nur als bestellt markiert werden sollte.
+
+## Team-Auslosung (21.12.2026)
+
+Wunsch aus dem ersten Kegelabend mit der App: ein Zufallsgenerator für 2er-Spiele. Er ist keine Team-Verwaltung (siehe Grundlagen): Die Teams wirken weder auf Strafen noch auf den Export.
+
+- **Knopf:** kleiner Würfel links neben „Fußball starten“ und „Spielende“, am Handy unten, am Tablet unten in der Schnaps-Leiste. Er öffnet das Fenster; erst „Auslosen“ zieht. Nach dem Abschluss ist er weg wie die anderen Spielknöpfe.
+- **Topf:** immer alle Anwesenden samt Gästen, ohne Abwählen. Bei ungerader Zahl liegt „Garfield“ (fiktiv) von Anfang an mit im Topf und kann in jedem Team landen.
+- **Ablauf:** Eine Lostrommel dreht, eine Kugel fällt und wird zum ersten Namen, dann zum zweiten (zusammen gut 4 Sekunden). Kein Ton, keine Vibration. Das Los gilt: Es gibt nur „Team bestätigen“, danach „Nächstes Team auslosen“. Gezogene sind raus.
+- **Dauer:** Die Teams bleiben stehen, auch nach einem Neustart, bis „Neu auslosen“ (mit Rückfrage). Ändert sich die Anwesenheit, beginnt die Auslosung von vorn. Ein neuer Abend beginnt ohne Teams.

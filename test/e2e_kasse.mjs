@@ -248,9 +248,13 @@ try {
     await bis(() => js(`document.readyState === 'complete' && !!document.querySelector(${JSON.stringify(merkmal)})`), pfad);
     await warte(800);
   };
-  const knopf = async (endet, bereich = 'body') => bis(() => js(`(() => {
-    const b = [...document.querySelectorAll(${JSON.stringify(bereich + ' button')})].find(b => b.getClientRects().length && b.innerText.trim().endsWith(${JSON.stringify(endet)}));
+  // endet: Text, auf den die Beschriftung endet (davor steht das Icon), oder ein Muster
+  const knopf = async (endet, bereich = 'body') => {
+    const muster = endet instanceof RegExp ? endet.source : endet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$';
+    return bis(() => js(`(() => {
+    const b = [...document.querySelectorAll(${JSON.stringify(bereich + ' button')})].find(b => b.getClientRects().length && new RegExp(${JSON.stringify(muster)}).test(b.innerText.trim()));
     if (b) b.click(); return !!b; })()`), 'Knopf „' + endet + '“', 100);
+  };
   await geheZu(`/abend/${abend_id}?reiter=belege`, 'input[type=file]');
   const { root } = await cdp('DOM.getDocument');
   const { nodeId } = await cdp('DOM.querySelector', { nodeId: root.nodeId, selector: 'input[type=file]' });
@@ -322,7 +326,7 @@ try {
     const z = { aktuelle_strafen: aktuell[p] || 0, durchschnitt: ABWESEND.includes(p) ? schnitt : 0, gesamtsuff: DECKEL.includes(p) ? proSuffi : 0, einzeln: EINZELN[p] || 0 };
     return { ...z, gesamt: z.aktuelle_strafen + z.durchschnitt + z.gesamtsuff + z.einzeln };
   };
-  await knopf('Abschließen');
+  await knopf(/Abschließen( \(\d+ offen\) …)?$/);  // mit offenen Punkten nennt die Kasse deren Zahl
   await knopf('bschließen', '.q-dialog');
   await bis(() => js(`document.body.innerText.includes('ist abgeschlossen')`), 'Abschluss in der Kasse', 150);
   await foto('13-kasse-abgeschlossen.png', 'Abend in der Kasse abgeschlossen, PDF erzeugt');

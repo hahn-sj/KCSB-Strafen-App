@@ -225,6 +225,33 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 .zettel .fbz td{color:var(--gruen)}
 .zettel .klar td{font-family:var(--lauf);font-size:14px;letter-spacing:0}
 
+/* Team-Auslosung: Lostrommel für 2er-Teams; reiner Zufall, ohne Folgen für den Abend */
+.akt .btn.wuerfel{flex:none;width:52px;padding:0;display:grid;place-items:center}
+.trommel{position:relative;width:168px;height:168px;margin:4px auto 0;border-radius:50%;border:3px solid var(--kachel-rand);background:radial-gradient(circle at 50% 40%,var(--flaeche2),var(--bg))}
+.trommel::after{content:'';position:absolute;left:50%;bottom:-15px;width:30px;height:15px;margin-left:-15px;border-radius:0 0 8px 8px;background:var(--kachel-rand)}
+.kugeln{position:absolute;inset:0}
+.kugel{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--text);transform:translate(var(--x),var(--y))}
+.kugel:nth-child(3n){background:var(--rot)}.kugel:nth-child(3n+2){background:var(--rosa)}
+.dreht .kugeln{animation:drehen 3.7s both}
+.dreht .w1{animation:weg .2s 1.6s both}.dreht .w2{animation:weg .2s 3.7s both}
+@keyframes drehen{0%{transform:rotate(0)}43%{transform:rotate(900deg)}57%{transform:rotate(900deg)}100%{transform:rotate(1800deg)}}
+@keyframes weg{to{opacity:0}}
+.lteam{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;min-height:80px;margin-top:24px;text-align:center}
+.lteam small{flex-basis:100%;color:var(--leise);font-size:14px}
+.lname{font-family:var(--anzeige);font-size:30px;line-height:1;padding:10px 18px;border-radius:999px;background:var(--text);color:#161313}
+.lname.garfield,.lliste .gf{background:#f28c28;color:#161313}
+.und{font-family:var(--anzeige);font-size:24px;color:var(--leise)}
+.los1{animation:raus .5s 1.6s both}.los2{animation:raus .5s 3.7s both}
+@keyframes raus{from{opacity:0;transform:translateY(-64px) scale(.25)}to{opacity:1;transform:none}}
+.spaet{animation:zeigen 0s 4.2s both}
+@keyframes zeigen{from{visibility:hidden}to{visibility:visible}}
+.lliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lliste li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:48px;padding:6px 14px;border-radius:12px;background:var(--flaeche2);font-weight:600}
+.lliste li>span{font-family:var(--anzeige);font-size:20px;color:var(--leise);min-width:1.4em}
+.lliste .gf{padding:2px 8px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){.dreht .kugeln,.dreht .kugel{animation:none}.los1,.los2{animation:einblenden .3s both}.spaet{animation:none}}
+@keyframes einblenden{from{opacity:0}}
+
 /* Tablet quer */
 .quer{flex:1;display:flex;min-height:0}
 .quer .main{min-width:0}
@@ -258,13 +285,16 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 // Stammdaten kommen aus daten/stammdaten.json (wie in der KCSB-Kasse), siehe start() unten.
 let M,V,HAEUFIG,SPIEL,WEITERE,SCHNELL,preis,RUECKFRAGE;
 const KEY='kcsb.abend',ARCHIV='kcsb.archiv';
-const DATEN=['datum','erstellt','people','gaeste','present','deckel','ev','runde','runden','drinks','fb','essen','closed'];
+const DATEN=['datum','erstellt','people','gaeste','present','deckel','ev','runde','runden','drinks','fb','essen','closed','los'];
 let speicherFehler=false,wl=null;
 // Clubregel: Bei diesen Vergehen zahlt der Werfer nicht, sondern alle anderen Anwesenden je einen Strich
 const ANDERE_ZAHLEN=['Alle 9','Kranz Hand'];
 const prText=v=>eur(preis[v])+(ANDERE_ZAHLEN.includes(v)?' · alle anderen':'');
 const HAKEN='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MINUS='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const WUERFEL='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></g></svg>';
+const GARFIELD='Garfield',LOS_MS=4200,ruhig=matchMedia('(prefers-reduced-motion: reduce)');
+const zufall=k=>crypto.getRandomValues(new Uint32Array(1))[0]%k;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
@@ -272,7 +302,7 @@ const kurz=c=>c%100?(c/100).toFixed(2).replace('.',','):String(c/100);
 let n=0,tt=null,lpT=null,lp=false,hist=0,histOk=true,drag=null,S;
 
 // Format sv-SE ist JJJJ-MM-TT in Ortszeit
-function leer(){return {datum:new Date().toLocaleDateString('sv-SE'),erstellt:'',code:null,view:'strafen',people:[...M],gaeste:new Set(),present:new Set(),deckel:new Set(),ev:[],runde:{drink:'',zahlt:null},runden:[],drinks:['Korn','Ouzo','Sambuca','Jägermeister','Berliner Luft','Grüner Kümmerling','Bailey’s','Dirty Harry'],fb:false,essen:{},closed:false,sheet:null,sticky:false,letzte:null,ov:null,toast:null,fokus:false,neu:null,kopiert:null,kopierFehler:null,tview:'zettel',korr:false,selP:null,selV:null}}
+function leer(){return {datum:new Date().toLocaleDateString('sv-SE'),erstellt:'',code:null,view:'strafen',people:[...M],gaeste:new Set(),present:new Set(),deckel:new Set(),ev:[],runde:{drink:'',zahlt:null},runden:[],drinks:['Korn','Ouzo','Sambuca','Jägermeister','Berliner Luft','Grüner Kümmerling','Bailey’s','Dirty Harry'],fb:false,essen:{},closed:false,los:null,sheet:null,sticky:false,letzte:null,ov:null,toast:null,fokus:false,neu:null,kopiert:null,kopierFehler:null,tview:'zettel',korr:false,selP:null,selV:null}}
 function zeit(){return new Date().toTimeString().slice(0,5)}
 function add(e){e.id=++n;e.t=zeit();e.c=e.c||0;S.ev.push(e);return e}
 function speichern(){
@@ -357,7 +387,7 @@ function nav(){
   const k=S.closed?0:S.runden.filter(r=>!r.bestellt).length;
   return '<nav class="nav" aria-label="Bereiche">'+[['strafen','Strafen'],['schnaps','Schnaps'],['zettel','Zettel']].map(([v,l])=>'<button data-a="view" data-v="'+v+'"'+(S.view===v?' aria-current="page"':'')+'>'+l+(v==='schnaps'&&k?'<span class="badge">'+k+'</span><span class="sr"> nicht bestellt</span>':'')+'</button>').join('')+'</nav>';
 }
-function aktionen(){return '<div class="akt">'+(S.fb?'':'<button class="btn gruen" data-a="fbstart">Fußball starten</button>')+'<button class="btn rot" data-a="ende">Spielende</button></div>'}
+function aktionen(){return '<div class="akt"><button class="btn wuerfel" data-a="los" aria-label="Teams auslosen" title="Teams auslosen">'+WUERFEL+'</button>'+(S.fb?'':'<button class="btn gruen" data-a="fbstart">Fußball starten</button>')+'<button class="btn rot" data-a="ende">Spielende</button></div>'}
 function toastHtml(){return '<div class="toast" role="status"><span>'+esc(S.toast.txt)+'</span>'+(S.toast.undo?'<button data-a="toastundo">Rückgängig</button>':'')+'</div>'}
 
 function streifen(){
@@ -387,6 +417,18 @@ function rail(){
   if(!S.closed&&nx>0)h+='<p class="leise" style="margin-top:8px">'+(nx===1?'Wer zahlt?':'Wer trinkt?')+'</p><div class="pgrid" style="margin-top:6px">'+anwesend().map(p=>'<button class="pk" data-a="fuenf" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('')+
     '</div><button class="lnk" data-a="schnapsaendern">Schnaps ändern</button> <button class="lnk" data-a="fuenfweg">Letzte 5 zurücknehmen</button>';
   return h+rundenListe();
+}
+// Topf: alle Anwesenden, bei ungerader Zahl mit Garfield; Gezogene sind raus. Ändert sich die Anwesenheit, geht es von vorn los.
+function losStand(){
+  const da=anwesend(),basis=da.join('|');
+  if(!S.los||S.los.basis!==basis)S.los={basis,teams:[],offen:null};
+  const raus=new Set([...S.los.teams.flat(),...(S.los.offen||[])]);
+  return {L:S.los,topf:[...da,...(da.length%2?[GARFIELD]:[])].filter(p=>!raus.has(p))};
+}
+function trommel(k,an){
+  k=Math.min(k,14);
+  return '<div class="trommel'+(an?' dreht':'')+'" aria-hidden="true"><div class="kugeln">'+Array.from({length:k},(_,i)=>{const w=i*2.4,r=20+(i%3)*18;
+    return '<span class="kugel'+(an&&i>=k-2?' w'+(i-k+3):'')+'" style="--x:'+Math.round(Math.cos(w)*r)+'px;--y:'+Math.round(Math.sin(w)*r)+'px"></span>'}).join('')+'</div></div>';
 }
 function rundenListe(){
   const fertig=[...S.runden].reverse(),offen=S.runden.filter(r=>!r.bestellt);
@@ -479,7 +521,19 @@ function overlay(){
       '<h3>Gast hinzufügen</h3><div class="zeile"><input id="gast" maxlength="20" placeholder="Name des Gastes" autocomplete="off" aria-label="Name des Gastes"><button class="btn" data-a="gast">Hinzufügen</button></div>',
       '<button class="btn rot breit" data-a="ovzu">'+(o.neu?'Los':'Fertig')+'</button>');
   }
-  if(o.k==='confirm')return rahmen(o.titel,(o.betrag!=null?'<div class="betrag">'+eur(o.betrag)+'</div>':'')+(o.text?'<p style="margin-top:8px">'+esc(o.text)+'</p>':''),zwei('<button class="btn ghost" data-a="ovzu">Abbrechen</button>','<button class="btn rot" data-a="ja">'+esc(o.ok)+'</button>'));
+  if(o.k==='confirm')return rahmen(o.titel,(o.betrag!=null?'<div class="betrag">'+eur(o.betrag)+'</div>':'')+(o.text?'<p style="margin-top:8px">'+esc(o.text)+'</p>':''),zwei('<button class="btn ghost" data-a="'+(o.zurueck||'ovzu')+'">Abbrechen</button>','<button class="btn rot" data-a="ja">'+esc(o.ok)+'</button>'));
+  if(o.k==='los'){
+    const {L,topf}=losStand(),an=!!o.zieht&&Date.now()-o.zieht<LOS_MS,weit=(a,b)=>'<div class="zwei weit-r">'+a+b+'</div>',zu='<button class="btn ghost" data-a="ovzu">Schließen</button>';
+    const pill=(p,i)=>'<span class="lname'+(p===GARFIELD?' garfield':'')+(an?' los'+i:'')+'">'+esc(p)+'</span>';
+    let h=trommel(topf.length+(an?2:0),an);
+    h+=L.offen?'<p class="lteam"><small>Team '+(L.teams.length+1)+'</small>'+pill(L.offen[0],1)+'<span class="und'+(an?' los2':'')+'">&amp;</span>'+pill(L.offen[1],2)+'</p>':
+      '<p class="lteam leise">'+(topf.length?'Im Topf: '+esc(topf.join(', ')):L.teams.length?'Alle Teams sind ausgelost.':'Noch niemand anwesend.')+'</p>';
+    if(L.teams.length)h+='<h3>Teams</h3><ol class="lliste">'+L.teams.map((t,i)=>'<li><span>'+(i+1)+'</span>'+t.map(p=>'<b'+(p===GARFIELD?' class="gf"':'')+'>'+esc(p)+'</b>').join(' &amp; ')+'</li>').join('')+'</ol>';
+    if(!an&&(L.teams.length||L.offen)&&(topf.length||L.offen))h+='<button class="lnk" data-a="losneu">Neu auslosen</button>';
+    return rahmen('Teams auslosen',h,L.offen?weit(zu,'<button class="btn rot'+(an?' spaet':'')+'" data-a="losok">Team bestätigen</button>'):
+      topf.length?weit(zu,'<button class="btn rot" data-a="losen">'+(L.teams.length?'Nächstes Team auslosen':'Auslosen')+'</button>'):
+      L.teams.length?weit(zu,'<button class="btn rot" data-a="losneu">Neu auslosen</button>'):'<button class="btn breit" data-a="ovzu">Schließen</button>');
+  }
   if(o.k==='fuenf'){
     const r=S.runde,nx=naechste();
     if(nx===0||o.drinkNeu)return rahmen(nx===0?'Erste 5: Welcher Schnaps?':'Schnaps ändern',slots()+drinkWahl('aktuell',r.drink),
@@ -587,6 +641,7 @@ const tog=(s,p)=>{s.has(p)?s.delete(p):s.add(p)};
 const JA={
   buche:d=>buche(d.p,d.v),
   neu:()=>{if(!archivieren())return;const h=hist;S=leer();oeffneOv({k:'start',neu:true});hist=h},
+  losneu:()=>{S.los=null;oeffneOv({k:'los'})},
   rundeweg:d=>{const i=S.runden.findIndex(r=>r.id===d.id);if(i<0)return;const snap=schnapsSnap();S.runden.splice(i,1);toast('Schnaps-Runde gelöscht',[{typ:'schnaps',snap}])}
 };
 const A={
@@ -668,6 +723,12 @@ const A={
     S.ov=null;vib([30,60,30]);toast(txt,[{typ:'del',ids},{typ:'fb',wert:warFb}]);
   },
   start:()=>oeffneOv({k:'start'}),
+  los:()=>{if(!S.closed)oeffneOv({k:'los'})},
+  // Das Los steht sofort fest; die Trommel zeigt es nur. Bestätigen ist der einzige Weg weiter.
+  losen:()=>{const {L,topf}=losStand();if(S.closed||L.offen||topf.length<2)return;const a=topf.splice(zufall(topf.length),1)[0],b=topf[zufall(topf.length)];
+    L.offen=[a,b];S.ov.zieht=Date.now();setTimeout(()=>ansage('Team '+(L.teams.length+1)+': '+a+' und '+b),ruhig.matches?0:LOS_MS)},
+  losok:()=>{const L=S.los;if(!L||!L.offen)return;L.teams.push(L.offen);L.offen=null;S.ov.zieht=0},
+  losneu:()=>oeffneOv({k:'confirm',titel:'Neu auslosen?',text:'Alle bisher gezogenen Teams werden verworfen.',ok:'Neu auslosen',aktion:'losneu',zurueck:'los'}),
   anw:d=>{tog(S.present,d.p);if(!S.present.has(d.p))S.deckel.delete(d.p)},
   deckel:d=>{if(S.present.has(d.p))tog(S.deckel,d.p)},
   gast:()=>{const inp=$('#gast'),v=inp?inp.value.trim():'';if(!v){if(inp)inp.focus();return 'nr'}if(!S.people.some(x=>x.toLowerCase()===v.toLowerCase())){S.people.push(v);S.gaeste.add(v);S.present.add(v)}},

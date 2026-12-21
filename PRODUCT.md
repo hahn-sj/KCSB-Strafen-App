@@ -29,7 +29,7 @@ Die App ist auf die Regeln genau dieses Clubs gebaut, nicht auf Kegelstrafen im 
 - Kegelabend einmal im Monat, am dritten Samstag. Meist 9 bis 12 Anwesende, Gäste selten und bisher nie mehr als zwei. Abende mit mehr Gästen waren keine normalen Strafen-Abende.
 - Der Papierzettel „KCSB-Zettel v2“ (A4 quer) hat eine Spalte pro Person und eine Zeile pro Vergehen. Gezählt wird in Strichlisten mit Fünferbündeln. Weitere Zeilen: Anwesend, Großer Deckel, vier Zeilen „versch. Geldbeträge“, Essen, Fußball Sieg, Tor, Vorlage. Die Rückseite ist die Schnaps-Liste (Getränk, zahlt, trinkt).
 - Einzelstriche sind der Normalfall. Dass eine Person mehrere Strafen auf einmal bekommt, ist selten.
-- Gespielt werden Einzelspiele, Spiele mit zugelosten Partnern und Fußball. Teams wechseln innerhalb eines Abends. Am Ende eines Spiels werden die Verlierer gesammelt notiert.
+- Gespielt werden Einzelspiele, Spiele mit zugelosten Partnern und Fußball. Teams wechseln innerhalb eines Abends. Am Ende eines Spiels werden die Verlierer gesammelt notiert. Für 2er-Spiele lost die App die Teams aus; bei ungerader Zahl spielt die fiktive Figur Garfield mit. Die Auslosung wirkt nicht auf Strafen oder Export.
 - Tore und Vorlagen beim Fußball werden laufend während des Spiels erfasst.
 - Bei Spielen mit Einzelwertung bekommt jeder Mitspieler je nach Abschneiden einen eigenen Betrag. Feste Staffeln gibt es nicht.
 - 5er-Schnaps: Wer die erste 5 wirft, sucht einen Schnaps aus, die zweite 5 zahlt, die dritte 5 trinkt. Danach beginnt der Zyklus neu. Er läuft den ganzen Abend nebenher, in jedem Spiel, auch beim Fußball.

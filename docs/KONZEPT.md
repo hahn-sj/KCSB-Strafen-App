@@ -102,6 +102,10 @@ Jede geworfene 5 ist ein Tipp auf den 5er-Streifen. Die App führt den Dreier-Zy
 
 Dieselbe Person darf zahlen und trinken. Fünfen zählen in jedem Spiel, auch beim Fußball. „Letzte 5 zurücknehmen“ wirkt nur auf die laufende Runde. Fertige Runden sind eigene Einträge: Sie lassen sich im Bereich Schnaps antippen, um das Getränk zu ändern oder die Runde zu löschen, und verschieben sich dabei nie gegenseitig. Ist eine Runde bestellt, hakt man sie rechts mit einem Tipp ab; darüber steht, was noch offen ist (etwa „2× Korn, 1× Ouzo“), mit „Alle bestellt“ für alle auf einmal. Bestellte Runden bleiben an ihrem Platz, erscheinen durchgestrichen und gehen als `durchgestrichen` an die Kasse, wo sie mitzählen. Am Handy zeigt der Reiter Schnaps die Zahl der offenen Runden. Ein angefangener Zyklus verfällt beim Abschluss.
 
+### Team-Auslosung
+
+Für Spiele mit zugelosten 2er-Teams. Der Würfelknopf neben „Spielende“ öffnet das Fenster mit der Lostrommel; im Topf sind alle Anwesenden, bei ungerader Zahl zusätzlich Garfield. „Auslosen“ dreht die Trommel und zeigt nacheinander zwei Namen, „Team bestätigen“ setzt das Team in die Liste, „Nächstes Team auslosen“ zieht weiter, bis der Topf leer ist. „Neu auslosen“ fragt nach und beginnt von vorn, ebenso jede Änderung der Anwesenheit. Die Teams haben keine Folgen für Strafen oder Export.
+
 ### Essen
 
 Menü, „Essen“: Liste der Anwesenden, Gericht als Freitext. Bereits eingegebene Gerichte erscheinen als Tasten.

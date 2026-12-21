@@ -46,6 +46,35 @@ try {
   await klick('[data-a="anw"][data-p="Benno"]');
   await klick('[data-a="anw"][data-p="Kim"]');
   await klick('.fuss [data-a="ovzu"]');
+
+  // Team-Auslosung: zwei Anwesende ergeben ein Team; ein Dritter bringt Garfield in den Topf und beginnt von vorn
+  const teams = `[...document.querySelectorAll('.lliste li')].map(l => [...l.querySelectorAll('b')].map(b => b.textContent).sort().join('+'))`;
+  const losen = async () => {
+    await klick('[data-a="losen"]');
+    assert.equal(await js(`getComputedStyle(document.querySelector('[data-a="losok"]')).visibility`), 'hidden');
+    await klick('[data-a="losok"]');
+  };
+  const ulf = async () => { await klick('[data-a="menu"]'); await klick('[data-a="start"]'); await klick('[data-a="anw"][data-p="Ulf"]'); await klick('.fuss [data-a="ovzu"]'); };
+  await klick('[data-a="los"]');
+  await losen();
+  assert.deepEqual(await js(teams), ['Benno+Kim']);
+  assert.match(await js(`document.querySelector('.lteam').textContent`), /Alle Teams sind ausgelost/);
+  await klick('[data-a="ovzu"]');
+  await ulf();
+  await klick('[data-a="los"]');
+  assert.equal(await js(`document.querySelector('.lteam').textContent`), 'Im Topf: Ulf, Kim, Benno, Garfield');
+  await losen();
+  await losen();
+  assert.deepEqual((await js(teams)).flatMap(x => x.split('+')).sort(), ['Benno', 'Garfield', 'Kim', 'Ulf']);
+  await klick('[data-a="losneu"]');
+  await klick('[data-a="ja"]');
+  assert.equal(await js(`document.querySelectorAll('.lliste li').length`), 0);
+  await klick('[data-a="ovzu"]');
+  await ulf();
+  await klick('[data-a="los"]');
+  await losen();
+  await klick('[data-a="ovzu"]');
+
   await klick('.kachel[data-p="Benno"]');
   await klick('[data-a="strich"][data-v="Pudel"]');
   assert.match(await js(benno), /1 Strich.*0,25/);
@@ -103,6 +132,9 @@ try {
   await cdp('Page.reload');
   assert.match(await bis(() => js(benno), 'Neustart offline'), /2 Striche.*0,75/);
   assert.equal(await js('!!navigator.serviceWorker.controller'), true);
+  await klick('[data-a="los"]');
+  assert.deepEqual(await js(teams), ['Benno+Kim']);
+  await klick('[data-a="ovzu"]');
   assert.equal(await js(`document.fonts.ready.then(() => document.fonts.check('600 24px "Barlow Condensed"'))`), true);
 
   // Export offline: Abschluss zeigt QR-Code und Code im Format der Kasse (SPEC 7.1)
@@ -119,7 +151,7 @@ try {
     [['Kim', 'Alle 9 1', null], ['Benno', 'Pudel 1, Gasse 1', null]]);
   assert.deepEqual(d.schnapsliste.zeilen.map(z => [z.getraenk, z.zahlt, z.trinkt, z.durchgestrichen]), [['Korn', 'Kim', 'Benno', true]]);
   assert.deepEqual(fehler, []);
-  console.log('ok: Reihenfolge, Strich, iPad quer (Zelle, Korrigieren, Kacheln, Alle 9, Fußball oben), Speichern, Schnaps bestellt, Neustart offline mit Schriften, Export');
+  console.log('ok: Reihenfolge, Team-Auslosung, Strich, iPad quer (Zelle, Korrigieren, Kacheln, Alle 9, Fußball oben), Speichern, Schnaps bestellt, Neustart offline mit Schriften, Export');
   ws.close();
 } finally {
   server.kill();

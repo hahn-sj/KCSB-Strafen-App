@@ -6,6 +6,7 @@
 <title>KCSB Strafen</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#000000">
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
@@ -83,9 +84,10 @@ p{margin:0}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
 .kachel{min-height:88px;border-radius:var(--r-m);background:var(--kachel);border:1px solid var(--kachel-rand);padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.kn{font-family:var(--anzeige);font-size:24px;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kn{font-family:var(--anzeige);font-size:24px;line-height:1.05;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .ks{font-size:14px;color:var(--leise)}
 .kb{font-weight:600;font-variant-numeric:tabular-nums;color:var(--rosa)}
+.kb.null{color:var(--leise)}
 .kachel.plus{border-style:dashed;background:none;color:var(--leise);font-size:15px;justify-content:center}
 .gesperrt .kachel{background:transparent}
 .hinweis{font-size:14px;color:var(--leise);margin-top:12px}
@@ -135,18 +137,20 @@ p{margin:0}
 .vt{min-height:58px;border-radius:12px;background:var(--kachel);border:1px solid var(--kachel-rand);padding:6px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;font-weight:600;line-height:1.2}
 .vt.gruen{background:var(--gruen);border-color:var(--gruen);color:#04180c;font-size:19px;align-items:center}
 .pr{font-size:14px;font-weight:500;color:var(--leise);font-variant-numeric:tabular-nums}
-.liste{display:flex;flex-direction:column;gap:6px}
+.liste{display:flex;flex-direction:column;gap:8px}
 .vz{min-height:52px;border-radius:12px;background:var(--flaeche2);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:500;width:100%}
 .vz:disabled{background:var(--flaeche)}
 .vz .pr{flex:none}
 /* Schnaps-Runden: Haken = bestellt (auf Papier durchgestrichen, zählt mit) */
-.rz{display:flex;gap:6px}
+.rz{display:flex;gap:8px}
 .rz .vz{flex:1}
 .rz.best .vz{color:var(--leise)}
 .rz.best .vz b{text-decoration:line-through}
 .haken{width:52px;flex:none;border-radius:12px;border:1px solid var(--kachel-rand);display:grid;place-items:center;color:var(--leise)}
 .haken[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#161313}
 .haken:disabled{border-color:transparent}
+.zeile .haken{align-self:stretch}
+.dkopf{width:52px;margin:0 0 4px auto;text-align:center;font-size:14px;line-height:1.1;font-weight:600;color:var(--leise)}
 .offen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:8px}
 .offen span{font-weight:600}
 .badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;margin-left:6px;border-radius:12px;background:var(--rot);color:#fff;font-size:14px}
@@ -162,23 +166,26 @@ p{margin:0}
 .zeile{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .datum{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:600}
 .datum input{flex:1;width:auto;min-width:0}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .seg .chip{padding:0 6px;font-size:15px}
 input,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--kachel-rand);background:var(--bg);padding:10px 12px;font-size:16px}
 .zeile input{flex:1;width:auto;min-width:0}
 textarea{min-height:110px;font-size:14px;word-break:break-all;resize:none;margin-top:8px}
 textarea.text{word-break:normal;min-height:180px}
 .lnk{min-height:44px;padding:0 2px;color:var(--leise);font-size:15px;text-decoration:underline;text-underline-offset:3px;margin-top:8px}
-details summary{min-height:44px;display:flex;align-items:center;color:var(--leise);cursor:pointer}
+details summary{min-height:44px;display:flex;align-items:center;gap:10px;color:var(--leise);cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:'';width:7px;height:7px;margin-left:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+details[open] summary::before{transform:rotate(45deg)}
 
-.ew{display:grid;grid-template-columns:minmax(64px,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linie)}
+.ew{display:grid;grid-template-columns:minmax(64px,1fr) minmax(0,292px);align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linie)}
 .ew-n{display:flex;flex-direction:column;min-width:0}
 .ew-n b{font-family:var(--anzeige);font-size:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ew-n span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--leise)}
 .ew-n span.kb{color:var(--rosa)}
-.ew-c{display:flex;gap:6px}
-.ew-c .chip{min-width:52px;padding:0 6px;font-size:15px}
-.ew-c .c0{min-width:48px;background:none;border:1px solid var(--kachel-rand)}
+.ew-c{display:flex;gap:8px}
+.ew-c .chip{flex:1 1 0;min-width:44px;padding:0 4px;font-size:15px}
+.ew-c .c0{background:none;border:1px solid var(--kachel-rand)}
 
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .slot{border:1px dashed var(--kachel-rand);border-radius:12px;padding:8px 10px;min-height:68px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -193,7 +200,7 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 .runde-akt{background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:var(--r-m);padding:12px}
 .runde-akt .btn{margin-top:12px}
 
-.pruef{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.pruef{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .pruef li{background:var(--flaeche2);border-radius:10px;padding:6px 6px 6px 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px}
 .pruef li.warn{font-weight:600}
 .pruef li.ok{background:var(--gruen-tief)}
@@ -234,7 +241,8 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 .zettel .klar td{font-family:var(--lauf);font-size:14px;letter-spacing:0}
 
 /* Team-Auslosung: Lostrommel für 2er-Teams; reiner Zufall, ohne Folgen für den Abend */
-.akt .btn.wuerfel{flex:none;width:52px;padding:0;display:grid;place-items:center}
+.akt .btn.wuerfel{flex:none;width:56px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;line-height:1}
+.wuerfel svg{width:22px;height:22px}
 .trommel{position:relative;isolation:isolate;width:180px;height:180px;margin:6px auto 0;border-radius:50%;border:3px solid var(--kachel-rand);background:radial-gradient(circle at 50% 36%,#2e2626,var(--bg) 74%);transition:border-color .3s}
 .trommel::before{content:'';position:absolute;left:20%;top:11%;width:36%;height:17%;border-radius:50%;background:rgba(255,255,255,.07);transform:rotate(-26deg);z-index:1}
 .trommel::after{content:'';position:absolute;left:50%;bottom:-16px;width:32px;height:16px;margin-left:-16px;border-radius:0 0 9px 9px;background:var(--kachel-rand);z-index:-1}
@@ -251,8 +259,8 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 .lname{display:block}
 .puls{position:absolute;inset:-4px;border-radius:999px;border:3px solid var(--rot);opacity:0;pointer-events:none}
 .show{cursor:pointer}
-.lliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.lliste li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:48px;padding:6px 14px;border-radius:12px;background:var(--flaeche2);font-weight:600}
+.lliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lliste li{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;min-height:48px;padding:6px 14px;border-radius:12px;background:var(--flaeche2);font-weight:600}
 .lliste li>span{font-family:var(--anzeige);font-size:20px;color:var(--leise);min-width:1.4em}
 .lliste .gf{padding:2px 8px;border-radius:999px}
 
@@ -307,7 +315,7 @@ const bahn=(a,r)=>'rotate('+a+'deg) translateX('+r+'px) rotate('+(-a)+'deg)';
 const zufall=k=>crypto.getRandomValues(new Uint32Array(1))[0]%k;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const eur=c=>(c/100).toFixed(2).replace('.',',')+' €';
+const eur=c=>(c/100).toFixed(2).replace('.',',')+'\u00a0€';
 const kurz=c=>c%100?(c/100).toFixed(2).replace('.',','):String(c/100);
 let n=0,tt=null,lpT=null,lp=false,hist=0,histOk=true,drag=null,S;
 
@@ -395,7 +403,8 @@ function render(){
   if(S.sheet&&altS===S.sheet&&S.neu!=='sheet'){const e=$('.blatt .inhalt');if(e)e.scrollTop=pos.ib}
   if(S.ov&&altO===okey&&S.neu!=='ov'){const e=$('.ov .inhalt');if(e)e.scrollTop=pos.io}
   app.dataset.v=vkey;app.dataset.o=okey;app.dataset.s=S.sheet||'';
-  if(S.fokus){const t=document.querySelectorAll('.ebene .titel');if(t.length)t[t.length-1].focus({preventScroll:true});S.fokus=false}
+  if(S.fokus){const t=document.querySelectorAll('.ebene .titel'),g=S.ov&&S.ov.k==='essenEdit'&&!Object.keys(S.essen).length&&$('#gericht');
+    if(g)g.focus();else if(t.length)t[t.length-1].focus({preventScroll:true});S.fokus=false}
   S.neu=null;
   if(histOk&&ebene&&!hist){try{history.pushState({kcsb:1},'');hist=1}catch(e){histOk=false}}
 }
@@ -408,7 +417,7 @@ function nav(){
   const k=S.closed?0:S.runden.filter(r=>!r.bestellt).length;
   return '<nav class="nav" aria-label="Bereiche">'+[['strafen','Strafen'],['schnaps','Schnaps'],['zettel','Zettel']].map(([v,l])=>'<button data-a="view" data-v="'+v+'"'+(S.view===v?' aria-current="page"':'')+'>'+l+(v==='schnaps'&&k?'<span class="badge">'+k+'</span><span class="sr"> nicht bestellt</span>':'')+'</button>').join('')+'</nav>';
 }
-function aktionen(){return '<div class="akt"><button class="btn wuerfel" data-a="los" aria-label="Teams auslosen" title="Teams auslosen">'+WUERFEL+'</button>'+(S.fb?'':'<button class="btn gruen-r" data-a="fbstart">Fußball starten</button>')+'<button class="btn rot" data-a="ende">Spielende</button></div>'}
+function aktionen(){return '<div class="akt"><button class="btn wuerfel" data-a="los" aria-label="Teams auslosen">'+WUERFEL+'Teams</button>'+(S.fb?'':'<button class="btn gruen-r" data-a="fbstart">Fußball starten</button>')+'<button class="btn rot" data-a="ende">Spielende</button></div>'}
 function toastHtml(){return '<div class="toast" role="status"><span>'+esc(S.toast.txt)+'</span>'+(S.toast.undo?'<button data-a="toastundo">Rückgängig</button>':'')+'</div>'}
 
 function streifen(){
@@ -418,9 +427,9 @@ function streifen(){
 }
 function vStrafen(){
   return (S.closed?'':streifen())+'<div class="grid'+(S.closed?' gesperrt':'')+'">'+
-  anwesend().map(p=>{const k=striche(p);return '<button class="kachel" data-a="person" data-p="'+esc(p)+'"><span class="kn">'+esc(p)+'</span><span class="ks">'+k+(k===1?' Strich':' Striche')+'</span><span class="kb">'+eur(summe(p))+'</span></button>'}).join('')+
+  anwesend().map(p=>{const k=striche(p);return '<button class="kachel" data-a="person" data-p="'+esc(p)+'"><span class="kn">'+esc(p)+'</span><span class="ks">'+k+(k===1?' Strich':' Striche')+'</span><span class="kb'+(summe(p)?'':' null')+'">'+eur(summe(p))+'</span></button>'}).join('')+
   (S.closed?'':'<button class="kachel plus" data-a="start">+ Weitere Person</button>')+'</div>'+
-  (S.closed?'':'<p class="hinweis">Name antippen, dann Vergehen. Lang drücken hält das Blatt für mehrere Striche offen.</p>');
+  (S.closed||S.ev.length?'':'<p class="hinweis">Name antippen, dann Vergehen. Lang drücken hält das Blatt für mehrere Striche offen.</p>');
 }
 function slots(){
   const r=S.runde,nx=naechste();
@@ -462,8 +471,8 @@ function losShow(txt){
   const flug=[...ov.querySelectorAll('.lflug')];let uhr=0;
   const frei=()=>{if(losEnde!==frei)return;losEnde=null;clearTimeout(uhr);
     try{document.getAnimations().forEach(a=>{const z=a.effect&&a.effect.target;if(z&&ov.contains(z))a.finish()})}catch(e){}
-    tr.classList.remove('dreht');ok.style.visibility='';ok.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:AUS});ansage(txt)};
-  losEnde=frei;ok.style.visibility='hidden';
+    tr.classList.remove('dreht');ok.disabled=false;ok.textContent=okTxt;ansage(txt)};
+  const okTxt=ok.textContent;losEnde=frei;ok.disabled=true;ok.textContent='Zieht …';
   try{
     if(ruhig.matches){
       [flug[0],und,flug[1]].forEach((el,i)=>el.animate([{opacity:0},{opacity:1}],{duration:260,delay:i*350,fill:'backwards'}));
@@ -501,10 +510,10 @@ function rundenListe(){
   const fertig=[...S.runden].reverse(),offen=S.runden.filter(r=>!r.bestellt);
   let h='<h3>Fertige Runden</h3>';
   if(!fertig.length)return h+'<p class="leer-s">Noch keine fertige Runde. Drei Fünfen ergeben eine Runde.</p>';
-  if(offen.length&&!S.closed)h+='<div class="offen"><span>Offen: '+esc(zaehlen(offen.map(r=>r.drink||'ohne Getränk')).map(([d,k])=>k+'× '+d).join(', '))+'</span><button class="btn" data-a="allebestellt">Alle bestellt</button></div>';
+  if(offen.length>1&&!S.closed)h+='<div class="offen"><span>Offen: '+esc(zaehlen(offen.map(r=>r.drink||'ohne Getränk')).map(([d,k])=>k+'× '+d).join(', '))+'</span><button class="btn" data-a="allebestellt">Alle bestellt</button></div>';
   h+='<div class="liste">'+fertig.map(x=>'<div class="rz'+(x.bestellt?' best':'')+'"><button class="vz" data-a="runde" data-id="'+x.id+'"'+(S.closed?' disabled':'')+'><span><b>'+esc(x.drink||'Getränk nachtragen')+'</b><br><span class="pr">'+esc(x.zahlt)+' zahlt · '+esc(x.trinkt)+' trinkt'+(x.bestellt?' · bestellt':'')+'</span></span><span class="pr">'+x.t+'</span></button>'+
-    '<button class="haken" data-a="bestellt" data-id="'+x.id+'" aria-pressed="'+!!x.bestellt+'" aria-label="'+esc((x.drink||'Runde')+' von '+x.t)+' bestellt"'+(S.closed?' disabled':'')+'>'+HAKEN+'</button></div>').join('')+'</div>';
-  return h+(S.closed?'':'<p class="hinweis">Haken heißt bestellt; die Runde bleibt für die Abrechnung erhalten. Runde antippen, um das Getränk zu ändern oder sie zu löschen.</p>');
+    '<button class="haken" data-a="bestellt" data-id="'+x.id+'" aria-pressed="'+!!x.bestellt+'" aria-label="'+esc((x.drink||'Runde')+' von '+x.t)+' bestellt"'+(S.closed?' disabled':'')+'>'+(x.bestellt?HAKEN:'')+'</button></div>').join('')+'</div>';
+  return h+(S.closed||S.runden.some(r=>r.bestellt)?'':'<p class="hinweis">Haken heißt bestellt; die Runde bleibt für die Abrechnung erhalten. Runde antippen, um das Getränk zu ändern oder sie zu löschen.</p>');
 }
 // t: Zellen sind antippbar (Tablet quer), sonst nur Anzeige (Handy)
 function vZettel(t){
@@ -521,17 +530,17 @@ function vZettel(t){
   h+=row('versch. Geldbeträge','',ps.map(p=>{const s=L.filter(e=>e.p===p&&e.type==='sonder').reduce((a,e)=>a+e.c,0);return zelle(p,'sonder',s?eur(s):'')}),'klar');
   h+=[['sieg','Fußball: Sieg'],...(oben?[]:TV)].map(x=>fb(x,'')).join('');
   h+=row('Essen','',ps.map(p=>zelle(p,'essen',esc(S.essen[p]||''))),'klar');
-  const hin=!t?'Namen antippen für die Einzelansicht. Seitlich wischen für weitere Personen.':S.korr?'Korrigieren: Der nächste Tipp entfernt dort einen Eintrag.':'Tipp in eine Zelle setzt einen Strich. Namen antippen für die Einzelansicht.';
-  return h+'</tbody></table></div><p class="hinweis'+(S.korr?' rosatext':'')+'">'+hin+'</p>';
+  const hin=t&&S.korr?'Korrigieren: Der nächste Tipp entfernt dort einen Eintrag.':S.ev.length?'':!t?'Namen antippen für die Einzelansicht. Seitlich wischen für weitere Personen.':'Tipp in eine Zelle setzt einen Strich. Namen antippen für die Einzelansicht.';
+  return h+'</tbody></table></div>'+(hin?'<p class="hinweis'+(S.korr?' rosatext':'')+'">'+hin+'</p>':'');
 }
 function vKacheln(){
   const P=S.selP,n=k=>P?live().filter(e=>e.p===P&&passt(k,e)).length:0;
   const vt=(k,pr,cls)=>'<button class="vt'+(cls||'')+(S.selV===k?' an':'')+'" data-a="selv" data-k="'+esc(k)+'" aria-pressed="'+(S.selV===k)+'"><span>'+esc(titel(k))+'</span><span class="pr">'+pr+(n(k)?' · '+n(k)+'×':'')+'</span></button>';
-  return '<div class="tk"><section><h3>Person</h3><div class="pg">'+anwesend().map(p=>'<button class="kachel'+(P===p?' an':'')+'" data-a="selp" data-p="'+esc(p)+'" aria-pressed="'+(P===p)+'"><span class="kn">'+esc(p)+'</span><span class="kb">'+eur(summe(p))+'</span></button>').join('')+
+  return '<div class="tk"><section><h3>Person</h3><div class="pg">'+anwesend().map(p=>'<button class="kachel'+(P===p?' an':'')+'" data-a="selp" data-p="'+esc(p)+'" aria-pressed="'+(P===p)+'"><span class="kn">'+esc(p)+'</span><span class="kb'+(summe(p)?'':' null')+'">'+eur(summe(p))+'</span></button>').join('')+
     '</div></section><section><h3>'+(P?'Vergehen für '+esc(P):S.selV?'Jetzt Person wählen':'Vergehen')+'</h3><div class="vg">'+(S.fb?vt('tor','Fußball',' gruen')+vt('vorlage','Fußball',' gruen'):'')+HAEUFIG.map(v=>vt(v,prText(v))).join('')+'</div>'+
     '<h3>Weitere Vergehen</h3><div class="vg">'+WEITERE.map(v=>vt(v,prText(v))).join('')+vt('sonder','frei')+vt('essen',P&&S.essen[P]?esc(S.essen[P]):'Freitext')+'</div>'+
     '<h3>Sonst über Spielende</h3><div class="vg">'+SPIEL.map(v=>vt(v,prText(v))).join('')+'</div></section></div>'+
-    '<p class="hinweis'+(S.korr?' rosatext':'')+'">'+(S.korr?'Korrigieren: Person und Vergehen antippen, dort wird ein Eintrag entfernt.':'Person und Vergehen antippen, Reihenfolge egal.')+'</p>';
+    (S.korr?'<p class="hinweis rosatext">Korrigieren: Person und Vergehen antippen, dort wird ein Eintrag entfernt.</p>':S.ev.length?'':'<p class="hinweis">Person und Vergehen antippen, Reihenfolge egal.</p>');
 }
 const titel=k=>({sonder:'versch. Geldbeträge',tor:'Tor',vorlage:'Vorlage',essen:'Essen'}[k]||k);
 const passt=(k,e)=>k==='sonder'?e.type==='sonder':k==='tor'||k==='vorlage'?e.type===k:e.type==='strich'&&e.v===k;
@@ -586,10 +595,10 @@ function overlay(){
   }
   if(o.k==='start'){
     const zeilen=S.people.map(p=>{const da=S.present.has(p),dk=S.deckel.has(p),gast=S.gaeste.has(p);
-      return '<div class="zeile"><button class="chip gross'+(da?' an':'')+'" data-a="anw" data-p="'+esc(p)+'" aria-pressed="'+da+'">'+esc(p)+'</button><button class="chip deckel'+(dk?' an':'')+'" data-a="deckel" data-p="'+esc(p)+'" aria-pressed="'+dk+'"'+(da?'':' disabled')+'>Großer Deckel</button>'+(gast&&!hatEintraege(p)?'<button class="chip" data-a="gastweg" data-p="'+esc(p)+'">Entfernen</button>':'')+'</div>'}).join('');
-    return rahmen(o.neu?'Neuer Abend':'Anwesenheit und Gäste','<label class="datum"><span>Kegelabend am</span><input type="date" id="datum" value="'+S.datum+'" aria-label="Datum des Kegelabends"></label><p class="leise" style="margin-bottom:12px">'+(o.neu?'Alle Mitglieder sind als anwesend markiert. Wer fehlt, antippen. ':'Antippen schaltet zwischen anwesend und abwesend. ')+'Nur Anwesende erscheinen als Kacheln und können den Großen Deckel bekommen.</p>'+zeilen+
-      '<h3>Gast hinzufügen</h3><div class="zeile"><input id="gast" maxlength="20" placeholder="Name des Gastes" autocomplete="off" aria-label="Name des Gastes"><button class="btn" data-a="gast">Hinzufügen</button></div>',
-      '<button class="btn rot breit" data-a="ovzu">'+(o.neu?'Los':'Fertig')+'</button>');
+      return '<div class="zeile"><button class="chip gross'+(da?' an':'')+'" data-a="anw" data-p="'+esc(p)+'" aria-pressed="'+da+'">'+esc(p)+'</button>'+(gast&&!hatEintraege(p)?'<button class="chip" data-a="gastweg" data-p="'+esc(p)+'">Entfernen</button>':'')+'<button class="haken" data-a="deckel" data-p="'+esc(p)+'" aria-pressed="'+dk+'" aria-label="Großer Deckel: '+esc(p)+'"'+(da?'':' disabled')+'>'+(dk?HAKEN:'')+'</button></div>'}).join('');
+    return rahmen(o.neu?'Neuer Abend':'Anwesenheit und Gäste','<label class="datum"><span>Kegelabend am</span><input type="date" id="datum" value="'+S.datum+'" aria-label="Datum des Kegelabends"></label><p class="leise" style="margin-bottom:12px">'+(o.neu?'Alle Mitglieder sind als anwesend markiert. Wer fehlt, antippen. ':'Antippen schaltet zwischen anwesend und abwesend. ')+'Nur Anwesende erscheinen als Kacheln und können den Großen Deckel bekommen.</p><div class="dkopf" aria-hidden="true">Großer<br>Deckel</div>'+zeilen+
+      '<h3>Gast hinzufügen</h3><div class="zeile"><input id="gast" maxlength="16" placeholder="Name des Gastes" autocomplete="off" aria-label="Name des Gastes"><button class="btn" data-a="gast">Hinzufügen</button></div>',
+      '<button class="btn rot breit" data-a="ovzu"'+(o.neu&&!ps.length?' disabled>Niemand anwesend':'>'+(o.neu?'Los':'Fertig')+' · '+ps.length+' da')+'</button>');
   }
   if(o.k==='confirm')return rahmen(o.titel,(o.betrag!=null?'<div class="betrag">'+eur(o.betrag)+'</div>':'')+(o.text?'<p style="margin-top:8px">'+esc(o.text)+'</p>':''),zwei('<button class="btn ghost" data-a="'+(o.zurueck||'ovzu')+'">Abbrechen</button>','<button class="btn '+(o.gefahr?'weg':'rot')+'" data-a="ja">'+esc(o.ok)+'</button>'));
   if(o.k==='los'){
@@ -608,9 +617,8 @@ function overlay(){
     const r=S.runde,nx=naechste();
     if(nx===0||o.drinkNeu)return rahmen(nx===0?'Erste 5: Welcher Schnaps?':'Schnaps ändern',slots()+drinkWahl('aktuell',r.drink),
       '<button class="btn ghost breit" data-a="'+(nx===0?'ovzu':'drinkzurueck')+'">'+(nx===0?'Schließen':'Zurück')+'</button>');
-    return rahmen(nx===1?'Zweite 5: Wer zahlt?':'Dritte 5: Wer trinkt?',slots()+
-      '<div class="zeile" style="margin-top:12px"><span>Schnaps: <b>'+esc(r.drink)+'</b></span><button class="lnk" style="margin:0 0 0 auto" data-a="drinkaendern">Schnaps ändern</button></div><button class="lnk" style="margin-top:0" data-a="fuenfweg">Letzte 5 zurücknehmen</button>',
-      '<div class="pgrid">'+ps.map(p=>'<button class="pk" data-a="fuenf" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div><button class="btn ghost breit" data-a="ovzu">Schließen</button>');
+    return rahmen(nx===1?'Zweite 5: Wer zahlt?':'Dritte 5: Wer trinkt?',slots()+'<button class="lnk" data-a="drinkaendern">Schnaps ändern</button>',
+      '<div class="pgrid">'+ps.map(p=>'<button class="pk" data-a="fuenf" data-p="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div><div class="zwei weit-r"><button class="btn ghost" data-a="ovzu">Schließen</button><button class="btn ghost" data-a="fuenfweg">Letzte 5 zurücknehmen</button></div>');
   }
   if(o.k==='runde'){
     const x=S.runden.find(r=>r.id===o.id);if(!x)return '';
@@ -639,7 +647,7 @@ function overlay(){
   if(o.k==='essen')return rahmen('Essen','<div class="liste">'+ps.map(p=>'<button class="vz" data-a="essenp" data-p="'+esc(p)+'"><span>'+esc(p)+'</span><span class="pr">'+esc(S.essen[p]||'offen')+'</span></button>').join('')+'</div>',
     o.from==='ab'?'<button class="btn rot breit" data-a="ab">Zurück zum Abschluss</button>':'<button class="btn breit" data-a="ovzu">Fertig</button>');
   if(o.k==='essenEdit'){const g=[...new Set(Object.values(S.essen))];return rahmen('Essen: '+o.p,'<input id="gericht" value="'+esc(S.essen[o.p]||'')+'" maxlength="40" placeholder="Gericht" autocomplete="off" aria-label="Gericht">'+(g.length?'<h3>Schon bestellt</h3><div class="chips">'+g.map(x=>'<button class="chip" data-a="gericht" data-g="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>':''),
-    zwei('<button class="btn ghost" data-a="essen">Zurück</button>','<button class="btn rot" data-a="essenok">Speichern</button>'))}
+    zwei('<button class="btn ghost" data-a="'+(o.from==='zelle'?'ovzu':'essen')+'">Abbrechen</button>','<button class="btn rot" data-a="essenok">Speichern</button>'))}
   if(o.k==='ab'){
     const fehlt=ps.filter(p=>!S.essen[p]),r=S.runde,ang=(r.drink?1:0)+(r.zahlt?1:0),ohne=S.runden.filter(x=>!x.drink).length,nb=S.runden.filter(x=>!x.bestellt).length;
     let h='<p class="leise">Abschließen sperrt den Abend und erstellt den Code für die Kasse. Mit „Wieder öffnen“ lässt er sich danach noch ändern.</p><h3>Lückenprüfung</h3><ul class="pruef">';
@@ -848,7 +856,10 @@ const A={
   },
   neu:()=>{
     if(S.closed){oeffneOv({k:'confirm',titel:'Neuen Abend beginnen?',text:'Der abgeschlossene Abend bleibt mit seinem Code unter „Frühere Abende“. Ist der Code schon bei der Kasse?',ok:'Neuer Abend',aktion:'neu',zurueck:'menu'});return}
-    const k=live().length;oeffneOv({k:'confirm',titel:'Diesen Abend verwerfen?',text:'Der Abend ist nicht abgeschlossen und nicht exportiert. '+k+(k===1?' Eintrag geht':' Einträge gehen')+' verloren.',ok:'Verwerfen',aktion:'neu',gefahr:true})}
+    const L=live(),k=L.length,np=new Set(L.map(e=>e.p)).size,r=S.runden.length;
+    const was=[k?k+(k===1?' Eintrag':' Einträge')+' bei '+np+(np===1?' Person':' Personen'):'',r?r+(r===1?' Schnaps-Runde':' Schnaps-Runden'):''].filter(Boolean).join(' und ');
+    oeffneOv({k:'confirm',titel:'Diesen Abend verwerfen?',betrag:L.reduce((a,e)=>a+e.c,0)||null,ok:'Verwerfen',aktion:'neu',gefahr:true,
+      text:was?was+'. Der Abend ist nicht abgeschlossen, einen Code für die Kasse gibt es dafür nicht. Unter „Frühere Abende“ bleibt er nur zum Lesen.':'Bisher ist nichts eingetragen.'})}
 };
 
 document.addEventListener('click',ev=>{

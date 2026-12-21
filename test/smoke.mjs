@@ -46,20 +46,21 @@ try {
   // Alle Mitglieder sind vorausgewählt; wer fehlt, wird abgetippt
   assert.equal(await js(`[...document.querySelectorAll('[data-a="anw"]')].every(b => b.getAttribute('aria-pressed') === 'true')`), true);
   for (const p of ['Ulf', 'Niggel', 'Chris C', 'CV', 'Wenzel', 'Hahn', 'Reidi', 'Kuhni', 'Lomme', 'Winnie']) await klick(`[data-a="anw"][data-p="${p}"]`);
+  assert.equal(await js(`document.querySelector('.fuss [data-a="ovzu"]').textContent`), 'Los · 2 da');
   await klick('.fuss [data-a="ovzu"]');
 
   // Team-Auslosung: zwei Anwesende ergeben ein Team; ein Dritter bringt Garfield in den Topf und beginnt von vorn
   const teams = `[...document.querySelectorAll('.lliste li')].map(l => [...l.querySelectorAll('b')].map(b => b.textContent).sort().join('+'))`;
   const losen = async () => {
     await klick('[data-a="losen"]');
-    assert.equal(await js(`getComputedStyle(document.querySelector('[data-a="losok"]')).visibility`), 'hidden');
+    assert.equal(await js(`document.querySelector('[data-a="losok"]').disabled`), true);
     await klick('[data-a="losskip"]');  // ein Tipp auf die Trommel überspringt die Show
-    assert.equal(await js(`getComputedStyle(document.querySelector('[data-a="losok"]')).visibility`), 'visible');
+    assert.equal(await js(`document.querySelector('[data-a="losok"]').disabled`), false);
     await klick('[data-a="losok"]');
   };
   // Bleiben zwei übrig, stehen sie ohne Trommel gleich als Team da
   const direkt = async () => {
-    assert.equal(await js(`!document.querySelector('.dreht') && getComputedStyle(document.querySelector('[data-a="losok"]')).visibility`), 'visible');
+    assert.equal(await js(`!document.querySelector('.dreht') && !document.querySelector('[data-a="losok"]').disabled`), true);
     await klick('[data-a="losok"]');
   };
   const ulf = async () => { await klick('[data-a="menu"]'); await klick('[data-a="start"]'); await klick('[data-a="anw"][data-p="Ulf"]'); await klick('.fuss [data-a="ovzu"]'); };
@@ -103,7 +104,7 @@ try {
   assert.equal(await js(`document.querySelector('[data-a="anw"][data-p="Benno"]').getAttribute('aria-pressed')`), 'true');
   await klick('.fuss [data-a="ovzu"]');
 
-  // Schnaps: drei Fünfen ergeben eine Runde, „Alle bestellt“ hakt sie ab, sie bleibt aber erhalten
+  // Schnaps: drei Fünfen ergeben eine Runde, der Haken markiert sie als bestellt, sie bleibt aber erhalten
   await klick('[data-a="fuenfblatt"]');
   await klick('[data-a="drink"][data-g="Korn"]');
   await klick('[data-a="fuenfblatt"]');
@@ -116,7 +117,8 @@ try {
   await klick('[data-a="ab"]');
   assert.match(await js(`document.querySelector('.pruef').textContent`), /1 Schnaps-Runde noch nicht bestellt/);
   await klick('[data-a="zuschnaps"]');
-  await klick('[data-a="allebestellt"]');
+  assert.equal(await js(`!document.querySelector('[data-a="allebestellt"]')`), true);  // erst ab zwei offenen Runden
+  await klick('[data-a="bestellt"]');
   assert.equal(await js(`document.querySelector('[data-a="bestellt"]').getAttribute('aria-pressed')`), 'true');
   assert.equal(await js(reiter), 'Schnaps');
   await klick('[data-a="view"][data-v="strafen"]');

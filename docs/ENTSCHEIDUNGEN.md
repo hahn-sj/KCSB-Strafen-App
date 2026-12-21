@@ -84,7 +84,7 @@ Ergebnis 29 von 40 Punkten, Details in `KRITIK-2026-11-17.md`. Entscheidungen da
 
 ## Schnaps bestellt (11.12.2026)
 
-- **Fertige Runden lassen sich als bestellt abhaken.** Rechts an jeder Runde ein Haken (ein Tipp, nochmal tippen hebt es auf), darüber die offenen Runden nach Getränk gezählt mit „Alle bestellt“. Bestellte Runden bleiben an ihrem Platz und erscheinen durchgestrichen. Am Handy zeigt der Reiter Schnaps die Zahl der offenen Runden. Die Lückenprüfung beim Abschluss warnt vor nicht bestellten Runden. Nach dem Abschluss gesperrt wie alles andere.
+- **Fertige Runden lassen sich als bestellt abhaken.** Rechts an jeder Runde ein Haken (ein Tipp, nochmal tippen hebt es auf), darüber die offenen Runden nach Getränk gezählt mit „Alle bestellt“ (ab zwei offenen Runden, Nachtrag 21.12.2026). Bestellte Runden bleiben an ihrem Platz und erscheinen durchgestrichen. Am Handy zeigt der Reiter Schnaps die Zahl der offenen Runden. Die Lückenprüfung beim Abschluss warnt vor nicht bestellten Runden. Nach dem Abschluss gesperrt wie alles andere.
 - **Export ohne Formatänderung:** bestellt wird zu `durchgestrichen: true`. In der Kasse heißt durchgestrichen schon „erledigt“, die Runde zählt mit (Kasse `SPEC.md` Abschnitt 11); dort ändert sich nichts.
 - **„Runde streichen“ heißt jetzt „Runde löschen“**, damit niemand eine Runde entfernt, die nur als bestellt markiert werden sollte.
 
@@ -92,7 +92,7 @@ Ergebnis 29 von 40 Punkten, Details in `KRITIK-2026-11-17.md`. Entscheidungen da
 
 Wunsch aus dem ersten Kegelabend mit der App: ein Zufallsgenerator für 2er-Spiele. Er ist keine Team-Verwaltung (siehe Grundlagen): Die Teams wirken weder auf Strafen noch auf den Export.
 
-- **Knopf:** kleiner Würfel links neben „Fußball starten“ und „Spielende“, am Handy unten, am Tablet unten in der Schnaps-Leiste. Er öffnet das Fenster; erst „Auslosen“ zieht. Nach dem Abschluss ist er weg wie die anderen Spielknöpfe.
+- **Knopf:** kleiner Würfel mit der Beschriftung „Teams“ (Nachtrag 21.12.2026) links neben „Fußball starten“ und „Spielende“, am Handy unten, am Tablet unten in der Schnaps-Leiste. Er öffnet das Fenster; erst „Auslosen“ zieht. Nach dem Abschluss ist er weg wie die anderen Spielknöpfe.
 - **Topf:** immer alle Anwesenden samt Gästen, ohne Abwählen. Bei ungerader Zahl liegt „Garfield“ (fiktiv) von Anfang an mit im Topf und kann in jedem Team landen.
 - **Ablauf:** Die Kugeln wirbeln in der Lostrommel, eine läuft in den Auslass, fällt im Bogen auf ihren Platz und öffnet sich zum ersten Namen, dann ebenso die zweite (zusammen etwa 5 Sekunden, Nachtrag 21.12.2026). Bei reduzierter Bewegung steht die Trommel still und die Namen blenden nacheinander ein. Ein Tipp auf Trommel oder Namen überspringt die Show (Nachtrag 21.12.2026). Kein Ton, keine Vibration. Das Los gilt: Es gibt nur „Team bestätigen“, danach „Nächstes Team auslosen“. Gezogene sind raus. Sind nur noch zwei im Topf, erscheinen sie ohne Trommel sofort als Team, bestätigt wird trotzdem (Nachtrag 21.12.2026).
 - **Dauer:** Die Teams bleiben stehen, auch nach einem Neustart, bis „Neu auslosen“ (mit Rückfrage). Ändert sich die Anwesenheit, beginnt die Auslosung von vorn. Ein neuer Abend beginnt ohne Teams.
@@ -107,3 +107,4 @@ Eine Impeccable-Kritik der App ergab 29 von 40 Punkten; die schwersten Befunde b
 - **Schutz vor falschen Beträgen:** Nach jedem Öffnen oder Schließen eines Blatts oder Fensters zählen echte Tipps 350 ms nicht (ein Doppeltipp buchte sonst ein Vergehen). Wer Einträge hat, wird nur nach Rückfrage abwesend. Eine halbe Auswahl in den Tablet-Kacheln verfällt nach 8 Sekunden oder beim nächsten anderen Tipp. Das Datum folgt dem Tag, solange nichts erfasst ist.
 - **Farben:** Rot nur für Marke und die eine Hauptaktion je Bildschirm. Auswahl hell gefüllt, zerstörende Aktionen als rosa Umriss, Fehler-Banner in vollem Rot, das Banner „Abend abgeschlossen“ neutral.
 - **Frühere Abende:** im Menü, nur zum Lesen, mit dem QR-Code des Abends. „Neuer Abend“ fragt auch nach einem Abschluss nach.
+- **Kleinere Befunde (P3), zweiter Durchgang:** Einweisungstexte unter Kacheln, Zettel und Schnaps-Liste verschwinden nach dem ersten Eintrag bzw. der ersten bestellten Runde; Hinweise zum Korrigieren bleiben. Nullbeträge auf den Kacheln sind gedimmt. Großer Deckel und Schnaps-Haken sind leere Kästchen, die sich beim Antippen füllen. „Los“ zeigt die Zahl der Anwesenden und geht nicht mit null. Das Essen-Fenster hat „Abbrechen“ statt „Zurück“. Lange Gastnamen brechen auf der Kachel in zwei Zeilen um. „€“ bricht nicht mehr allein um.

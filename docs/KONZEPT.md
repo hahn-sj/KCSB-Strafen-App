@@ -60,11 +60,11 @@ Schließen: nach unten wischen, Zurück-Geste, Esc oder Tipp über das Blatt.
 
 ### Abend starten
 
-1. „Neuer Abend“ (Menü). Ist der laufende Abend nicht abgeschlossen, fragt die App mit der Zahl der Einträge nach. Ist er abgeschlossen, fragt sie, ob der Code schon bei der Kasse ist; der Abend bleibt unter „Frühere Abende“.
+1. „Neuer Abend“ (Menü). Ist der laufende Abend nicht abgeschlossen, nennt die Rückfrage Einträge, Personen, Schnaps-Runden und Betrag. Ist er abgeschlossen, fragt sie, ob der Code schon bei der Kasse ist; der Abend bleibt unter „Frühere Abende“.
 2. Alle 12 Mitglieder stehen in Zettel-Reihenfolge als anwesend bereit; wer fehlt, wird abgetippt. Darüber steht das Datum des Abends, änderbar. Solange nichts erfasst ist, folgt es dem heutigen Tag.
    Wer schon Einträge hat, wird nur nach Rückfrage abwesend; die Einträge bleiben gespeichert, fehlen aber in Summen und Export, bis die Person wieder anwesend ist.
-3. „Großer Deckel“ pro anwesender Person umschalten. Gäste mit Namen hinzufügen; Gäste ohne Einträge lassen sich wieder entfernen.
-4. „Los“. Nur Anwesende erscheinen als Kacheln. Nachzügler über „+ Weitere Person“.
+3. Großer Deckel: Kästchen rechts neben jeder anwesenden Person, darüber der Spaltenkopf. Gäste mit Namen hinzufügen (bis 16 Zeichen, auf der Kachel bis zu zwei Zeilen); Gäste ohne Einträge lassen sich wieder entfernen.
+4. „Los · 9 da“, inaktiv, solange niemand anwesend ist. Nur Anwesende erscheinen als Kacheln. Nachzügler über „+ Weitere Person“.
 
 ### Einzelstrich
 
@@ -101,15 +101,15 @@ Jede geworfene 5 ist ein Tipp auf den 5er-Streifen. Die App führt den Dreier-Zy
 2. **Zweite 5:** „Wer zahlt?“ Person antippen. Das Getränk lässt sich hier noch ändern.
 3. **Dritte 5:** „Wer trinkt?“ Person antippen. Die Runde ist fertig, der Zyklus beginnt neu.
 
-Dieselbe Person darf zahlen und trinken. Fünfen zählen in jedem Spiel, auch beim Fußball. „Letzte 5 zurücknehmen“ wirkt nur auf die laufende Runde. Fertige Runden sind eigene Einträge: Sie lassen sich im Bereich Schnaps antippen, um das Getränk zu ändern oder die Runde zu löschen, und verschieben sich dabei nie gegenseitig. Ist eine Runde bestellt, hakt man sie rechts mit einem Tipp ab; darüber steht, was noch offen ist (etwa „2× Korn, 1× Ouzo“), mit „Alle bestellt“ für alle auf einmal. Bestellte Runden bleiben an ihrem Platz, erscheinen durchgestrichen und gehen als `durchgestrichen` an die Kasse, wo sie mitzählen. Am Handy zeigt der Reiter Schnaps die Zahl der offenen Runden. Ein angefangener Zyklus verfällt beim Abschluss.
+Dieselbe Person darf zahlen und trinken. Fünfen zählen in jedem Spiel, auch beim Fußball. „Letzte 5 zurücknehmen“ wirkt nur auf die laufende Runde. Fertige Runden sind eigene Einträge: Sie lassen sich im Bereich Schnaps antippen, um das Getränk zu ändern oder die Runde zu löschen, und verschieben sich dabei nie gegenseitig. Ist eine Runde bestellt, hakt man sie im leeren Kästchen rechts mit einem Tipp ab. Ab zwei offenen Runden steht darüber, was noch offen ist (etwa „2× Korn, 1× Ouzo“), mit „Alle bestellt“ für alle auf einmal. Bestellte Runden bleiben an ihrem Platz, erscheinen durchgestrichen und gehen als `durchgestrichen` an die Kasse, wo sie mitzählen. Am Handy zeigt der Reiter Schnaps die Zahl der offenen Runden. Ein angefangener Zyklus verfällt beim Abschluss.
 
 ### Team-Auslosung
 
-Für Spiele mit zugelosten 2er-Teams. Der Würfelknopf neben „Spielende“ öffnet das Fenster mit der Lostrommel; im Topf sind alle Anwesenden, bei ungerader Zahl zusätzlich Garfield. „Auslosen“ dreht die Trommel und zeigt nacheinander zwei Namen, „Team bestätigen“ setzt das Team in die Liste, „Nächstes Team auslosen“ zieht weiter. Sind nur noch zwei im Topf, stehen sie ohne Trommel sofort als letztes Team da und werden wie jedes Team bestätigt. „Neu auslosen“ fragt nach und beginnt von vorn, ebenso jede Änderung der Anwesenheit. Die Teams haben keine Folgen für Strafen oder Export.
+Für Spiele mit zugelosten 2er-Teams. Der Knopf „Teams“ (Würfel) neben „Spielende“ öffnet das Fenster mit der Lostrommel; im Topf sind alle Anwesenden, bei ungerader Zahl zusätzlich Garfield. „Auslosen“ dreht die Trommel und zeigt nacheinander zwei Namen (die Taste zeigt so lange „Zieht …“), „Team bestätigen“ setzt das Team in die Liste, „Nächstes Team auslosen“ zieht weiter. Sind nur noch zwei im Topf, stehen sie ohne Trommel sofort als letztes Team da und werden wie jedes Team bestätigt. „Neu auslosen“ fragt nach und beginnt von vorn, ebenso jede Änderung der Anwesenheit. Die Teams haben keine Folgen für Strafen oder Export.
 
 ### Essen
 
-Menü, „Essen“: Liste der Anwesenden, Gericht als Freitext. Bereits eingegebene Gerichte erscheinen als Tasten.
+Menü, „Essen“: Liste der Anwesenden, Gericht als Freitext. Bereits eingegebene Gerichte erscheinen als Tasten; solange es keine gibt, steht der Cursor gleich im Feld. „Abbrechen“ verwirft die Eingabe.
 
 ### Korrigieren
 

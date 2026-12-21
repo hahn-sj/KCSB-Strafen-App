@@ -39,9 +39,9 @@ Drei Bereiche in der Hauptleiste unten decken den laufenden Abend ab; alles Selt
 
 | Bereich | Inhalt |
 | --- | --- |
-| Strafen (Start) | 5er-Streifen (Schnaps · zahlt · trinkt), Personenkacheln mit Strichzahl und Betrag, Aktionsleiste „Fußball starten“ und „Spielende“ |
+| Strafen (Start) | 5er-Streifen („+5“ · Getränk · zahlt · trinkt), Personenkacheln als Zettelraster mit Name, Fünferbündeln (ab 20 nur die Zahl) und Betrag, Aktionsleiste „Fußball starten“ und „Spielende“ |
 | Schnaps | Laufende Runde mit drei Feldern und „5 eintragen“, darunter die fertigen Runden (neueste oben) |
-| Zettel | Übersicht in Papierform: Vergehen als Zeilen, Personen als Spalten, Strichbündel. Namenszeile und Summe bleiben beim Scrollen stehen; Namen antippen öffnet die Einzelansicht |
+| Zettel | Übersicht in Papierform: Vergehen als Zeilen (gruppiert wie im Personenblatt: häufige, weitere, versch. Geldbeträge, Spielende mit den Fußball-Zeilen), Personen als Spalten, Strichbündel. Namenszeile und Summe bleiben beim Scrollen stehen; Namen antippen öffnet das Blatt nur zum Lesen, „Bearbeiten“ zeigt die Vergehen |
 | Menü | Anwesenheit und Gäste, Essen, Abend abschließen, Frühere Abende, abgesetzt darunter „Neuen Abend beginnen“ |
 
 ### Personenblatt
@@ -123,7 +123,7 @@ Einen eigenen Verlauf gibt es nicht; jeder Eintrag trägt intern weiter seine Uh
 
 1. Menü, „Abend abschließen“. Ein Satz erklärt, dass Abschließen sperrt, den Code erstellt und sich wieder öffnen lässt. Dann die Lückenprüfung: fehlendes Essen (führt zum Eintragen und zurück), nicht bestellte Schnaps-Runden (führt zum Schnaps), laufendes Fußballspiel (ohne Wertung beenden), Abwesende mit Einträgen (führt zur Anwesenheit), angefangene Schnaps-Runde (verfällt). Bei Lücken heißt die Taste „Trotzdem abschließen“.
 2. Summen pro Person und gesamt.
-3. „Abschließen“ sperrt den Abend. Ein Banner zeigt „Abend abgeschlossen“ mit „Ergebnis“ und „Wieder öffnen“; Aktionsleiste und 5er-Streifen verschwinden, Personenblätter sind nur noch lesbar.
+3. „Abschließen“ sperrt den Abend. Ein Banner zeigt „Abend abgeschlossen“ mit „Ergebnis“ (Taste) und „Wieder öffnen“ (Textlink); Aktionsleiste und 5er-Streifen verschwinden, Personenblätter sind nur noch lesbar.
 4. Ergebnis: Gesamtbetrag groß, darunter gleich der QR-Code für die Kasse mit Anleitung, dann Personen nach Betrag sortiert und die Zusammenfassung:
 
 | Form | Zweck | Weg |

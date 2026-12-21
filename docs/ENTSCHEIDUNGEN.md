@@ -20,7 +20,7 @@ Was bisher entschieden wurde und warum. Neueste Änderungen stehen am Ende.
 | Export | Textcode zum Kopieren und Datei zum Teilen, mit Prüfsumme | Ein reiner Hash enthält keine Daten |
 | Technik | Native Android ist in Ordnung; endgültig erst nach Test der Klickdummys | Getrenntes Projekt, nichts in der Kasse anlegen |
 | Abendstart | Alle Mitglieder vorausgewählt, Fehlende abtippen (Nachtrag 21.12.2026, vorher: Anwesende antippen), Gäste ergänzen, Großer Deckel umschalten | |
-| Kachel-Reihenfolge | Wie auf dem Zettel | Der Schriftführer kennt sie vom Papier |
+| Kachel-Reihenfolge | Wie auf dem Zettel; Vergehen seit 21.12.2026 überall in Gruppen (siehe „Zweite Design-Kritik“) | Der Schriftführer kennt sie vom Papier |
 | Fußball-Modus | „Tor“ und „Vorlage“ nur während des Spiels im Blatt | |
 | Spielende Fußball | Übrige Mitspieler werden automatisch Sieger; „zu Null“ ersetzt die 5 € durch 10 € | Clubregel |
 | 5er-Schnaps | Erste 5 sucht aus, zweite zahlt, dritte trinkt; läuft den ganzen Abend nebenher | Clubregel |
@@ -108,3 +108,12 @@ Eine Impeccable-Kritik der App ergab 29 von 40 Punkten; die schwersten Befunde b
 - **Farben:** Rot nur für Marke und die eine Hauptaktion je Bildschirm. Auswahl hell gefüllt, zerstörende Aktionen als rosa Umriss, Fehler-Banner in vollem Rot, das Banner „Abend abgeschlossen“ neutral.
 - **Frühere Abende:** im Menü, nur zum Lesen, mit dem QR-Code des Abends. „Neuer Abend“ fragt auch nach einem Abschluss nach.
 - **Kleinere Befunde (P3), zweiter Durchgang:** Einweisungstexte unter Kacheln, Zettel und Schnaps-Liste verschwinden nach dem ersten Eintrag bzw. der ersten bestellten Runde; Hinweise zum Korrigieren bleiben. Nullbeträge auf den Kacheln sind gedimmt. Großer Deckel und Schnaps-Haken sind leere Kästchen, die sich beim Antippen füllen. „Los“ zeigt die Zahl der Anwesenden und geht nicht mit null. Das Essen-Fenster hat „Abbrechen“ statt „Zurück“. Lange Gastnamen brechen auf der Kachel in zwei Zeilen um. „€“ bricht nicht mehr allein um.
+
+## Zweite Design-Kritik (21.12.2026)
+
+Zweite Impeccable-Kritik: 28 von 40, 1 P1 und 9 P2. Umgesetzt wurden P1 und P2, mit zwei Entscheidungen des Nutzers:
+
+- **Nachschauen ohne Buchungsrisiko:** Ein Tipp auf einen Namen im Zettel öffnet das Personenblatt nur zum Lesen (Heute-Liste und Summe), „Bearbeiten“ zeigt die Vergehen. Die Kachel auf der Strafen-Seite bleibt der Zwei-Tipp-Buchungsweg.
+- **Vergehen überall in Gruppen:** Auch der Zettel zeigt häufige, dann weitere Vergehen, „versch. Geldbeträge“, zuletzt die Spielende-Strafen bei den Fußball-Zeilen. Damit weicht der Zettel bewusst von der Reihenfolge des Papierzettels ab; Blatt, Kacheln und Zettel haben dieselbe Ordnung. Der Export ist davon nicht berührt.
+- **Weiter:** QR-Code passt sich der Bildschirmhöhe an (auf dem Tablet war er abgeschnitten); flache Bildschirme (Handy quer) scrollen das ganze Blatt; Hinweis im Menü, wenn die App nur im Browser-Tab läuft (dort kann Safari den Speicher löschen); im Blattkopf steht, was heute gebucht ist; auf dem Tablet erscheint die Rückmeldung über der Matrix und die getroffene Zelle leuchtet kurz auf; der Streifen heißt „+5 · Getränk · zahlt · trinkt“.
+- **Optik „Strichliste“** (umgesetzt, siehe `docs/ENTWURF-STRICHLISTE.md`): Club-Logo im Kopf (farbig, Kopie aus der Kasse); Kacheln als Raster mit feinen Linien statt Karten, Striche als Fünferbündel, ab 20 nur die Zahl; Beträge weiß, ein gestiegener Betrag leuchtet kurz rot, ein neuer Strich wird gezogen; Überschriften in normaler Schrift mit Linie statt Kapitälchen. Gilt für Handy und Tablet-Kacheln.

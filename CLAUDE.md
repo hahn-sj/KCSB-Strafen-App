@@ -14,7 +14,7 @@ Handy-App, mit der der Schriftführer des KC Spritney Biers (KCSB) am Kegelabend
 - Technik: PWA in `app/`, entstanden aus dem Handy-Klickdummy. HTML und JavaScript ohne Framework, ohne Build-Schritt, ohne npm-Pakete. Offline über `app/sw.js`; Stammdaten lädt die App aus `daten/stammdaten.json`. Der Abend steht im `localStorage` und wird nach jeder Aktion gespeichert.
 - Auslieferung über GitHub Pages aus dem Hauptverzeichnis; die App liegt unter `/app/`.
 - Erster Test am Kegeltisch auf einem iPad (Safari/Chrome). Hochkant zeigt die App die Handy-Ansicht, quer ab 1000 px Breite die Tablet-Ansicht mit Zettel-Matrix und Kacheln (umschaltbar) und der Schnaps-Leiste rechts.
-- Rauchtest: `node test/smoke.mjs` (braucht `chromium` und `python3`). Prüft Anwesenheit (vorausgewählt, Rückfrage bei Einträgen), Team-Auslosung (Garfield, Überspringen, Neu auslosen, Neustart), Strich, die Sperre gegen Doppeltipps, die Queransicht (Zelle, Korrigieren, Kacheln), Speichern, den Neustart ohne Netz, den Export (Prüfsumme, Inhalt) und frühere Abende.
+- Rauchtest: `node test/smoke.mjs` (braucht `chromium` und `python3`). Prüft Anwesenheit (vorausgewählt, Rückfrage bei Einträgen), das Leseblatt aus dem Zettel, Team-Auslosung (Garfield, Überspringen, Neu auslosen, Neustart), Strich, die Sperre gegen Doppeltipps, die Queransicht (Zelle, Korrigieren, Kacheln), Speichern, den Neustart ohne Netz, den Export (Prüfsumme, Inhalt) und frühere Abende.
 - End-to-End-Test: `node test/e2e_kasse.mjs [Ausgabeordner]` (braucht zusätzlich die KCSB-Kasse mit `.venv` daneben oder `KCSB_KASSE=<Ordner>`). Spielt einen ganzen Abend in der App durch, lädt das QR-Bildschirmfoto in eine Kasse mit Wegwerf-Datenordner, übernimmt, rechnet ab, schließt ab und prüft das PDF. Die Rechnungserkennung ist simuliert (`test/e2e_kasse.py`), die echte Bilderkennung wird nie aufgerufen. Schreibt `index.html` mit Bildschirmfotos als Protokoll.
 - Export: Nach dem Abschluss zeigt die App den Code `KCSB1.<Daten>.<Prüfsumme>` als QR-Code und als Text. Format festgelegt in der KCSB-Kasse (`SPEC.md` 7.1), Felder in `docs/EXPORTFORMAT.md`; der Import dort ist gebaut. Der QR-Code kommt aus `app/qrcode.js` (fremde MIT-Bibliothek, nicht bearbeiten).
 
@@ -43,5 +43,5 @@ Handy-App, mit der der Schriftführer des KC Spritney Biers (KCSB) am Kegelabend
 ## Gestaltung
 
 - Dunkle Darstellung in den Clubfarben: Schwarz #111111 und Rot #C8102E. Schriften im Klickdummy: Barlow und Barlow Condensed.
-- Logo-Dateien liegen in der KCSB-Kasse unter `src/kcsb_kasse/ui/statisch/`.
+- Logo-Dateien liegen in der KCSB-Kasse unter `src/kcsb_kasse/ui/statisch/`; `app/kcsb_logo.svg` ist eine Kopie davon. Gestaltungsrichtung „Strichliste“: `docs/ENTWURF-STRICHLISTE.md`.
 - Für Gestaltungsarbeit ist das Impeccable-Plugin eingerichtet: PRODUCT.md liegt im Hauptverzeichnis, ein DESIGN.md gibt es noch nicht.

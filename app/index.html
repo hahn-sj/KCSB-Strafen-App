@@ -37,7 +37,8 @@ button:disabled{cursor:default}
 .titel:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h2{font-family:var(--anzeige);font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
-h3{font-size:14px;font-weight:600;color:var(--leise);margin:20px 0 8px;letter-spacing:.04em;text-transform:uppercase}
+h3{font-size:15px;font-weight:600;color:var(--leise);margin:20px 0 8px;display:flex;align-items:center;gap:10px}
+h3::after{content:'';flex:1;height:1px;background:var(--linie)}
 .inhalt>h3:first-child{margin-top:4px}
 p{margin:0}
 .leise{color:var(--leise);font-size:14px}
@@ -45,17 +46,19 @@ p{margin:0}
 #app{position:relative;height:100%;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
 
 .kopf{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:3px solid var(--rot);background:#000;flex:none}
-.marke{display:flex;flex-direction:column;line-height:1.1;margin-right:auto;min-width:0}
+.marke{display:flex;align-items:center;gap:10px;line-height:1.1;margin-right:auto;min-width:0}
+.logo{height:44px;width:auto;flex:none}
 .marke span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.marke b{font-family:var(--anzeige);font-size:24px;letter-spacing:.03em}
 .marke span{font-size:14px;color:var(--leise)}
 .pill{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap;flex:none}
 .pill.fb{background:var(--gruen);color:#04180c}
-.banner{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;padding:12px 16px;background:var(--flaeche2);border-bottom:1px solid var(--linie);flex:none}
+.banner{display:grid;grid-template-columns:auto 1fr;gap:10px 8px;padding:12px 16px;background:var(--flaeche2);border-bottom:1px solid var(--linie);flex:none}
 .banner.fehler{background:var(--rot);color:#fff}
 .banner.fehler small{color:#fff}
 .banner span{grid-column:1/-1;display:flex;flex-direction:column}
 .banner small{color:var(--leise);font-size:14px}
+.banner .lnk{margin:0;justify-self:start}
+.banner .btn{padding:0 24px}
 
 .btn{min-height:48px;padding:0 14px;border-radius:12px;background:var(--flaeche2);font-weight:600}
 .btn.ghost{background:none;border:1px solid var(--kachel-rand)}
@@ -65,14 +68,14 @@ p{margin:0}
 .btn.weg{background:none;border:1px solid var(--rosa);color:var(--rosa)}
 .btn:disabled{background:var(--flaeche2);color:var(--leise);border-color:transparent}
 .btn.breit{width:100%;min-height:52px;font-size:17px}
-.btn:active:not(:disabled),.vt:active,.vz:active:not(:disabled),.chip:active:not(:disabled),.kachel:active,.pk:active,.minus:active{filter:brightness(1.3)}
+.btn:active:not(:disabled),.vt:active,.vz:active:not(:disabled),.chip:active:not(:disabled),.pk:active,.minus:active{filter:brightness(1.3)}
 
 .main{flex:1;overflow-y:auto;padding:12px 16px 16px;min-height:0}
 .main.fix{overflow:hidden;display:flex;flex-direction:column;padding-bottom:8px}
 
 .streifen{width:100%;display:flex;align-items:stretch;gap:12px;background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:var(--r-m);padding:10px 12px;margin-bottom:12px;text-align:left}
 .streifen:disabled{opacity:.55}
-.s5{font-family:var(--anzeige);font-size:22px;width:36px;border-radius:10px;background:var(--rot);color:#fff;display:grid;place-items:center;flex:none}
+.s5{font-family:var(--anzeige);font-size:22px;width:44px;border-radius:10px;background:var(--rot);color:#fff;display:grid;place-items:center;flex:none}
 .sls{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;min-width:0}
 .sl{display:flex;flex-direction:column;min-width:0}
 .sl small{font-size:14px;color:var(--leise)}
@@ -82,14 +85,18 @@ p{margin:0}
 .drink-z{grid-column:1/-1;font-size:14px;color:var(--leise)}
 .drink-z b{color:var(--text);font-weight:600}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.kachel{min-height:88px;border-radius:var(--r-m);background:var(--kachel);border:1px solid var(--kachel-rand);padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* Kacheln als Zettelraster: feine Linien statt Karten, Striche als Fünferbündel */
+.grid,.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));border-top:1px solid var(--linie);border-left:1px solid var(--linie)}
+.kachel{min-height:96px;border-radius:0;background:none;border:0;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-align:left;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .kn{font-family:var(--anzeige);font-size:24px;line-height:1.05;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.ks{font-size:14px;color:var(--leise)}
-.kb{font-weight:600;font-variant-numeric:tabular-nums;color:var(--rosa)}
-.kb.null{color:var(--leise)}
-.kachel.plus{border-style:dashed;background:none;color:var(--leise);font-size:15px;justify-content:center}
-.gesperrt .kachel{background:transparent}
+.kachel:active{background:var(--flaeche2)}
+.kt{font-family:var(--anzeige);font-size:22px;line-height:1.15;letter-spacing:.06em;color:var(--text)}
+.kt i{font-style:normal;display:inline-block}
+.kt s{text-decoration-thickness:2px}
+.kt.leer{color:var(--leise)}
+.kb{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);min-height:1.2em;margin-top:auto;padding-top:4px}
+.kachel.plus{color:var(--leise);font-size:15px;justify-content:center}
+.gesperrt .kachel,.gesperrt .kt{color:var(--leise)}
 .hinweis{font-size:14px;color:var(--leise);margin-top:12px}
 
 .dock{position:relative;flex:none}
@@ -111,14 +118,16 @@ p{margin:0}
 .rein{animation:hoch .24s cubic-bezier(.16,1,.3,1)}
 @keyframes hoch{from{transform:translateY(30%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.rein{animation:none}.ebene.zurueck{transition:none}}
+@media (max-height:500px){.ebene{max-height:calc(100% - 8px);overflow-y:auto;overscroll-behavior:contain}.ebene.blatt{height:auto}.ebene .inhalt{flex:none;overflow:visible}}
 .griff{padding:8px 16px 10px;touch-action:none;cursor:grab;flex:none}
 .henkel{display:block;width:40px;height:5px;border-radius:3px;background:var(--kachel-rand);margin:0 auto 10px}
 .inhalt{flex:1;overflow-y:auto;padding:0 16px 16px;min-height:0;overscroll-behavior:contain}
 .fuss{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--linie);display:flex;flex-direction:column;gap:8px;background:var(--flaeche)}
 
 .bk{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.summe{font-family:var(--anzeige);font-size:26px;color:var(--rosa);font-variant-numeric:tabular-nums}
+.summe{font-family:var(--anzeige);font-size:26px;color:var(--text);font-variant-numeric:tabular-nums}
 .modus{margin-top:4px;font-size:14px;color:var(--rosa)}
+.heute-k{display:block;width:100%;margin-top:4px;min-height:32px;padding:0;text-align:left;font-size:15px;color:var(--leise);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .letzte{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--flaeche2);border-radius:10px;padding:4px 4px 4px 12px;font-size:15px;min-height:52px}
 .letzte button{min-height:44px;padding:0 12px;font-weight:700;color:var(--rosa);flex:none}
 
@@ -182,7 +191,7 @@ details[open] summary::before{transform:rotate(45deg)}
 .ew-n{display:flex;flex-direction:column;min-width:0}
 .ew-n b{font-family:var(--anzeige);font-size:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ew-n span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--leise)}
-.ew-n span.kb{color:var(--rosa)}
+.ew-n span.kb{color:var(--text)}
 .ew-c{display:flex;gap:8px}
 .ew-c .chip{flex:1 1 0;min-width:44px;padding:0 4px;font-size:15px}
 .ew-c .c0{background:none;border:1px solid var(--kachel-rand)}
@@ -214,7 +223,7 @@ details[open] summary::before{transform:rotate(45deg)}
 .summen tr.ges td{border-bottom:0;font-weight:700}
 .hinweis-f{background:#3d1419;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
 /* QR-Code immer schwarz auf weiß und ganz auf dem Bildschirm, damit das Bildschirmfoto lesbar ist */
-.qr{background:#fff;color:#111;border-radius:12px;padding-bottom:10px;text-align:center;max-width:min(100%,62vh);margin:8px auto 12px}
+.qr{background:#fff;color:#111;border-radius:12px;padding-bottom:10px;text-align:center;max-width:min(100%,max(240px,calc(100dvh - 430px)));margin:8px auto 12px}
 .qr svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
 .qr small{font-size:14px}
 
@@ -229,7 +238,7 @@ details[open] summary::before{transform:rotate(45deg)}
 .zettel .fbk th,.zettel .fbk td{top:80px;height:48px;padding:0;background:var(--gruen-tief)}
 .zettel .fbk+.fbk th,.zettel .fbk+.fbk td{top:128px}
 .zettel .fbk th{left:0;z-index:3;text-align:left;padding:0 8px;font-weight:500;color:var(--gruen)}
-.zettel .r2 th,.zettel .r2 td{height:34px;padding-top:0;padding-bottom:0;top:46px;background:var(--flaeche2);font-family:var(--lauf);font-size:14px;letter-spacing:0;font-weight:600;font-variant-numeric:tabular-nums;color:var(--rosa)}
+.zettel .r2 th,.zettel .r2 td{height:34px;padding-top:0;padding-bottom:0;top:46px;background:var(--flaeche2);font-family:var(--lauf);font-size:14px;letter-spacing:0;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
 .zettel tbody th{position:sticky;left:0;z-index:1;background:var(--flaeche);text-align:left;font-weight:500;min-width:136px}
 .zettel .ecke{position:sticky;left:0;z-index:3;text-align:left;min-width:136px}
 .zettel .r1 .ecke{padding:0 8px;color:var(--leise);font-weight:500;background:#000}
@@ -265,7 +274,8 @@ details[open] summary::before{transform:rotate(45deg)}
 .lliste .gf{padding:2px 8px;border-radius:999px}
 
 /* Tablet quer */
-.quer{flex:1;display:flex;min-height:0}
+.quer{flex:1;display:flex;min-height:0;position:relative}
+.quer>.toast{left:16px;right:336px;bottom:16px;max-width:600px;margin:0 auto}
 .quer .main{min-width:0}
 .rail{width:320px;flex:none;display:flex;flex-direction:column;border-left:1px solid var(--linie);background:var(--flaeche)}
 .rail-in{flex:1;overflow-y:auto;padding:0 16px 16px;min-height:0}
@@ -283,11 +293,11 @@ details[open] summary::before{transform:rotate(45deg)}
 .z{display:block;width:100%;min-height:48px;padding:6px 8px}
 .z:active{background:var(--linie)}
 .tk{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:16px}
-.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg{grid-template-columns:1fr 1fr}
 .pg .kachel{min-height:72px}
 .vg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kachel.an,.vt.an{border-color:var(--text);background:var(--text);color:#161313}
-.kachel.an .kb,.vt.an .pr{color:#5a0a17}
+.kachel.an .kt,.kachel.an .kb,.vt.an .pr{color:#5a0a17}
 </style>
 </head>
 <body>
@@ -306,6 +316,7 @@ const prText=v=>eur(preis[v])+(ANDERE_ZAHLEN.includes(v)?' · alle anderen':'');
 const HAKEN='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MINUS='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const WUERFEL='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></g></svg>';
+let blitz=null,vorher=null;
 const GARFIELD='Garfield',ruhig=matchMedia('(prefers-reduced-motion: reduce)');
 // Ziehung, Zeiten in ms: Kugel 1 und 2 fallen, Flug bis zur Landung, Trommel läuft aus, danach „Team bestätigen“
 const LOS_FALL=[1500,3300],LOS_FLUG=560,LOS_DREH=4400,LOS_MS=4600,AUS='cubic-bezier(.16,1,.3,1)';
@@ -322,7 +333,7 @@ let n=0,tt=null,lpT=null,lp=false,hist=0,histOk=true,drag=null,S;
 // Format sv-SE ist JJJJ-MM-TT in Ortszeit
 const heute=()=>new Date().toLocaleDateString('sv-SE');
 const tag=d=>d.split('-').reverse().join('.');
-function leer(){return {datum:heute(),datumFest:false,erstellt:'',code:null,view:'strafen',people:[...M],gaeste:new Set(),present:new Set(M),deckel:new Set(),ev:[],runde:{drink:'',zahlt:null},runden:[],drinks:['Korn','Ouzo','Sambuca','Jägermeister','Berliner Luft','Grüner Kümmerling','Bailey’s','Dirty Harry'],fb:false,essen:{},closed:false,los:null,sheet:null,sticky:false,letzte:null,ov:null,toast:null,fokus:false,neu:null,kopiert:null,kopierFehler:null,tview:'zettel',korr:false,selP:null,selV:null}}
+function leer(){return {datum:heute(),datumFest:false,erstellt:'',code:null,view:'strafen',people:[...M],gaeste:new Set(),present:new Set(M),deckel:new Set(),ev:[],runde:{drink:'',zahlt:null},runden:[],drinks:['Korn','Ouzo','Sambuca','Jägermeister','Berliner Luft','Grüner Kümmerling','Bailey’s','Dirty Harry'],fb:false,essen:{},closed:false,los:null,sheet:null,sticky:false,letzte:null,ov:null,toast:null,fokus:false,neu:null,kopiert:null,kopierFehler:null,tview:'zettel',korr:false,selP:null,selV:null,lesen:false}}
 function zeit(){return new Date().toTimeString().slice(0,5)}
 function add(e){e.id=++n;e.t=zeit();e.c=e.c||0;S.ev.push(e);return e}
 function speichern(){
@@ -357,6 +368,10 @@ const anwesend=()=>S.people.filter(p=>S.present.has(p));
 const hatEintraege=p=>S.ev.some(e=>e.p===p&&!e.del)||S.runden.some(r=>r.zahlt===p||r.trinkt===p)||S.runde.zahlt===p;
 const naechste=()=>!S.runde.drink?0:!S.runde.zahlt?1:2;
 const tally=k=>'<s>||||</s> '.repeat(Math.floor(k/5))+'|'.repeat(k%5);
+// Kachel wie eine Zettelspalte: Name, Striche als Bündel (ab 20 nur die Zahl), Betrag
+function kachelInhalt(p){const k=striche(p),s=summe(p);
+  return '<span class="kn">'+esc(p)+'</span><span class="kt'+(k?'':' leer')+'" aria-hidden="true">'+(k>=20?k+' Striche':k?'<s>||||</s> '.repeat(Math.floor(k/5))+'<i>|</i>'.repeat(k%5):'–')+'</span><span class="kb">'+(s?eur(s):'')+'</span>'}
+const kachelName=p=>{const k=striche(p);return esc(p+': '+k+(k===1?' Strich, ':' Striche, ')+eur(summe(p)))};
 function name(e){return {strich:e.v,sonder:'Geldbetrag '+eur(e.c),tor:'Tor',vorlage:'Vorlage',sieg:'Fußball-Sieg'}[e.type]}
 function vib(x){try{if(navigator.vibrate)navigator.vibrate(x)}catch(e){}}
 function ansage(t){const l=$('#live');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=t},30)}
@@ -368,7 +383,7 @@ function rueck(ops){(ops||[]).forEach(u=>{
   if(u.typ==='fb')S.fb=u.wert;
 })}
 const schnapsSnap=()=>JSON.stringify({r:S.runde,rs:S.runden});
-function oeffneSheet(p,sticky){S.korr=false;S.sheet=p;S.sticky=!!sticky;S.letzte=null;S.toast=null;S.fokus=true;S.neu='sheet'}
+function oeffneSheet(p,sticky){S.korr=false;S.lesen=false;S.sheet=p;S.sticky=!!sticky;S.letzte=null;S.toast=null;S.fokus=true;S.neu='sheet'}
 function oeffneOv(o){S.ov=o;S.toast=null;S.fokus=true;S.neu='ov';S.kopiert=null;S.kopierFehler=null}
 function schliesseOben(){if(S.ov)S.ov=null;else if(S.sheet){S.sheet=null;S.sticky=false;S.letzte=null}}
 function gebucht(p,txt,ids){
@@ -396,7 +411,7 @@ function render(){
   const ebene=!!(S.sheet||S.ov),inert=ebene?' inert':'',q=quer.matches,vkey=q?'q'+S.tview:S.view;
   const views={strafen:vStrafen,schnaps:vSchnaps,zettel:vZettel},toastH=S.toast&&!ebene?toastHtml():'';
   app.innerHTML='<div class="vorne"'+inert+' style="display:contents">'+kopf()+banner()+(q?
-    '<div class="quer"><main class="main'+(S.tview==='zettel'?' fix':'')+'">'+(S.tview==='zettel'?vZettel(!S.closed):vKacheln())+'</main><aside class="rail"><div class="rail-in">'+rail()+'</div><div class="dock">'+toastH+(S.closed?'':aktionen())+'</div></aside></div>':
+    '<div class="quer">'+toastH+'<main class="main'+(S.tview==='zettel'?' fix':'')+'">'+(S.tview==='zettel'?vZettel(!S.closed):vKacheln())+'</main><aside class="rail"><div class="rail-in">'+rail()+'</div><div class="dock">'+(S.closed?'':aktionen())+'</div></aside></div>':
     '<main class="main'+(S.view==='zettel'?' fix':'')+'">'+views[S.view]()+'</main><div class="dock">'+toastH+(S.view==='strafen'&&!S.closed?aktionen():'')+nav()+'</div>')+
     '</div>'+(S.sheet?blatt():'')+(S.ov?overlay():'');
   if(altV===vkey){const m2=$('.main');if(m2)m2.scrollTop=pos.m;const z2=$('.zwrap');if(z2){z2.scrollTop=pos.zt;z2.scrollLeft=pos.zl}const r2=$('.rail-in');if(r2)r2.scrollTop=pos.r}
@@ -405,14 +420,23 @@ function render(){
   app.dataset.v=vkey;app.dataset.o=okey;app.dataset.s=S.sheet||'';
   if(S.fokus){const t=document.querySelectorAll('.ebene .titel'),g=S.ov&&S.ov.k==='essenEdit'&&!Object.keys(S.essen).length&&$('#gericht');
     if(g)g.focus();else if(t.length)t[t.length-1].focus({preventScroll:true});S.fokus=false}
+  const jetzt={};S.people.forEach(p=>{jetzt[p]=[striche(p),summe(p)]});
+  if(vorher)S.people.forEach(p=>{const a=vorher[p],b=jetzt[p];if(!a||(a[0]===b[0]&&a[1]===b[1]))return;const kc=$('.kachel[data-p="'+CSS.escape(p)+'"]');if(!kc)return;
+    const kb=kc.querySelector('.kb');if(kb&&b[1]>a[1])kb.animate([{color:'#ff4a5c'},{color:'#f3eeea'}],{duration:1400,easing:'ease-in'});
+    if(b[0]!==a[0]+1||b[0]>=20||ruhig.matches)return;const t=kc.querySelector('.kt');if(!t)return;
+    if(b[0]%5){const i=t.querySelectorAll('i');if(i.length)i[i.length-1].animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'})}
+    else{const z=t.querySelectorAll('s');if(z.length)z[z.length-1].animate([{textDecorationColor:'rgba(243,238,234,0)'},{textDecorationColor:'#f3eeea'}],{duration:320,easing:'ease-out'})}});
+  vorher=jetzt;
+  if(blitz){const sel='[data-p="'+CSS.escape(blitz.p)+'"]',z=$('.z'+sel+'[data-k="'+CSS.escape(blitz.k)+'"]');blitz=null;
+    if(z)[z,z.closest('tr').firstElementChild,$('.kopfbtn'+sel)].forEach(el=>el&&el.animate([{backgroundColor:'rgba(255,154,167,.4)'},{backgroundColor:'transparent'}],{duration:800,easing:'ease-out'}))}
   S.neu=null;
   if(histOk&&ebene&&!hist){try{history.pushState({kcsb:1},'');hist=1}catch(e){histOk=false}}
 }
-function kopf(){return '<header class="kopf"><div class="marke"><b>KCSB</b><span>Kegelabend '+tag(S.datum)+'</span></div>'+(S.fb?'<span class="pill fb">Fußball läuft</span>':'')+(quer.matches?
+function kopf(){return '<header class="kopf"><div class="marke"><img class="logo" src="kcsb_logo.svg" alt="KC Spritney Biers"><span>Kegelabend '+tag(S.datum)+'</span></div>'+(S.fb?'<span class="pill fb">Fußball läuft</span>':'')+(quer.matches?
   '<div class="seg2">'+[['zettel','Zettel'],['kacheln','Kacheln']].map(([v,l])=>'<button data-a="tview" data-v="'+v+'" aria-pressed="'+(S.tview===v)+'">'+l+'</button>').join('')+'</div>'+
   (S.closed?'':'<button class="btn '+(S.korr?'an':'ghost')+'" data-a="korr" aria-pressed="'+S.korr+'">Korrigieren</button>'):'')+'<button class="btn ghost" data-a="menu">Menü</button></header>'}
 function banner(){return (speicherFehler?'<div class="banner fehler" role="alert"><span><b>Speichern fehlgeschlagen</b><small>Einträge gehen beim Schließen der App verloren, vermutlich ist der Gerätespeicher voll. Bitte zusätzlich auf Papier notieren.</small></span></div>':'')+
-  (defekt?'<div class="banner fehler" role="alert"><span><b>Gespeicherter Abend nicht lesbar</b><small>Er ist auf diesem Gerät gesichert, seine Einträge fehlen hier aber. Bitte auf Papier nachtragen.</small></span></div>':'')+(S.closed?'<div class="banner" role="status"><span><b>Abend abgeschlossen</b><small>Änderungen sind gesperrt.</small></span><button class="btn" data-a="ergebnis">Ergebnis</button><button class="btn ghost" data-a="auf">Wieder öffnen</button></div>':'')}
+  (defekt?'<div class="banner fehler" role="alert"><span><b>Gespeicherter Abend nicht lesbar</b><small>Er ist auf diesem Gerät gesichert, seine Einträge fehlen hier aber. Bitte auf Papier nachtragen.</small></span></div>':'')+(S.closed?'<div class="banner" role="status"><span><b>Abend abgeschlossen</b><small>Änderungen sind gesperrt.</small></span><button class="btn an" data-a="ergebnis">Ergebnis</button><button class="lnk" data-a="auf">Wieder öffnen</button></div>':'')}
 function nav(){
   const k=S.closed?0:S.runden.filter(r=>!r.bestellt).length;
   return '<nav class="nav" aria-label="Bereiche">'+[['strafen','Strafen'],['schnaps','Schnaps'],['zettel','Zettel']].map(([v,l])=>'<button data-a="view" data-v="'+v+'"'+(S.view===v?' aria-current="page"':'')+'>'+l+(v==='schnaps'&&k?'<span class="badge">'+k+'</span><span class="sr"> nicht bestellt</span>':'')+'</button>').join('')+'</nav>';
@@ -423,17 +447,17 @@ function toastHtml(){return '<div class="toast" role="status"><span>'+esc(S.toas
 function streifen(){
   const r=S.runde,nx=naechste();
   const sl=(i,l,v)=>'<span class="sl'+(i===nx?' dran':'')+'"><small>'+l+'</small><b'+(v?'':' class="frei"')+'>'+(v?esc(v):i===nx?'nächste 5':'–')+'</b></span>';
-  return '<button class="streifen" data-a="fuenfblatt"'+(S.closed?' disabled':'')+' aria-label="Fünf eintragen"><span class="s5" aria-hidden="true">5</span><span class="sls">'+sl(0,'Schnaps',r.drink)+sl(1,'zahlt',r.zahlt)+sl(2,'trinkt',null)+'</span></button>';
+  return '<button class="streifen" data-a="fuenfblatt"'+(S.closed?' disabled':'')+' aria-label="Fünf eintragen"><span class="s5" aria-hidden="true">+5</span><span class="sls">'+sl(0,'Getränk',r.drink)+sl(1,'zahlt',r.zahlt)+sl(2,'trinkt',null)+'</span></button>';
 }
 function vStrafen(){
   return (S.closed?'':streifen())+'<div class="grid'+(S.closed?' gesperrt':'')+'">'+
-  anwesend().map(p=>{const k=striche(p);return '<button class="kachel" data-a="person" data-p="'+esc(p)+'"><span class="kn">'+esc(p)+'</span><span class="ks">'+k+(k===1?' Strich':' Striche')+'</span><span class="kb'+(summe(p)?'':' null')+'">'+eur(summe(p))+'</span></button>'}).join('')+
+  anwesend().map(p=>'<button class="kachel" data-a="person" data-p="'+esc(p)+'" aria-label="'+kachelName(p)+'">'+kachelInhalt(p)+'</button>').join('')+
   (S.closed?'':'<button class="kachel plus" data-a="start">+ Weitere Person</button>')+'</div>'+
   (S.closed||S.ev.length?'':'<p class="hinweis">Name antippen, dann Vergehen. Lang drücken hält das Blatt für mehrere Striche offen.</p>');
 }
 function slots(){
-  const r=S.runde,nx=naechste();
-  return '<div class="slots">'+[['Schnaps',r.drink],['zahlt',r.zahlt],['trinkt',null]].map((x,i)=>'<div class="slot'+(i===nx?' dran':'')+(x[1]?' voll':'')+'"><small>'+(i+1)+'. '+x[0]+'</small><b>'+(x[1]?esc(x[1]):i===nx?'nächste 5':'')+'</b></div>').join('')+'</div>';
+  const r=S.runde,nx=S.closed?-1:naechste();
+  return '<div class="slots">'+[['Getränk',r.drink],['zahlt',r.zahlt],['trinkt',null]].map((x,i)=>'<div class="slot'+(i===nx?' dran':'')+(x[1]?' voll':'')+'"><small>'+(i+1)+'. '+x[0]+'</small><b>'+(x[1]?esc(x[1]):i===nx?'nächste 5':'')+'</b></div>').join('')+'</div>';
 }
 function vSchnaps(){
   return '<h3>Laufende Runde</h3><section class="runde-akt">'+slots()+
@@ -520,23 +544,24 @@ function vZettel(t){
   const ps=anwesend(),L=live(),z=(p,f)=>L.filter(e=>e.p===p&&f(e)).length;
   const row=(l,pr,cells,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><th scope="row">'+l+(pr?'<small>'+pr+'</small>':'')+'</th>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
   const zelle=(p,k,x)=>t?'<button class="z" data-a="zelle" data-p="'+esc(p)+'" data-k="'+esc(k)+'" aria-label="'+esc(titel(k)+', '+p)+'">'+x+'</button>':x;
-  let h='<div class="zwrap"><table class="zettel'+(t?' tipp':'')+'"><thead><tr class="r1"><th class="ecke" scope="col">Vergehen</th>'+ps.map(p=>'<th scope="col"><button class="kopfbtn" data-a="person" data-p="'+esc(p)+'">'+esc(p)+'</button></th>').join('')+'</tr>';
+  let h='<div class="zwrap"><table class="zettel'+(t?' tipp':'')+'"><thead><tr class="r1"><th class="ecke" scope="col">Vergehen</th>'+ps.map(p=>'<th scope="col"><button class="kopfbtn" data-a="lesen" data-p="'+esc(p)+'">'+esc(p)+'</button></th>').join('')+'</tr>';
   // Während eines Fußballspiels stehen Tor und Vorlage fest oben im Kopf (Tablet), sonst unten
   const fb=([k,l],cls)=>row(l,'',ps.map(p=>{const x=tally(z(p,e=>e.type===k));return k==='sieg'||!S.fb?x:zelle(p,k,x)}),'fbz'+cls);
   const TV=[['tor','Fußball: Tor'],['vorlage','Fußball: Vorlage']],oben=t&&S.fb;
   h+='<tr class="r2"><th class="ecke" scope="row">Summe</th>'+ps.map(p=>'<td>'+eur(summe(p))+'</td>').join('')+'</tr>'+(oben?TV.map(x=>fb(x,' fbk')).join(''):'')+'</thead><tbody>';
   h+=row('Großer Deckel','',ps.map(p=>S.deckel.has(p)?'ja':''),'klar');
-  h+=V.map(([v])=>row(esc(v),prText(v),ps.map(p=>zelle(p,v,tally(z(p,e=>e.type==='strich'&&e.v===v)))))).join('');
+  const zr=v=>row(esc(v),prText(v),ps.map(p=>zelle(p,v,tally(z(p,e=>e.type==='strich'&&e.v===v)))));
+  h+=[...HAEUFIG,...WEITERE].map(zr).join('');
   h+=row('versch. Geldbeträge','',ps.map(p=>{const s=L.filter(e=>e.p===p&&e.type==='sonder').reduce((a,e)=>a+e.c,0);return zelle(p,'sonder',s?eur(s):'')}),'klar');
-  h+=[['sieg','Fußball: Sieg'],...(oben?[]:TV)].map(x=>fb(x,'')).join('');
+  h+=SPIEL.map(zr).join('')+[['sieg','Fußball: Sieg'],...(oben?[]:TV)].map(x=>fb(x,'')).join('');
   h+=row('Essen','',ps.map(p=>zelle(p,'essen',esc(S.essen[p]||''))),'klar');
-  const hin=t&&S.korr?'Korrigieren: Der nächste Tipp entfernt dort einen Eintrag.':S.ev.length?'':!t?'Namen antippen für die Einzelansicht. Seitlich wischen für weitere Personen.':'Tipp in eine Zelle setzt einen Strich. Namen antippen für die Einzelansicht.';
+  const hin=t&&S.korr?'Korrigieren: Der nächste Tipp entfernt dort einen Eintrag.':S.ev.length?'':!t?'Namen antippen zum Nachschauen. Seitlich wischen für weitere Personen.':'Tipp in eine Zelle setzt einen Strich. Namen antippen für die Einzelansicht.';
   return h+'</tbody></table></div>'+(hin?'<p class="hinweis'+(S.korr?' rosatext':'')+'">'+hin+'</p>':'');
 }
 function vKacheln(){
   const P=S.selP,n=k=>P?live().filter(e=>e.p===P&&passt(k,e)).length:0;
   const vt=(k,pr,cls)=>'<button class="vt'+(cls||'')+(S.selV===k?' an':'')+'" data-a="selv" data-k="'+esc(k)+'" aria-pressed="'+(S.selV===k)+'"><span>'+esc(titel(k))+'</span><span class="pr">'+pr+(n(k)?' · '+n(k)+'×':'')+'</span></button>';
-  return '<div class="tk"><section><h3>Person</h3><div class="pg">'+anwesend().map(p=>'<button class="kachel'+(P===p?' an':'')+'" data-a="selp" data-p="'+esc(p)+'" aria-pressed="'+(P===p)+'"><span class="kn">'+esc(p)+'</span><span class="kb'+(summe(p)?'':' null')+'">'+eur(summe(p))+'</span></button>').join('')+
+  return '<div class="tk"><section><h3>Person</h3><div class="pg">'+anwesend().map(p=>'<button class="kachel'+(P===p?' an':'')+'" data-a="selp" data-p="'+esc(p)+'" aria-pressed="'+(P===p)+'" aria-label="'+kachelName(p)+'">'+kachelInhalt(p)+'</button>').join('')+
     '</div></section><section><h3>'+(P?'Vergehen für '+esc(P):S.selV?'Jetzt Person wählen':'Vergehen')+'</h3><div class="vg">'+(S.fb?vt('tor','Fußball',' gruen')+vt('vorlage','Fußball',' gruen'):'')+HAEUFIG.map(v=>vt(v,prText(v))).join('')+'</div>'+
     '<h3>Weitere Vergehen</h3><div class="vg">'+WEITERE.map(v=>vt(v,prText(v))).join('')+vt('sonder','frei')+vt('essen',P&&S.essen[P]?esc(S.essen[P]):'Freitext')+'</div>'+
     '<h3>Sonst über Spielende</h3><div class="vg">'+SPIEL.map(v=>vt(v,prText(v))).join('')+'</div></section></div>'+
@@ -560,7 +585,7 @@ function tipp(p,k){
 }
 
 function blatt(){
-  const p=S.sheet,L=live().filter(e=>e.p===p),zu=S.closed,rows=[];
+  const p=S.sheet,L=live().filter(e=>e.p===p),zu=S.closed||S.lesen,rows=[];
   V.forEach(([v,c])=>{const k=L.filter(e=>e.type==='strich'&&e.v===v).length;if(k)rows.push({l:v,n:k,b:k*c,a:'data-k="'+esc(v)+'"'})});
   L.filter(e=>e.type==='sonder').forEach(e=>rows.push({l:'Geldbetrag',n:1,b:e.c,a:'data-id="'+e.id+'"'}));
   [['sieg','Fußball-Sieg'],['tor','Tor'],['vorlage','Vorlage']].forEach(([t,l])=>{const k=L.filter(e=>e.type===t).length;if(k)rows.push({l,n:k,b:null,a:'data-k="'+t+'"'})});
@@ -568,10 +593,11 @@ function blatt(){
   const zeile=v=>'<button class="vz" data-a="strich" data-v="'+esc(v)+'"><span>'+esc(v)+'</span><span class="pr">'+prText(v)+'</span></button>';
   const taste=v=>'<button class="vt" data-a="strich" data-v="'+esc(v)+'"><span>'+esc(v)+'</span><span class="pr">'+prText(v)+'</span></button>';
   const letzte=S.letzte&&S.letzte.p===p?'<div class="letzte" role="status"><span>'+esc(S.letzte.txt)+'</span>'+(S.letzte.undo?'<button data-a="letzteundo">Rückgängig</button>':'')+'</div>':'';
-  const kopfteil='<div class="griff"><span class="henkel" aria-hidden="true"></span><div class="bk"><h2 class="titel" tabindex="-1" id="t-blatt">'+esc(p)+'</h2><span class="summe">'+eur(summe(p))+'</span></div>'+(S.sticky&&!zu?'<p class="modus">Blatt bleibt offen für mehrere Striche</p>':'')+letzte+'</div>';
-  const inhalt=zu?'<h3>Heute</h3>'+heute+'<p class="leise" style="margin-top:12px">Der Abend ist abgeschlossen. Zum Ändern im Banner „Wieder öffnen“ tippen.</p>':
-    '<h3>Weitere Vergehen</h3><div class="liste">'+WEITERE.map(zeile).join('')+'</div><h3>Sonst über Spielende</h3><div class="liste">'+SPIEL.map(zeile).join('')+'</div><h3>Heute</h3>'+heute;
-  const fuss=zu?'<button class="btn breit" data-a="zu">Schließen</button>':
+  const kurzH=!zu&&rows.length?'<button class="heute-k" data-a="zuheute">Heute: '+esc(rows.map(r=>r.n+'× '+r.l).join(' · '))+'</button>':'';
+  const kopfteil='<div class="griff"><span class="henkel" aria-hidden="true"></span><div class="bk"><h2 class="titel" tabindex="-1" id="t-blatt">'+esc(p)+'</h2><span class="summe">'+eur(summe(p))+'</span></div>'+kurzH+(S.sticky&&!zu?'<p class="modus">Blatt bleibt offen für mehrere Striche</p>':'')+letzte+'</div>';
+  const inhalt=zu?'<h3>Heute</h3>'+heute+(S.closed?'<p class="leise" style="margin-top:12px">Der Abend ist abgeschlossen. Zum Ändern im Banner „Wieder öffnen“ tippen.</p>':''):
+    '<h3>Weitere Vergehen</h3><div class="liste">'+WEITERE.map(zeile).join('')+'</div><h3>Sonst über Spielende</h3><div class="liste">'+SPIEL.map(zeile).join('')+'</div><h3 id="heute">Heute</h3>'+heute;
+  const fuss=S.closed?'<button class="btn breit" data-a="zu">Schließen</button>':S.lesen?'<div class="zwei"><button class="btn ghost" data-a="bearbeiten">Bearbeiten</button><button class="btn" data-a="zu">Schließen</button></div>':
     (S.fb?'<div class="zwei"><button class="vt gruen" data-a="fb" data-t="tor">Tor</button><button class="vt gruen" data-a="fb" data-t="vorlage">Vorlage</button></div>':'')+
     '<div class="zwei">'+HAEUFIG.map(taste).join('')+'</div>'+
     '<div class="drei"><button class="btn" data-a="sonder">Geldbetrag</button><button class="btn'+(S.sticky?' an':'')+'" data-a="sticky" aria-pressed="'+S.sticky+'">Offen lassen</button><button class="btn '+(S.sticky?'rot':'ghost')+'" data-a="zu">'+(S.sticky?'Fertig':'Schließen')+'</button></div>';
@@ -591,7 +617,8 @@ function overlay(){
       '<button class="vz" data-a="ergebnis"><span>Ergebnis und Export</span></button><button class="vz" data-a="auf"><span>Abend wieder öffnen</span></button>':
       '<button class="vz" data-a="start"><span>Anwesenheit und Gäste</span><span class="pr">'+ps.length+' da</span></button><button class="vz" data-a="essen"><span>Essen</span><span class="pr">'+mitEssen+' von '+ps.length+'</span></button><button class="vz" data-a="ab"><span>Abend abschließen</span></button>';
     const fa=archiv().length,alt='<button class="vz" data-a="archiv"><span>Frühere Abende</span><span class="pr">'+fa+'</span></button>';
-    return rahmen('Menü','<div class="liste">'+items+alt+'</div><div class="gefahr"><button class="vz" data-a="neu"><span class="rosatext">Neuen Abend beginnen</span><span class="pr">'+(S.closed?'dieser bleibt gespeichert':'verwirft diesen Abend')+'</span></button></div>','<button class="btn breit" data-a="ovzu">Schließen</button>');
+    const tab=!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone;
+    return rahmen('Menü',(tab?'<p class="hinweis-f" style="margin:0 0 12px">Im Browser-Tab kann das Gerät gespeicherte Abende nach Wochen ohne Nutzung löschen. Über „Teilen“ → „Zum Home-Bildschirm“ installieren.</p>':'')+'<div class="liste">'+items+alt+'</div><div class="gefahr"><button class="vz" data-a="neu"><span class="rosatext">Neuen Abend beginnen</span><span class="pr">'+(S.closed?'dieser bleibt gespeichert':'verwirft diesen Abend')+'</span></button></div>','<button class="btn breit" data-a="ovzu">Schließen</button>');
   }
   if(o.k==='start'){
     const zeilen=S.people.map(p=>{const da=S.present.has(p),dk=S.deckel.has(p),gast=S.gaeste.has(p);
@@ -745,11 +772,14 @@ const A={
   ovzu:()=>{S.ov=null},
   zu:()=>{S.sheet=null;S.sticky=false;S.letzte=null},
   person:d=>oeffneSheet(d.p,false),
+  lesen:d=>{oeffneSheet(d.p,false);S.lesen=true},
+  bearbeiten:()=>{S.lesen=false},
+  zuheute:()=>{const h=$('#heute');if(h)h.scrollIntoView({block:'start',behavior:ruhig.matches?'auto':'smooth'});return 'nr'},
   sticky:()=>{S.sticky=!S.sticky},
   strich:d=>tipp(S.sheet,d.v),
   tview:d=>{S.tview=d.v;S.selP=S.selV=null;S.korr=false},
   korr:()=>{S.korr=!S.korr},
-  zelle:d=>tipp(d.p,d.k),
+  zelle:d=>{blitz=d;tipp(d.p,d.k)},
   selp:d=>{if(S.selV){const k=S.selV;S.selV=null;tipp(d.p,k)}else{S.selP=S.selP===d.p?null:d.p;auswahlFrist()}},
   selv:d=>{if(S.selP){const p=S.selP;S.selP=null;tipp(p,d.k)}else{S.selV=S.selV===d.k?null:d.k;auswahlFrist()}},
   schnapsaendern:()=>oeffneOv({k:'fuenf',drinkNeu:true}),

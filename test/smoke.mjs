@@ -36,7 +36,7 @@ try {
   });
   const js = async a => (await cdp('Runtime.evaluate', { expression: a, awaitPromise: true, returnByValue: true })).result.value;
   const klick = sel => js(`document.querySelector(${JSON.stringify(sel)}).click()`);
-  const benno = `document.querySelector('.kachel[data-p="Benno"]')?.textContent`;
+  const benno = `document.querySelector('.kachel[data-p="Benno"]')?.getAttribute('aria-label')`;
 
   await cdp('Runtime.enable');
   await cdp('Page.navigate', { url: 'http://127.0.0.1:8765/app/' });
@@ -94,7 +94,7 @@ try {
   for (const type of ['mousePressed', 'mouseReleased', 'mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
   assert.equal(await js(`document.querySelector('#t-blatt')?.textContent + (document.querySelector('.ov') ? ' mit Fenster' : '')`), 'Kim');
   await klick('[data-a="zu"]');
-  assert.match(await js(`document.querySelector('.kachel[data-p="Kim"]').textContent`), /0 Striche/);
+  assert.match(await js(`document.querySelector('.kachel[data-p="Kim"]').getAttribute('aria-label')`), /0 Striche/);
 
   // Wer schon Einträge hat, wird nur nach Rückfrage abwesend
   await klick('[data-a="menu"]'); await klick('[data-a="start"]');
@@ -121,6 +121,13 @@ try {
   await klick('[data-a="bestellt"]');
   assert.equal(await js(`document.querySelector('[data-a="bestellt"]').getAttribute('aria-pressed')`), 'true');
   assert.equal(await js(reiter), 'Schnaps');
+  // Name im Zettel öffnet das Blatt nur zum Lesen; „Bearbeiten“ zeigt die Vergehen
+  await klick('[data-a="view"][data-v="zettel"]');
+  await klick('[data-a="lesen"][data-p="Kim"]');
+  assert.equal(await js(`!document.querySelector('.blatt [data-a="strich"]') && !!document.querySelector('[data-a="bearbeiten"]')`), true);
+  await klick('[data-a="bearbeiten"]');
+  assert.equal(await js(`!!document.querySelector('.blatt [data-a="strich"]')`), true);
+  await klick('.fuss [data-a="zu"]');
   await klick('[data-a="view"][data-v="strafen"]');
 
   // iPad quer: Zelle setzt einen Strich, Korrigieren nimmt ihn zurück, Kacheln in beliebiger Reihenfolge

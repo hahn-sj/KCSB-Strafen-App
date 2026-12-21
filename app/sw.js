@@ -2,7 +2,7 @@
 // im Hintergrund wird nachgeladen; eine neue Fassung ist also beim übernächsten Start da.
 const CACHE = 'kcsb-strafen';
 const DATEIEN = [
-  './', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'qrcode.js',
+  './', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kcsb_logo.svg', 'qrcode.js',
   'fonts/barlow-400.woff2', 'fonts/barlow-500.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-700.woff2',
   'fonts/barlowcondensed-600.woff2', 'fonts/barlowcondensed-700.woff2',
   '../daten/stammdaten.json',

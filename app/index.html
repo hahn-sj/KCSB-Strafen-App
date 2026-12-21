@@ -94,6 +94,12 @@ p{margin:0}
 .kb{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);min-height:1.2em;margin-top:auto;padding-top:4px}
 .kachel.plus{color:var(--leise);font-size:15px;justify-content:center}
 .gesperrt .kachel{color:var(--leise)}
+/* Jede Person ein eigenes Feld mit Fläche, Rand und Abstand, damit man im Dunkeln nicht den Nachbarn trifft */
+.grid,.pg{gap:8px;border:0}
+.grid .kachel,.pg .kachel{background:var(--kachel);border:1px solid var(--kachel-rand);border-radius:var(--r-m)}
+.grid .kachel:active,.pg .kachel:active{background:var(--flaeche2)}
+.grid .kachel.plus,.pg .kachel.plus{background:none;border-style:dashed}
+.grid.gesperrt .kachel{background:transparent;border-color:var(--linie)}
 .hinweis{font-size:14px;color:var(--leise);margin-top:12px}
 
 .dock{position:relative;flex:none}

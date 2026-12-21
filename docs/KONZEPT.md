@@ -11,7 +11,7 @@ Die App ersetzt den Papier-Strafenzettel samt Schnaps-Liste: Der Schriftführer 
 | Gerät | Android-Handy im Hochformat (Pixel 10 als Referenz), später gebrauchtes Android-Tablet im Querformat |
 | Nutzer | Ein festes Mitglied als Schriftführer, ein Gerät |
 | Netz | Komplett offline, keine Anmeldung, kein Server |
-| Umfang | Anwesenheit, Großer Deckel, 17 Vergehen, Sonderbeträge, Essen, Fußball (Sieg, Tor, Vorlage), Schnaps-Liste |
+| Umfang | Anwesenheit, Großer Deckel, 17 Vergehen, versch. Geldbeträge, Essen, Fußball (Sieg, Tor, Vorlage), Schnaps-Liste |
 | Abgrenzung | Nur Strafensummen. Grundgebühr, Deckel-Aufteilung und Zahlungen bleiben in der Kasse |
 | Projekt | Eigenes Vorhaben, getrennt von der KCSB-Kasse; gleiche Namen, Vergehen und Preise |
 | Sprache | Deutsch |
@@ -42,17 +42,17 @@ Drei Bereiche in der Hauptleiste unten decken den laufenden Abend ab; alles Selt
 | Strafen (Start) | 5er-Streifen (Schnaps · zahlt · trinkt), Personenkacheln mit Strichzahl und Betrag, Aktionsleiste „Fußball starten“ und „Spielende“ |
 | Schnaps | Laufende Runde mit drei Feldern und „5 eintragen“, darunter die fertigen Runden (neueste oben) |
 | Zettel | Übersicht in Papierform: Vergehen als Zeilen, Personen als Spalten, Strichbündel. Namenszeile und Summe bleiben beim Scrollen stehen; Namen antippen öffnet die Einzelansicht |
-| Menü | Anwesenheit und Gäste, Essen, Abend abschließen, abgesetzt darunter „Neuen Abend beginnen“ |
+| Menü | Anwesenheit und Gäste, Essen, Abend abschließen, Frühere Abende, abgesetzt darunter „Neuen Abend beginnen“ |
 
 ### Personenblatt
 
 Öffnet sich beim Tipp auf eine Kachel oder einen Namen im Zettel und dient zugleich als „Heute bei mir“ für Mitglieder. Aufbau von oben nach unten:
 
 1. **Kopf:** Name, Tagessumme, bei offenem Blatt die letzte Aktion mit „Rückgängig“.
-2. **Heute:** jedes Vergehen mit Anzahl und Betrag, Sonderbeträge, Tore, Vorlagen, Siege. Jede Zeile hat einen Knopf, der einen Eintrag entfernt.
-3. **Weitere Vergehen:** Lustwurf, Schnapszahl, 3 Getränke, Handy rumspielen, Handy laut, Perle auf der Bahn.
-4. **Sonst über Spielende:** verlorenes Spiel, Fussball verloren, Fussball zu Null.
-5. **Fester unterer Teil:** im Fußball-Modus „Tor“ und „Vorlage“, darunter die acht häufigen Strafen (Pudel, Gasse, Kackstuhl, Königsmord, Glockenläuten, Alle 9, Kranz Hand, übers Seil springen), ganz unten „Sonderbetrag“, „Offen lassen“ und „Schließen“ bzw. „Fertig“.
+2. **Weitere Vergehen:** Lustwurf, Schnapszahl, 3 Getränke, Handy rumspielen, Handy laut, Perle auf der Bahn.
+3. **Sonst über Spielende:** verlorenes Spiel, Fussball verloren, Fussball zu Null.
+4. **Heute:** jedes Vergehen mit Anzahl und Betrag, Geldbeträge, Tore, Vorlagen, Siege. Jede Zeile hat einen Knopf, der einen Eintrag entfernt. Steht unter den Vergehen, damit diese immer an derselben Stelle liegen; die Tagessumme zeigt der Kopf.
+5. **Fester unterer Teil:** im Fußball-Modus „Tor“ und „Vorlage“, darunter die acht häufigen Strafen (Pudel, Gasse, Kackstuhl, Königsmord, Glockenläuten, Alle 9, Kranz Hand, übers Seil springen), ganz unten „Geldbetrag“, „Offen lassen“ und „Schließen“ bzw. „Fertig“.
 
 Schließen: nach unten wischen, Zurück-Geste, Esc oder Tipp über das Blatt.
 
@@ -60,8 +60,9 @@ Schließen: nach unten wischen, Zurück-Geste, Esc oder Tipp über das Blatt.
 
 ### Abend starten
 
-1. „Neuer Abend“ (Menü). Ist der laufende Abend nicht abgeschlossen, fragt die App mit der Zahl der Einträge nach.
-2. Anwesende antippen; alle 12 Mitglieder stehen in Zettel-Reihenfolge bereit.
+1. „Neuer Abend“ (Menü). Ist der laufende Abend nicht abgeschlossen, fragt die App mit der Zahl der Einträge nach. Ist er abgeschlossen, fragt sie, ob der Code schon bei der Kasse ist; der Abend bleibt unter „Frühere Abende“.
+2. Alle 12 Mitglieder stehen in Zettel-Reihenfolge als anwesend bereit; wer fehlt, wird abgetippt. Darüber steht das Datum des Abends, änderbar. Solange nichts erfasst ist, folgt es dem heutigen Tag.
+   Wer schon Einträge hat, wird nur nach Rückfrage abwesend; die Einträge bleiben gespeichert, fehlen aber in Summen und Export, bis die Person wieder anwesend ist.
 3. „Großer Deckel“ pro anwesender Person umschalten. Gäste mit Namen hinzufügen; Gäste ohne Einträge lassen sich wieder entfernen.
 4. „Los“. Nur Anwesende erscheinen als Kacheln. Nachzügler über „+ Weitere Person“.
 
@@ -88,7 +89,7 @@ Eine Taste, drei Arten:
 | --- | --- | --- |
 | Spiel | Verlierer antippen, buchen | 1,50 € je Verlierer |
 | Fußball | Verlierer antippen, bei Bedarf „Zu Null“, buchen | 5,00 € je Verlierer, mit „Zu Null“ stattdessen 10,00 €. Alle übrigen Anwesenden bekommen einen Sieg, abwählbar |
-| Einzelwertung | Pro Mitspieler Schnelltasten +0,25 / +0,50 / +1 / +2 aufaddieren, „0“ setzt zurück | Sonderbetrag pro Person; wer leer bleibt, zahlt nichts |
+| Einzelwertung | Pro Mitspieler Schnelltasten +0,25 / +0,50 / +1 / +2 aufaddieren, „0“ setzt zurück | Geldbetrag pro Person (Zeile „versch. Geldbeträge“); wer leer bleibt, zahlt nichts |
 
 „Buchen“ ist inaktiv, solange nichts gewählt ist. Eine Sammelbuchung lässt sich über die Hinweisleiste als Ganzes zurücknehmen.
 
@@ -120,10 +121,10 @@ Einen eigenen Verlauf gibt es nicht; jeder Eintrag trägt intern weiter seine Uh
 
 ## Abschluss und Export
 
-1. Menü, „Abend abschließen“, dann die Lückenprüfung: fehlendes Essen (führt zum Eintragen und zurück), nicht bestellte Schnaps-Runden (führt zum Schnaps), laufendes Fußballspiel (ohne Wertung beenden), angefangene Schnaps-Runde (verfällt).
+1. Menü, „Abend abschließen“. Ein Satz erklärt, dass Abschließen sperrt, den Code erstellt und sich wieder öffnen lässt. Dann die Lückenprüfung: fehlendes Essen (führt zum Eintragen und zurück), nicht bestellte Schnaps-Runden (führt zum Schnaps), laufendes Fußballspiel (ohne Wertung beenden), Abwesende mit Einträgen (führt zur Anwesenheit), angefangene Schnaps-Runde (verfällt). Bei Lücken heißt die Taste „Trotzdem abschließen“.
 2. Summen pro Person und gesamt.
 3. „Abschließen“ sperrt den Abend. Ein Banner zeigt „Abend abgeschlossen“ mit „Ergebnis“ und „Wieder öffnen“; Aktionsleiste und 5er-Streifen verschwinden, Personenblätter sind nur noch lesbar.
-4. Ergebnis: Gesamtbetrag groß, Personen nach Betrag sortiert, dann die Exporte:
+4. Ergebnis: Gesamtbetrag groß, darunter gleich der QR-Code für die Kasse mit Anleitung, dann Personen nach Betrag sortiert und die Zusammenfassung:
 
 | Form | Zweck | Weg |
 | --- | --- | --- |
@@ -137,8 +138,8 @@ Der Textcode enthält die vollständigen Daten des Abends und endet mit einer Pr
 
 Zwei Ansichten, umschaltbar im Kopf; beide gefallen, welche bleibt, ist offen. Umgesetzt in `app/index.html`: Die App zeigt sie automatisch im Querformat ab 1000 px Breite, hochkant die Handy-Ansicht. Beide nutzen denselben Abend.
 
-- **Zettel:** Matrix wie der Papierzettel, ein Tipp in eine Zelle setzt einen Strich. Zeilen für Vergehen, Sonderbetrag, Fußball (Sieg, Tor, Vorlage) und Essen; Summenzeile unten fest.
-- **Kacheln:** links die Personen, rechts alle Vergehen als große Tasten. Person und Vergehen in beliebiger Reihenfolge antippen.
+- **Zettel:** Matrix wie der Papierzettel, ein Tipp in eine Zelle setzt einen Strich. Zeilen für Vergehen, versch. Geldbeträge, Fußball (Sieg, Tor, Vorlage) und Essen; Summenzeile unten fest.
+- **Kacheln:** links die Personen, rechts alle Vergehen als große Tasten, gruppiert wie im Personenblatt (häufige zuerst, dann „Weitere Vergehen“, zuletzt „Sonst über Spielende“). Person und Vergehen in beliebiger Reihenfolge antippen; eine halbe Auswahl verfällt nach 8 Sekunden oder beim nächsten anderen Tipp.
 - **Rechte Leiste:** Schnaps mit drei Feldern. Bei der ersten 5 stehen dort Getränke-Tasten mit „+ Anderes“, danach die Namen für Zahler und Trinker. Darunter die fertigen Runden und unten „Spielende“.
 - **Korrigieren:** Taste im Kopf. Der nächste Tipp auf eine Zelle oder ein Vergehen entfernt dort einen Strich, danach schaltet sich der Modus ab.
 
@@ -149,7 +150,7 @@ Die App führt eigene Stammdaten (`daten/stammdaten.json`) und speichert jeden S
 - **Mitglieder:** 12 Kurznamen in Zettel-Reihenfolge, in der App pflegbar, identisch mit der Kasse.
 - **Vergehen:** 17 Einträge mit Preis wie in der Kasse. Der beim Strich gültige Preis wird mitgespeichert.
 - **Gäste:** pro Abend frei anlegbar.
-- **Einträge:** Art (Strich, Sonderbetrag, Tor, Vorlage, Sieg), Person, Uhrzeit, Betrag in Cent, entfernt ja/nein. Zähler und Summen werden daraus berechnet.
+- **Einträge:** Art (Strich, Geldbetrag, Tor, Vorlage, Sieg), Person, Uhrzeit, Betrag in Cent, entfernt ja/nein. Zähler und Summen werden daraus berechnet.
 - **Schnaps:** laufende Runde (Getränk, zahlt) und fertige Runden (Getränk, zahlt, trinkt, Uhrzeit) getrennt von den Einträgen.
 - **Speichern:** nach jedem Eintrag sofort auf dem Gerät.
 

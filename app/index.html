@@ -29,6 +29,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--lauf);font-size:16
 ::selection{background:var(--rot);color:#fff}
 button,input,textarea{font:inherit;color:inherit}
 input,textarea{caret-color:var(--rosa);accent-color:var(--rot)}
+::placeholder{color:var(--leise);opacity:1}
 button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 button:disabled{cursor:default}
 :focus-visible{outline:2px solid var(--text);outline-offset:2px}
@@ -49,15 +50,18 @@ p{margin:0}
 .marke span{font-size:14px;color:var(--leise)}
 .pill{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap;flex:none}
 .pill.fb{background:var(--gruen);color:#04180c}
-.banner{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;padding:12px 16px;background:var(--rot-tief);flex:none}
+.banner{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;padding:12px 16px;background:var(--flaeche2);border-bottom:1px solid var(--linie);flex:none}
+.banner.fehler{background:var(--rot);color:#fff}
+.banner.fehler small{color:#fff}
 .banner span{grid-column:1/-1;display:flex;flex-direction:column}
-.banner small{color:#f0c9cf;font-size:14px}
+.banner small{color:var(--leise);font-size:14px}
 
 .btn{min-height:48px;padding:0 14px;border-radius:12px;background:var(--flaeche2);font-weight:600}
 .btn.ghost{background:none;border:1px solid var(--kachel-rand)}
 .btn.rot{background:var(--rot);color:#fff}
-.btn.gruen{background:var(--gruen);color:#04180c}
+.btn.gruen-r{background:none;border:1px solid var(--gruen);color:var(--gruen)}
 .btn.an{background:var(--text);color:#161313}
+.btn.weg{background:none;border:1px solid var(--rosa);color:var(--rosa)}
 .btn:disabled{background:var(--flaeche2);color:var(--leise);border-color:transparent}
 .btn.breit{width:100%;min-height:52px;font-size:17px}
 .btn:active:not(:disabled),.vt:active,.vz:active:not(:disabled),.chip:active:not(:disabled),.kachel:active,.pk:active,.minus:active{filter:brightness(1.3)}
@@ -72,7 +76,7 @@ p{margin:0}
 .sl{display:flex;flex-direction:column;min-width:0}
 .sl small{font-size:14px;color:var(--leise)}
 .sl b{font-family:var(--anzeige);font-size:20px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sl b.offen{color:var(--leise)}
+.sl b.frei{color:var(--leise)}
 .sl.dran b{color:var(--rosa)}
 .drink-z{grid-column:1/-1;font-size:14px;color:var(--leise)}
 .drink-z b{color:var(--text);font-weight:600}
@@ -145,18 +149,19 @@ p{margin:0}
 .haken:disabled{border-color:transparent}
 .offen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:8px}
 .offen span{font-weight:600}
-.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--rot);color:#fff;font-size:13px}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;margin-left:6px;border-radius:12px;background:var(--rot);color:#fff;font-size:14px}
 .gefahr{margin-top:20px;padding-top:12px;border-top:1px solid var(--linie)}
 .rosatext{color:var(--rosa)}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:48px;padding:0 14px;border-radius:12px;background:var(--flaeche2);font-weight:600;font-variant-numeric:tabular-nums}
-.chip.an{background:var(--rot);color:#fff}
+.chip.an{background:var(--text);color:#161313}
 .chip.sieg.an{background:var(--gruen);color:#04180c}
-.chip.deckel.an{background:var(--text);color:#161313}
 .chip:disabled{opacity:.4}
 .chip.gross{flex:1;text-align:left;font-family:var(--anzeige);font-size:22px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zeile{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.datum{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:600}
+.datum input{flex:1;width:auto;min-width:0}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .seg .chip{padding:0 6px;font-size:15px}
 input,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--kachel-rand);background:var(--bg);padding:10px 12px;font-size:16px}
@@ -183,13 +188,14 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 .slot.dran{border:2px solid var(--rot)}
 .slot.dran b{color:var(--rosa);font-size:18px}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pgrid .chip{padding:0 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pk{min-height:56px;border-radius:12px;background:var(--kachel);border:1px solid var(--kachel-rand);font-family:var(--anzeige);font-size:22px;padding:0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .runde-akt{background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:var(--r-m);padding:12px}
 .runde-akt .btn{margin-top:12px}
 
 .pruef{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
 .pruef li{background:var(--flaeche2);border-radius:10px;padding:6px 6px 6px 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px}
-.pruef li.warn{background:#3d1419}
+.pruef li.warn{font-weight:600}
 .pruef li.ok{background:var(--gruen-tief)}
 .pruef .btn{flex:none}
 .betrag{font-family:var(--anzeige);font-size:44px;font-variant-numeric:tabular-nums;line-height:1.05}
@@ -203,14 +209,14 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 /* QR-Code immer schwarz auf weiß und ganz auf dem Bildschirm, damit das Bildschirmfoto lesbar ist */
 .qr{background:#fff;color:#111;border-radius:12px;padding-bottom:10px;text-align:center;max-width:min(100%,62vh);margin:8px auto 12px}
 .qr svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
-.qr small{font-size:13px}
+.qr small{font-size:14px}
 
 .zwrap{flex:1;min-height:0;overflow:auto;border-radius:12px;border:1px solid var(--linie);overscroll-behavior:contain}
 .zettel{border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap}
 .zettel th,.zettel td{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:6px 8px;text-align:center;min-width:64px;background:var(--bg)}
 .zettel td{font-family:var(--anzeige);font-size:17px;letter-spacing:.08em}
 .zettel s{text-decoration-thickness:2px;text-decoration-color:var(--text)}
-.zettel small{display:block;color:var(--leise);font-variant-numeric:tabular-nums;font-weight:500}
+.zettel small{display:block;font-size:14px;color:var(--leise);font-variant-numeric:tabular-nums;font-weight:500}
 .zettel thead th,.zettel thead td{position:sticky;z-index:2}
 .zettel .r1 th{top:0;height:46px;background:#000;padding:0}
 .zettel .fbk th,.zettel .fbk td{top:80px;height:48px;padding:0;background:var(--gruen-tief)}
@@ -223,6 +229,8 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 .zettel .r2 .ecke{color:var(--text);background:var(--flaeche2)}
 .kopfbtn{width:100%;height:46px;font-family:var(--anzeige);font-size:18px;padding:0 8px;text-decoration:underline;text-decoration-color:var(--kachel-rand);text-underline-offset:4px}
 .zettel .fbz td{color:var(--gruen)}
+.zettel:not(.tipp) th,.zettel:not(.tipp) td{min-width:52px}
+.zettel:not(.tipp) tbody th,.zettel:not(.tipp) .ecke{min-width:104px;max-width:120px;white-space:normal}
 .zettel .klar td{font-family:var(--lauf);font-size:14px;letter-spacing:0}
 
 /* Team-Auslosung: Lostrommel für 2er-Teams; reiner Zufall, ohne Folgen für den Abend */
@@ -242,6 +250,7 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 .lfall{position:relative}
 .lname{display:block}
 .puls{position:absolute;inset:-4px;border-radius:999px;border:3px solid var(--rot);opacity:0;pointer-events:none}
+.show{cursor:pointer}
 .lliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .lliste li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:48px;padding:6px 14px;border-radius:12px;background:var(--flaeche2);font-weight:600}
 .lliste li>span{font-family:var(--anzeige);font-size:20px;color:var(--leise);min-width:1.4em}
@@ -269,7 +278,8 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pg .kachel{min-height:72px}
 .vg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kachel.an,.vt.an{border-color:var(--rot);background:var(--rot-tief)}
+.kachel.an,.vt.an{border-color:var(--text);background:var(--text);color:#161313}
+.kachel.an .kb,.vt.an .pr{color:#5a0a17}
 </style>
 </head>
 <body>
@@ -280,8 +290,8 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--leis
 // Stammdaten kommen aus daten/stammdaten.json (wie in der KCSB-Kasse), siehe start() unten.
 let M,V,HAEUFIG,SPIEL,WEITERE,SCHNELL,preis,RUECKFRAGE;
 const KEY='kcsb.abend',ARCHIV='kcsb.archiv';
-const DATEN=['datum','erstellt','people','gaeste','present','deckel','ev','runde','runden','drinks','fb','essen','closed','los'];
-let speicherFehler=false,wl=null;
+const DATEN=['datum','datumFest','erstellt','people','gaeste','present','deckel','ev','runde','runden','drinks','fb','essen','closed','los'];
+let losEnde=null,speicherFehler=false,defekt=false,wl=null,lage='',sperre=0,selT=null;
 // Clubregel: Bei diesen Vergehen zahlt der Werfer nicht, sondern alle anderen Anwesenden je einen Strich
 const ANDERE_ZAHLEN=['Alle 9','Kranz Hand'];
 const prText=v=>eur(preis[v])+(ANDERE_ZAHLEN.includes(v)?' · alle anderen':'');
@@ -302,21 +312,26 @@ const kurz=c=>c%100?(c/100).toFixed(2).replace('.',','):String(c/100);
 let n=0,tt=null,lpT=null,lp=false,hist=0,histOk=true,drag=null,S;
 
 // Format sv-SE ist JJJJ-MM-TT in Ortszeit
-function leer(){return {datum:new Date().toLocaleDateString('sv-SE'),erstellt:'',code:null,view:'strafen',people:[...M],gaeste:new Set(),present:new Set(),deckel:new Set(),ev:[],runde:{drink:'',zahlt:null},runden:[],drinks:['Korn','Ouzo','Sambuca','Jägermeister','Berliner Luft','Grüner Kümmerling','Bailey’s','Dirty Harry'],fb:false,essen:{},closed:false,los:null,sheet:null,sticky:false,letzte:null,ov:null,toast:null,fokus:false,neu:null,kopiert:null,kopierFehler:null,tview:'zettel',korr:false,selP:null,selV:null}}
+const heute=()=>new Date().toLocaleDateString('sv-SE');
+const tag=d=>d.split('-').reverse().join('.');
+function leer(){return {datum:heute(),datumFest:false,erstellt:'',code:null,view:'strafen',people:[...M],gaeste:new Set(),present:new Set(M),deckel:new Set(),ev:[],runde:{drink:'',zahlt:null},runden:[],drinks:['Korn','Ouzo','Sambuca','Jägermeister','Berliner Luft','Grüner Kümmerling','Bailey’s','Dirty Harry'],fb:false,essen:{},closed:false,los:null,sheet:null,sticky:false,letzte:null,ov:null,toast:null,fokus:false,neu:null,kopiert:null,kopierFehler:null,tview:'zettel',korr:false,selP:null,selV:null}}
 function zeit(){return new Date().toTimeString().slice(0,5)}
 function add(e){e.id=++n;e.t=zeit();e.c=e.c||0;S.ev.push(e);return e}
 function speichern(){
   try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(DATEN.map(k=>[k,S[k]])),(k,v)=>v instanceof Set?[...v]:v));speicherFehler=false}
   catch(e){speicherFehler=true}
 }
+function stand(x){const s=Object.assign(leer(),x);['gaeste','present','deckel'].forEach(k=>{s[k]=new Set(s[k])});return s}
 function laden(){
   const roh=localStorage.getItem(KEY);if(!roh)return null;
-  const s=Object.assign(leer(),JSON.parse(roh));
-  ['gaeste','present','deckel'].forEach(k=>{s[k]=new Set(s[k])});
+  const s=stand(JSON.parse(roh));
   n=Math.max(0,...s.ev.map(e=>e.id),...s.runden.map(r=>r.id));
   return s;
 }
-// shortcut: frühere Abende werden nur gesichert, noch nicht angezeigt; Ansicht kommt mit Stufe 3
+// Frühere Abende: beim Beginn eines neuen Abends gesichert, im Menü nur zum Lesen
+const archiv=()=>{try{return JSON.parse(localStorage.getItem(ARCHIV)||'[]')}catch(e){return []}};
+// Ansichten und Export eines früheren Abends rechnen mit denselben Funktionen; S zeigt dafür kurz auf ihn
+function mitStand(s,f){const alt=S;S=s;try{return f()}finally{S=alt}}
 function archivieren(){
   if(!S.ev.length&&!S.runden.length)return true;
   try{const a=JSON.parse(localStorage.getItem(ARCHIV)||'[]');a.push(JSON.parse(localStorage.getItem(KEY)));localStorage.setItem(ARCHIV,JSON.stringify(a));return true}
@@ -334,7 +349,7 @@ const anwesend=()=>S.people.filter(p=>S.present.has(p));
 const hatEintraege=p=>S.ev.some(e=>e.p===p&&!e.del)||S.runden.some(r=>r.zahlt===p||r.trinkt===p)||S.runde.zahlt===p;
 const naechste=()=>!S.runde.drink?0:!S.runde.zahlt?1:2;
 const tally=k=>'<s>||||</s> '.repeat(Math.floor(k/5))+'|'.repeat(k%5);
-function name(e){return {strich:e.v,sonder:'Sonderbetrag '+eur(e.c),tor:'Tor',vorlage:'Vorlage',sieg:'Fußball-Sieg'}[e.type]}
+function name(e){return {strich:e.v,sonder:'Geldbetrag '+eur(e.c),tor:'Tor',vorlage:'Vorlage',sieg:'Fußball-Sieg'}[e.type]}
 function vib(x){try{if(navigator.vibrate)navigator.vibrate(x)}catch(e){}}
 function ansage(t){const l=$('#live');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=t},30)}
 function toast(txt,undo){S.toast={txt,undo:undo||null};ansage(txt);clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;const el=$('.toast');if(el)el.remove()},5000)}
@@ -358,10 +373,15 @@ function buche(p,v){
   const ids=anwesend().filter(x=>x!==p).map(x=>add({type:'strich',p:x,v,c:preis[v]}).id);
   vib([30,60,30]);gebucht(p,v+' · '+ids.length+' andere je '+eur(preis[v]),ids);
 }
+function auswahlFrist(){clearTimeout(selT);selT=setTimeout(()=>{if(S.selP||S.selV){S.selP=S.selV=null;render()}},8000)}
 function ziel(z){return z==='aktuell'?S.runde:S.runden.find(r=>r.id===+z)}
 
 function render(){
+  // Datum des Abends: der Tag, an dem erfasst wird, nicht der Tag des Zurücksetzens (Kasse prüft den Monat)
+  if(!S.closed&&!S.datumFest&&!S.ev.length&&!S.runden.length&&!S.runde.drink)S.datum=heute();
   speichern();wach();
+  // Prelltipps: Nach jedem Öffnen oder Schließen einer Ebene zählen echte Tipps kurz nicht (sonst bucht ein Doppeltipp)
+  const l=(S.sheet||'')+'|'+(S.ov?S.ov.k:'');if(l!==lage){lage=l;sperre=performance.now()+350}
   const app=$('#app'),m=$('.main'),z=$('.zwrap'),ib=$('.blatt .inhalt'),io=$('.ov .inhalt');
   const ri=$('.rail-in'),pos={m:m?m.scrollTop:0,zt:z?z.scrollTop:0,zl:z?z.scrollLeft:0,ib:ib?ib.scrollTop:0,io:io?io.scrollTop:0,r:ri?ri.scrollTop:0};
   const altV=app.dataset.v,altO=app.dataset.o,altS=app.dataset.s,okey=S.ov?S.ov.k+(S.ov.id||''):'';
@@ -379,20 +399,21 @@ function render(){
   S.neu=null;
   if(histOk&&ebene&&!hist){try{history.pushState({kcsb:1},'');hist=1}catch(e){histOk=false}}
 }
-function kopf(){return '<header class="kopf"><div class="marke"><b>KCSB</b><span>Kegelabend '+S.datum.split('-').reverse().join('.')+'</span></div>'+(S.fb?'<span class="pill fb">Fußball läuft</span>':'')+(quer.matches?
+function kopf(){return '<header class="kopf"><div class="marke"><b>KCSB</b><span>Kegelabend '+tag(S.datum)+'</span></div>'+(S.fb?'<span class="pill fb">Fußball läuft</span>':'')+(quer.matches?
   '<div class="seg2">'+[['zettel','Zettel'],['kacheln','Kacheln']].map(([v,l])=>'<button data-a="tview" data-v="'+v+'" aria-pressed="'+(S.tview===v)+'">'+l+'</button>').join('')+'</div>'+
-  (S.closed?'':'<button class="btn '+(S.korr?'rot':'ghost')+'" data-a="korr" aria-pressed="'+S.korr+'">Korrigieren</button>'):'')+'<button class="btn ghost" data-a="menu">Menü</button></header>'}
-function banner(){return (speicherFehler?'<div class="banner" role="alert"><span><b>Speichern fehlgeschlagen</b><small>Einträge gehen beim Schließen der App verloren. Bitte zusätzlich auf Papier notieren.</small></span></div>':'')+(S.closed?'<div class="banner" role="status"><span><b>Abend abgeschlossen</b><small>Änderungen sind gesperrt.</small></span><button class="btn" data-a="ergebnis">Ergebnis</button><button class="btn ghost" data-a="auf">Wieder öffnen</button></div>':'')}
+  (S.closed?'':'<button class="btn '+(S.korr?'an':'ghost')+'" data-a="korr" aria-pressed="'+S.korr+'">Korrigieren</button>'):'')+'<button class="btn ghost" data-a="menu">Menü</button></header>'}
+function banner(){return (speicherFehler?'<div class="banner fehler" role="alert"><span><b>Speichern fehlgeschlagen</b><small>Einträge gehen beim Schließen der App verloren, vermutlich ist der Gerätespeicher voll. Bitte zusätzlich auf Papier notieren.</small></span></div>':'')+
+  (defekt?'<div class="banner fehler" role="alert"><span><b>Gespeicherter Abend nicht lesbar</b><small>Er ist auf diesem Gerät gesichert, seine Einträge fehlen hier aber. Bitte auf Papier nachtragen.</small></span></div>':'')+(S.closed?'<div class="banner" role="status"><span><b>Abend abgeschlossen</b><small>Änderungen sind gesperrt.</small></span><button class="btn" data-a="ergebnis">Ergebnis</button><button class="btn ghost" data-a="auf">Wieder öffnen</button></div>':'')}
 function nav(){
   const k=S.closed?0:S.runden.filter(r=>!r.bestellt).length;
   return '<nav class="nav" aria-label="Bereiche">'+[['strafen','Strafen'],['schnaps','Schnaps'],['zettel','Zettel']].map(([v,l])=>'<button data-a="view" data-v="'+v+'"'+(S.view===v?' aria-current="page"':'')+'>'+l+(v==='schnaps'&&k?'<span class="badge">'+k+'</span><span class="sr"> nicht bestellt</span>':'')+'</button>').join('')+'</nav>';
 }
-function aktionen(){return '<div class="akt"><button class="btn wuerfel" data-a="los" aria-label="Teams auslosen" title="Teams auslosen">'+WUERFEL+'</button>'+(S.fb?'':'<button class="btn gruen" data-a="fbstart">Fußball starten</button>')+'<button class="btn rot" data-a="ende">Spielende</button></div>'}
+function aktionen(){return '<div class="akt"><button class="btn wuerfel" data-a="los" aria-label="Teams auslosen" title="Teams auslosen">'+WUERFEL+'</button>'+(S.fb?'':'<button class="btn gruen-r" data-a="fbstart">Fußball starten</button>')+'<button class="btn rot" data-a="ende">Spielende</button></div>'}
 function toastHtml(){return '<div class="toast" role="status"><span>'+esc(S.toast.txt)+'</span>'+(S.toast.undo?'<button data-a="toastundo">Rückgängig</button>':'')+'</div>'}
 
 function streifen(){
   const r=S.runde,nx=naechste();
-  const sl=(i,l,v)=>'<span class="sl'+(i===nx?' dran':'')+'"><small>'+l+'</small><b'+(v?'':' class="offen"')+'>'+(v?esc(v):i===nx?'nächste 5':'–')+'</b></span>';
+  const sl=(i,l,v)=>'<span class="sl'+(i===nx?' dran':'')+'"><small>'+l+'</small><b'+(v?'':' class="frei"')+'>'+(v?esc(v):i===nx?'nächste 5':'–')+'</b></span>';
   return '<button class="streifen" data-a="fuenfblatt"'+(S.closed?' disabled':'')+' aria-label="Fünf eintragen"><span class="s5" aria-hidden="true">5</span><span class="sls">'+sl(0,'Schnaps',r.drink)+sl(1,'zahlt',r.zahlt)+sl(2,'trinkt',null)+'</span></button>';
 }
 function vStrafen(){
@@ -434,16 +455,19 @@ function trommel(k,an){
 // Die Ziehung als kleine Show. Das HTML zeigt schon den Endzustand; hier läuft nur der Weg dorthin:
 // Jede Kugel wirbelt auf eigener Bahn und landet nach ganzen Umläufen wieder auf ihrem Platz. Die zwei gezogenen
 // laufen in den Auslass, fallen im Bogen auf ihren Platz in der Teamzeile, stauchen und öffnen sich zum Namen.
-function losShow(){
+// Ein Tipp auf Trommel oder Namen (losEnde) springt sofort zum Ergebnis; das Los steht ohnehin schon fest.
+function losShow(txt){
   const ov=$('.ov'),tr=ov&&ov.querySelector('.trommel'),ok=ov&&ov.querySelector('[data-a="losok"]'),und=ov&&ov.querySelector('.und');
-  if(!tr||!ok||!und)return;
-  const flug=[...ov.querySelectorAll('.lflug')];
-  const frei=()=>{tr.classList.remove('dreht');ok.style.visibility='';ok.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:AUS})};
-  ok.style.visibility='hidden';
+  if(!tr||!ok||!und){ansage(txt);return}
+  const flug=[...ov.querySelectorAll('.lflug')];let uhr=0;
+  const frei=()=>{if(losEnde!==frei)return;losEnde=null;clearTimeout(uhr);
+    try{document.getAnimations().forEach(a=>{const z=a.effect&&a.effect.target;if(z&&ov.contains(z))a.finish()})}catch(e){}
+    tr.classList.remove('dreht');ok.style.visibility='';ok.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:240,easing:AUS});ansage(txt)};
+  losEnde=frei;ok.style.visibility='hidden';
   try{
     if(ruhig.matches){
       [flug[0],und,flug[1]].forEach((el,i)=>el.animate([{opacity:0},{opacity:1}],{duration:260,delay:i*350,fill:'backwards'}));
-      setTimeout(frei,1000);return;
+      uhr=setTimeout(frei,1000);return;
     }
     tr.animate([{transform:'none'},{transform:'rotate(-6deg)',offset:.3},{transform:'rotate(3deg)',offset:.65},{transform:'none'}],{duration:520,easing:'ease-out'});
     const ks=[...tr.querySelectorAll('.kugel')],erste=ks.length-2;
@@ -470,7 +494,7 @@ function losShow(){
       fall.querySelector('.puls').animate([{opacity:.9,transform:'scale(.85)'},{opacity:0,transform:'scale(1.25)'}],{duration:650,delay:los+LOS_FLUG+160,easing:AUS});
     });
     und.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'none'}],{duration:300,delay:LOS_FALL[1]+LOS_FLUG+160,easing:AUS,fill:'backwards'});
-    setTimeout(frei,LOS_MS);
+    uhr=setTimeout(frei,LOS_MS);
   }catch(e){frei()}
 }
 function rundenListe(){
@@ -494,7 +518,7 @@ function vZettel(t){
   h+='<tr class="r2"><th class="ecke" scope="row">Summe</th>'+ps.map(p=>'<td>'+eur(summe(p))+'</td>').join('')+'</tr>'+(oben?TV.map(x=>fb(x,' fbk')).join(''):'')+'</thead><tbody>';
   h+=row('Großer Deckel','',ps.map(p=>S.deckel.has(p)?'ja':''),'klar');
   h+=V.map(([v])=>row(esc(v),prText(v),ps.map(p=>zelle(p,v,tally(z(p,e=>e.type==='strich'&&e.v===v)))))).join('');
-  h+=row('Sonderbeträge','',ps.map(p=>{const s=L.filter(e=>e.p===p&&e.type==='sonder').reduce((a,e)=>a+e.c,0);return zelle(p,'sonder',s?eur(s):'')}),'klar');
+  h+=row('versch. Geldbeträge','',ps.map(p=>{const s=L.filter(e=>e.p===p&&e.type==='sonder').reduce((a,e)=>a+e.c,0);return zelle(p,'sonder',s?eur(s):'')}),'klar');
   h+=[['sieg','Fußball: Sieg'],...(oben?[]:TV)].map(x=>fb(x,'')).join('');
   h+=row('Essen','',ps.map(p=>zelle(p,'essen',esc(S.essen[p]||''))),'klar');
   const hin=!t?'Namen antippen für die Einzelansicht. Seitlich wischen für weitere Personen.':S.korr?'Korrigieren: Der nächste Tipp entfernt dort einen Eintrag.':'Tipp in eine Zelle setzt einen Strich. Namen antippen für die Einzelansicht.';
@@ -504,10 +528,12 @@ function vKacheln(){
   const P=S.selP,n=k=>P?live().filter(e=>e.p===P&&passt(k,e)).length:0;
   const vt=(k,pr,cls)=>'<button class="vt'+(cls||'')+(S.selV===k?' an':'')+'" data-a="selv" data-k="'+esc(k)+'" aria-pressed="'+(S.selV===k)+'"><span>'+esc(titel(k))+'</span><span class="pr">'+pr+(n(k)?' · '+n(k)+'×':'')+'</span></button>';
   return '<div class="tk"><section><h3>Person</h3><div class="pg">'+anwesend().map(p=>'<button class="kachel'+(P===p?' an':'')+'" data-a="selp" data-p="'+esc(p)+'" aria-pressed="'+(P===p)+'"><span class="kn">'+esc(p)+'</span><span class="kb">'+eur(summe(p))+'</span></button>').join('')+
-    '</div></section><section><h3>'+(P?'Vergehen für '+esc(P):S.selV?'Jetzt Person wählen':'Vergehen')+'</h3><div class="vg">'+(S.fb?vt('tor','Fußball',' gruen')+vt('vorlage','Fußball',' gruen'):'')+V.map(([v])=>vt(v,prText(v))).join('')+vt('sonder','frei')+vt('essen',P&&S.essen[P]?esc(S.essen[P]):'Freitext')+'</div></section></div>'+
+    '</div></section><section><h3>'+(P?'Vergehen für '+esc(P):S.selV?'Jetzt Person wählen':'Vergehen')+'</h3><div class="vg">'+(S.fb?vt('tor','Fußball',' gruen')+vt('vorlage','Fußball',' gruen'):'')+HAEUFIG.map(v=>vt(v,prText(v))).join('')+'</div>'+
+    '<h3>Weitere Vergehen</h3><div class="vg">'+WEITERE.map(v=>vt(v,prText(v))).join('')+vt('sonder','frei')+vt('essen',P&&S.essen[P]?esc(S.essen[P]):'Freitext')+'</div>'+
+    '<h3>Sonst über Spielende</h3><div class="vg">'+SPIEL.map(v=>vt(v,prText(v))).join('')+'</div></section></div>'+
     '<p class="hinweis'+(S.korr?' rosatext':'')+'">'+(S.korr?'Korrigieren: Person und Vergehen antippen, dort wird ein Eintrag entfernt.':'Person und Vergehen antippen, Reihenfolge egal.')+'</p>';
 }
-const titel=k=>({sonder:'Sonderbetrag',tor:'Tor',vorlage:'Vorlage',essen:'Essen'}[k]||k);
+const titel=k=>({sonder:'versch. Geldbeträge',tor:'Tor',vorlage:'Vorlage',essen:'Essen'}[k]||k);
 const passt=(k,e)=>k==='sonder'?e.type==='sonder':k==='tor'||k==='vorlage'?e.type===k:e.type==='strich'&&e.v===k;
 // Ein Tipp auf Person und Vergehen, gemeinsam für Personenblatt, Zettel-Matrix und Kacheln
 function tipp(p,k){
@@ -527,19 +553,19 @@ function tipp(p,k){
 function blatt(){
   const p=S.sheet,L=live().filter(e=>e.p===p),zu=S.closed,rows=[];
   V.forEach(([v,c])=>{const k=L.filter(e=>e.type==='strich'&&e.v===v).length;if(k)rows.push({l:v,n:k,b:k*c,a:'data-k="'+esc(v)+'"'})});
-  L.filter(e=>e.type==='sonder').forEach(e=>rows.push({l:'Sonderbetrag',n:1,b:e.c,a:'data-id="'+e.id+'"'}));
+  L.filter(e=>e.type==='sonder').forEach(e=>rows.push({l:'Geldbetrag',n:1,b:e.c,a:'data-id="'+e.id+'"'}));
   [['sieg','Fußball-Sieg'],['tor','Tor'],['vorlage','Vorlage']].forEach(([t,l])=>{const k=L.filter(e=>e.type===t).length;if(k)rows.push({l,n:k,b:null,a:'data-k="'+t+'"'})});
   const heute=rows.length?'<ul class="hl'+(zu?' lesen':'')+'">'+rows.map(r=>'<li><span class="hn">'+r.n+'×</span><span>'+esc(r.l)+'</span><span class="hb">'+(r.b===null?'':eur(r.b))+'</span>'+(zu?'':'<button class="minus" data-a="minus" '+r.a+' aria-label="'+esc(r.l)+' bei '+esc(p)+' einmal entfernen">'+MINUS+'</button>')+'</li>').join('')+'</ul>':'<p class="leer-s">Heute noch nichts eingetragen.</p>';
   const zeile=v=>'<button class="vz" data-a="strich" data-v="'+esc(v)+'"><span>'+esc(v)+'</span><span class="pr">'+prText(v)+'</span></button>';
   const taste=v=>'<button class="vt" data-a="strich" data-v="'+esc(v)+'"><span>'+esc(v)+'</span><span class="pr">'+prText(v)+'</span></button>';
   const letzte=S.letzte&&S.letzte.p===p?'<div class="letzte" role="status"><span>'+esc(S.letzte.txt)+'</span>'+(S.letzte.undo?'<button data-a="letzteundo">Rückgängig</button>':'')+'</div>':'';
   const kopfteil='<div class="griff"><span class="henkel" aria-hidden="true"></span><div class="bk"><h2 class="titel" tabindex="-1" id="t-blatt">'+esc(p)+'</h2><span class="summe">'+eur(summe(p))+'</span></div>'+(S.sticky&&!zu?'<p class="modus">Blatt bleibt offen für mehrere Striche</p>':'')+letzte+'</div>';
-  const inhalt='<h3>Heute</h3>'+heute+(zu?'<p class="leise" style="margin-top:12px">Der Abend ist abgeschlossen. Zum Ändern im Banner „Wieder öffnen“ tippen.</p>':
-    '<h3>Weitere Vergehen</h3><div class="liste">'+WEITERE.map(zeile).join('')+'</div><h3>Sonst über Spielende</h3><div class="liste">'+SPIEL.map(zeile).join('')+'</div>');
+  const inhalt=zu?'<h3>Heute</h3>'+heute+'<p class="leise" style="margin-top:12px">Der Abend ist abgeschlossen. Zum Ändern im Banner „Wieder öffnen“ tippen.</p>':
+    '<h3>Weitere Vergehen</h3><div class="liste">'+WEITERE.map(zeile).join('')+'</div><h3>Sonst über Spielende</h3><div class="liste">'+SPIEL.map(zeile).join('')+'</div><h3>Heute</h3>'+heute;
   const fuss=zu?'<button class="btn breit" data-a="zu">Schließen</button>':
     (S.fb?'<div class="zwei"><button class="vt gruen" data-a="fb" data-t="tor">Tor</button><button class="vt gruen" data-a="fb" data-t="vorlage">Vorlage</button></div>':'')+
     '<div class="zwei">'+HAEUFIG.map(taste).join('')+'</div>'+
-    '<div class="drei"><button class="btn" data-a="sonder">Sonderbetrag</button><button class="btn'+(S.sticky?' an':'')+'" data-a="sticky" aria-pressed="'+S.sticky+'">Offen lassen</button><button class="btn '+(S.sticky?'rot':'ghost')+'" data-a="zu">'+(S.sticky?'Fertig':'Schließen')+'</button></div>';
+    '<div class="drei"><button class="btn" data-a="sonder">Geldbetrag</button><button class="btn'+(S.sticky?' an':'')+'" data-a="sticky" aria-pressed="'+S.sticky+'">Offen lassen</button><button class="btn '+(S.sticky?'rot':'ghost')+'" data-a="zu">'+(S.sticky?'Fertig':'Schließen')+'</button></div>';
   return '<div class="schleier" data-a="zu"></div><section class="ebene blatt'+(zu?' lesen':'')+(S.neu==='sheet'?' rein':'')+'" role="dialog" aria-modal="true" aria-labelledby="t-blatt"'+(S.ov?' inert':'')+'>'+kopfteil+'<div class="inhalt">'+inhalt+'</div><div class="fuss">'+fuss+'</div></section>';
 }
 
@@ -555,21 +581,22 @@ function overlay(){
     const items=S.closed?
       '<button class="vz" data-a="ergebnis"><span>Ergebnis und Export</span></button><button class="vz" data-a="auf"><span>Abend wieder öffnen</span></button>':
       '<button class="vz" data-a="start"><span>Anwesenheit und Gäste</span><span class="pr">'+ps.length+' da</span></button><button class="vz" data-a="essen"><span>Essen</span><span class="pr">'+mitEssen+' von '+ps.length+'</span></button><button class="vz" data-a="ab"><span>Abend abschließen</span></button>';
-    return rahmen('Menü','<div class="liste">'+items+'</div><div class="gefahr"><button class="vz" data-a="neu"><span class="rosatext">Neuen Abend beginnen</span>'+(S.closed?'':'<span class="pr">verwirft diesen Abend</span>')+'</button></div>','<button class="btn breit" data-a="ovzu">Schließen</button>');
+    const fa=archiv().length,alt='<button class="vz" data-a="archiv"><span>Frühere Abende</span><span class="pr">'+fa+'</span></button>';
+    return rahmen('Menü','<div class="liste">'+items+alt+'</div><div class="gefahr"><button class="vz" data-a="neu"><span class="rosatext">Neuen Abend beginnen</span><span class="pr">'+(S.closed?'dieser bleibt gespeichert':'verwirft diesen Abend')+'</span></button></div>','<button class="btn breit" data-a="ovzu">Schließen</button>');
   }
   if(o.k==='start'){
     const zeilen=S.people.map(p=>{const da=S.present.has(p),dk=S.deckel.has(p),gast=S.gaeste.has(p);
       return '<div class="zeile"><button class="chip gross'+(da?' an':'')+'" data-a="anw" data-p="'+esc(p)+'" aria-pressed="'+da+'">'+esc(p)+'</button><button class="chip deckel'+(dk?' an':'')+'" data-a="deckel" data-p="'+esc(p)+'" aria-pressed="'+dk+'"'+(da?'':' disabled')+'>Großer Deckel</button>'+(gast&&!hatEintraege(p)?'<button class="chip" data-a="gastweg" data-p="'+esc(p)+'">Entfernen</button>':'')+'</div>'}).join('');
-    return rahmen(o.neu?'Neuer Abend':'Anwesenheit und Gäste','<p class="leise" style="margin-bottom:12px">Anwesende antippen. Nur sie erscheinen als Kacheln. Den Großen Deckel gibt es nur für Anwesende.</p>'+zeilen+
+    return rahmen(o.neu?'Neuer Abend':'Anwesenheit und Gäste','<label class="datum"><span>Kegelabend am</span><input type="date" id="datum" value="'+S.datum+'" aria-label="Datum des Kegelabends"></label><p class="leise" style="margin-bottom:12px">'+(o.neu?'Alle Mitglieder sind als anwesend markiert. Wer fehlt, antippen. ':'Antippen schaltet zwischen anwesend und abwesend. ')+'Nur Anwesende erscheinen als Kacheln und können den Großen Deckel bekommen.</p>'+zeilen+
       '<h3>Gast hinzufügen</h3><div class="zeile"><input id="gast" maxlength="20" placeholder="Name des Gastes" autocomplete="off" aria-label="Name des Gastes"><button class="btn" data-a="gast">Hinzufügen</button></div>',
       '<button class="btn rot breit" data-a="ovzu">'+(o.neu?'Los':'Fertig')+'</button>');
   }
-  if(o.k==='confirm')return rahmen(o.titel,(o.betrag!=null?'<div class="betrag">'+eur(o.betrag)+'</div>':'')+(o.text?'<p style="margin-top:8px">'+esc(o.text)+'</p>':''),zwei('<button class="btn ghost" data-a="'+(o.zurueck||'ovzu')+'">Abbrechen</button>','<button class="btn rot" data-a="ja">'+esc(o.ok)+'</button>'));
+  if(o.k==='confirm')return rahmen(o.titel,(o.betrag!=null?'<div class="betrag">'+eur(o.betrag)+'</div>':'')+(o.text?'<p style="margin-top:8px">'+esc(o.text)+'</p>':''),zwei('<button class="btn ghost" data-a="'+(o.zurueck||'ovzu')+'">Abbrechen</button>','<button class="btn '+(o.gefahr?'weg':'rot')+'" data-a="ja">'+esc(o.ok)+'</button>'));
   if(o.k==='los'){
     const {L,topf}=losStand(),an=!!o.show,weit=(a,b)=>'<div class="zwei weit-r">'+a+b+'</div>',zu='<button class="btn ghost" data-a="ovzu">Schließen</button>';
     const pill=p=>'<span class="lflug"><span class="lfall"><span class="puls" aria-hidden="true"></span><span class="lname'+(p===GARFIELD?' garfield':'')+'">'+esc(p)+'</span></span></span>';
-    let h=trommel(topf.length+(an?2:0),an);
-    h+=L.offen?'<p class="lteam"><small>Team '+(L.teams.length+1)+'</small>'+pill(L.offen[0])+'<span class="und">&amp;</span>'+pill(L.offen[1])+'</p>':
+    let h=(an?'<div class="show" data-a="losskip">':'')+trommel(topf.length+(an?2:0),an);
+    h+=L.offen?'<p class="lteam"><small>Team '+(L.teams.length+1)+'</small>'+pill(L.offen[0])+'<span class="und">&amp;</span>'+pill(L.offen[1])+'</p>'+(an?'</div>':''):
       '<p class="lteam leise">'+(topf.length?'Im Topf: '+esc(topf.join(', ')):L.teams.length?'Alle Teams sind ausgelost.':'Noch niemand anwesend.')+'</p>';
     if(L.teams.length)h+='<h3>Teams</h3><ol class="lliste">'+L.teams.map((t,i)=>'<li><span>'+(i+1)+'</span>'+t.map(p=>'<b'+(p===GARFIELD?' class="gf"':'')+'>'+esc(p)+'</b>').join(' &amp; ')+'</li>').join('')+'</ol>';
     if(!an&&(L.teams.length||L.offen)&&(topf.length||L.offen))h+='<button class="lnk" data-a="losneu">Neu auslosen</button>';
@@ -590,7 +617,7 @@ function overlay(){
     return rahmen('Schnaps-Runde '+x.t,'<p>'+esc(x.zahlt)+' zahlt, '+esc(x.trinkt)+' trinkt.</p>'+drinkWahl(String(x.id),x.drink),
       zwei('<button class="btn ghost" data-a="rundeweg" data-id="'+x.id+'">Runde löschen</button>','<button class="btn rot" data-a="ovzu">Fertig</button>'));
   }
-  if(o.k==='sonder')return rahmen('Sonderbetrag für '+o.p,'<p class="leise">Jeder Tipp addiert.</p><div class="betrag" style="margin:8px 0 12px">'+eur(o.c)+'</div><div class="chips">'+SCHNELL.map(c=>'<button class="chip" data-a="plus" data-c="'+c+'">+ '+eur(c)+'</button>').join('')+'<button class="chip" data-a="null0">Auf 0</button></div>',
+  if(o.k==='sonder')return rahmen('Geldbetrag für '+o.p,'<p class="leise">Jeder Tipp addiert.</p><div class="betrag" style="margin:8px 0 12px">'+eur(o.c)+'</div><div class="chips">'+SCHNELL.map(c=>'<button class="chip" data-a="plus" data-c="'+c+'">+ '+eur(c)+'</button>').join('')+'<button class="chip" data-a="null0">Auf 0</button></div>',
     zwei('<button class="btn ghost" data-a="ovzu">Abbrechen</button>','<button class="btn rot" data-a="sonderok"'+(o.c?'':' disabled')+'>'+(o.c?eur(o.c)+' buchen':'Betrag antippen')+'</button>'));
   if(o.k==='ende'){
     let h='<div class="seg">'+[['spiel','Spiel'],['fb','Fußball'],['einzel','Einzelwertung']].map(([v,l])=>'<button class="chip'+(o.art===v?' an':'')+'" data-a="art" data-v="'+v+'" aria-pressed="'+(o.art===v)+'">'+l+'</button>').join('')+'</div>';
@@ -600,14 +627,14 @@ function overlay(){
       return rahmen('Spielende',h,'<div class="zwei weit-r"><button class="btn ghost" data-a="ovzu">Abbrechen</button><button class="btn rot" data-a="endeok"'+(t?'':' disabled')+'>'+(t?'Buchen · '+eur(t):'Beträge antippen')+'</button></div>');
     }
     const v=o.art==='spiel'?'verlorenes Spiel':o.nul?'Fussball zu Null':'Fussball verloren';
-    h+='<h3>Verlierer · je '+eur(preis[v])+'</h3><div class="chips">'+ps.map(p=>'<button class="chip'+(o.sel.has(p)?' an':'')+'" data-a="sel" data-p="'+esc(p)+'" aria-pressed="'+o.sel.has(p)+'">'+esc(p)+'</button>').join('')+'</div>';
+    h+='<h3>Verlierer · je '+eur(preis[v])+'</h3><div class="pgrid">'+ps.map(p=>'<button class="chip'+(o.sel.has(p)?' an':'')+'" data-a="sel" data-p="'+esc(p)+'" aria-pressed="'+o.sel.has(p)+'">'+esc(p)+'</button>').join('')+'</div>';
     if(o.art==='fb'){
       h+='<div class="chips" style="margin-top:8px"><button class="chip'+(o.nul?' an':'')+'" data-a="nul" aria-pressed="'+o.nul+'">Zu Null: 10,00 € statt 5,00 €</button></div>';
-      h+='<h3>Sieger · Vorschlag, abwählbar</h3><div class="chips">'+ps.filter(p=>!o.sel.has(p)).map(p=>'<button class="chip sieg'+(o.nos.has(p)?'':' an')+'" data-a="nos" data-p="'+esc(p)+'" aria-pressed="'+!o.nos.has(p)+'">'+esc(p)+'</button>').join('')+'</div>';
+      h+='<h3>Sieger · Vorschlag, abwählbar</h3><div class="pgrid">'+ps.map(p=>o.sel.has(p)?'<button class="chip" disabled>'+esc(p)+'</button>':'<button class="chip sieg'+(o.nos.has(p)?'':' an')+'" data-a="nos" data-p="'+esc(p)+'" aria-pressed="'+!o.nos.has(p)+'">'+esc(p)+'</button>').join('')+'</div>';
     }
     if(S.fb)h+='<button class="lnk" data-a="fbaus">Fußballspiel ohne Wertung beenden</button>';
     const k=o.sel.size;
-    return rahmen('Spielende',h,'<div class="zwei weit-r"><button class="btn ghost" data-a="ovzu">Abbrechen</button><button class="btn rot" data-a="endeok"'+(k?'':' disabled')+'>'+(k?k+' Verlierer buchen':'Verlierer antippen')+'</button></div>');
+    return rahmen('Spielende',h,'<div class="zwei weit-r"><button class="btn ghost" data-a="ovzu">Abbrechen</button><button class="btn rot" data-a="endeok"'+(k?'':' disabled')+'>'+(k?'Buchen · '+eur(k*preis[v]):'Verlierer antippen')+'</button></div>');
   }
   if(o.k==='essen')return rahmen('Essen','<div class="liste">'+ps.map(p=>'<button class="vz" data-a="essenp" data-p="'+esc(p)+'"><span>'+esc(p)+'</span><span class="pr">'+esc(S.essen[p]||'offen')+'</span></button>').join('')+'</div>',
     o.from==='ab'?'<button class="btn rot breit" data-a="ab">Zurück zum Abschluss</button>':'<button class="btn breit" data-a="ovzu">Fertig</button>');
@@ -615,33 +642,48 @@ function overlay(){
     zwei('<button class="btn ghost" data-a="essen">Zurück</button>','<button class="btn rot" data-a="essenok">Speichern</button>'))}
   if(o.k==='ab'){
     const fehlt=ps.filter(p=>!S.essen[p]),r=S.runde,ang=(r.drink?1:0)+(r.zahlt?1:0),ohne=S.runden.filter(x=>!x.drink).length,nb=S.runden.filter(x=>!x.bestellt).length;
-    let h='<h3>Lückenprüfung</h3><ul class="pruef">';
+    let h='<p class="leise">Abschließen sperrt den Abend und erstellt den Code für die Kasse. Mit „Wieder öffnen“ lässt er sich danach noch ändern.</p><h3>Lückenprüfung</h3><ul class="pruef">';
     if(fehlt.length)h+='<li class="warn"><span>Essen fehlt bei '+esc(fehlt.join(', '))+'</span><button class="btn" data-a="essen" data-from="ab">Eintragen</button></li>';
     if(ohne)h+='<li class="warn"><span>'+ohne+(ohne>1?' Schnaps-Runden':' Schnaps-Runde')+' ohne Getränk</span><button class="btn" data-a="zuschnaps">Ansehen</button></li>';
     if(nb)h+='<li class="warn"><span>'+nb+(nb>1?' Schnaps-Runden':' Schnaps-Runde')+' noch nicht bestellt</span><button class="btn" data-a="zuschnaps">Ansehen</button></li>';
+    const weg=S.people.filter(p=>!S.present.has(p)&&hatEintraege(p));
+    if(weg.length)h+='<li class="warn"><span>Abwesend, aber mit Einträgen: '+esc(weg.join(', '))+'</span><button class="btn" data-a="start">Ansehen</button></li>';
     if(S.fb)h+='<li class="warn"><span>Fußballspiel läuft noch</span><button class="btn" data-a="fbaus">Ohne Wertung beenden</button></li>';
     if(ang)h+='<li><span>Angefangene Schnaps-Runde ('+ang+' von 3 Fünfen) verfällt beim Abschluss</span></li>';
-    if(!fehlt.length&&!ohne&&!nb&&!S.fb&&!ang)h+='<li class="ok"><span>Keine Lücken</span></li>';
+    if(!fehlt.length&&!ohne&&!nb&&!S.fb&&!ang&&!weg.length)h+='<li class="ok"><span>Keine Lücken</span></li>';
     const ges=ps.reduce((a,p)=>a+summe(p),0);
     h+='</ul><h3>Strafen pro Person</h3><table class="summen">'+ps.map(p=>'<tr><td>'+esc(p)+'</td><td>'+eur(summe(p))+'</td></tr>').join('')+'<tr class="ges"><td>Gesamt</td><td>'+eur(ges)+'</td></tr></table>';
-    return rahmen('Abend abschließen',h,'<div class="zwei weit-r"><button class="btn ghost" data-a="ovzu">Abbrechen</button><button class="btn rot" data-a="abok">Abschließen</button></div>');
+    const luecken=fehlt.length||ohne||nb||S.fb||weg.length;
+    return rahmen('Abend abschließen',h,'<div class="zwei weit-r"><button class="btn ghost" data-a="ovzu">Abbrechen</button><button class="btn rot" data-a="abok">'+(luecken?'Trotzdem abschließen':'Abschließen')+'</button></div>');
   }
-  if(o.k==='fertig'){
-    const sorted=[...ps].sort((a,b)=>summe(b)-summe(a)),ges=ps.reduce((a,p)=>a+summe(p),0);
-    let h='<div class="gesamt"><small>Strafen gesamt</small><div class="betrag">'+eur(ges)+'</div><small>'+ps.length+' Anwesende · '+S.runden.length+(S.runden.length===1?' Schnaps-Runde':' Schnaps-Runden')+'</small></div>';
-    h+='<table class="summen">'+sorted.map(p=>'<tr><td>'+esc(p)+'</td><td>'+eur(summe(p))+'</td></tr>').join('')+'</table>';
-    h+='<h3>Für die Kasse</h3>'+(S.code===null?'<p class="leise">Code wird erstellt …</p>':!S.code?'<p class="hinweis-f">Der Code für die Kasse ließ sich auf diesem Gerät nicht erstellen. Der Abend bleibt gespeichert.</p>':
-      qrBlock()+'<p class="leise">Bildschirmfoto machen und in Originalgröße an den eigenen Rechner mailen, dann in der Kasse mit der Rechnung hochladen.</p>'+
-      '<button class="btn breit" data-a="teilen" style="margin-top:8px">'+(S.kopiert==='code'?'Code kopiert':'Code als Text teilen')+'</button><details'+(S.kopierFehler==='code'?' open':'')+'><summary>Code anzeigen</summary><textarea id="code" readonly aria-label="Code für die Kasse">'+esc(S.code)+'</textarea></details>');
-    h+='<h3>Für die Gruppe</h3><button class="btn breit" data-a="kopie" data-id="zus">'+(S.kopiert==='zus'?'Zusammenfassung kopiert':'Zusammenfassung kopieren')+'</button><details'+(S.kopierFehler==='zus'?' open':'')+'><summary>Zusammenfassung anzeigen</summary><textarea id="zus" class="text" readonly aria-label="Zusammenfassung">'+esc(zusammen())+'</textarea></details>';
-    if(S.kopierFehler)h+='<p class="hinweis-f">Kopieren ist hier nicht möglich. Den Text im Feld markieren und von Hand kopieren.</p>';
-    return rahmen('Abend abgeschlossen',h,'<button class="btn breit" data-a="ovzu">Fertig</button>');
+  if(o.k==='archiv'){
+    const a=archiv().map((x,i)=>[i,stand(x)]).reverse();
+    return rahmen('Frühere Abende',a.length?'<div class="liste">'+a.map(([i,s])=>'<button class="vz" data-a="alt" data-i="'+i+'"><span>'+tag(s.datum)+(s.closed?'':' · verworfen')+'</span><span class="pr">'+mitStand(s,()=>eur(anwesend().reduce((x,p)=>x+summe(p),0)))+'</span></button>').join('')+'</div>':
+      '<p class="leer-s">Auf diesem Gerät gibt es noch keine früheren Abende.</p>','<button class="btn breit" data-a="menu">Zurück</button>');
   }
+  if(o.k==='alt'){
+    const x=archiv()[o.i];if(!x)return '';
+    const s=Object.assign(stand(x),{code:o.code,kopiert:S.kopiert,kopierFehler:S.kopierFehler});
+    return rahmen('Kegelabend '+tag(s.datum),mitStand(s,()=>ergebnis(true)),'<button class="btn breit" data-a="archiv">Zurück</button>');
+  }
+  if(o.k==='fertig')return rahmen('Abend abgeschlossen',ergebnis(false),'<button class="btn breit" data-a="ovzu">Fertig</button>');
   return '';
+}
+// alt: früherer Abend, nur zum Lesen; teilt den Code aus dem Fenster statt aus dem laufenden Abend
+function ergebnis(alt){
+  const ps=anwesend(),sorted=[...ps].sort((a,b)=>summe(b)-summe(a)),ges=ps.reduce((a,p)=>a+summe(p),0);
+  let h='<div class="gesamt"><small>Strafen gesamt</small><div class="betrag">'+eur(ges)+'</div><small>'+ps.length+' Anwesende · '+S.runden.length+(S.runden.length===1?' Schnaps-Runde':' Schnaps-Runden')+'</small></div>';
+  h+='<h3>Für die Kasse</h3>'+(alt&&!S.closed?'<p class="leise">Dieser Abend wurde ohne Abschluss verworfen. Einen Code für die Kasse gibt es nicht.</p>':S.code===null?'<p class="leise">Code wird erstellt …</p>':!S.code?'<p class="hinweis-f">Der Code für die Kasse ließ sich auf diesem Gerät nicht erstellen. Der Abend bleibt gespeichert.</p>':
+    '<p class="leise">Bildschirmfoto machen und in Originalgröße an den eigenen Rechner mailen, dann in der Kasse mit der Rechnung hochladen.</p>'+qrBlock()+
+    '<button class="btn breit" data-a="'+(alt?'altteilen':'teilen')+'">'+(S.kopiert==='code'?'Code kopiert':'Code als Text teilen')+'</button><details'+(S.kopierFehler==='code'?' open':'')+'><summary>Code anzeigen</summary><textarea id="code" readonly aria-label="Code für die Kasse">'+esc(S.code)+'</textarea></details>');
+  h+='<h3>Strafen pro Person</h3><table class="summen">'+sorted.map(p=>'<tr><td>'+esc(p)+'</td><td>'+eur(summe(p))+'</td></tr>').join('')+'</table>';
+  h+='<h3>Für die Gruppe</h3><button class="btn breit" data-a="kopie" data-id="zus">'+(S.kopiert==='zus'?'Zusammenfassung kopiert':'Zusammenfassung kopieren')+'</button><details'+(S.kopierFehler==='zus'?' open':'')+'><summary>Zusammenfassung anzeigen</summary><textarea id="zus" class="text" readonly aria-label="Zusammenfassung">'+esc(zusammen())+'</textarea></details>';
+  if(S.kopierFehler)h+='<p class="hinweis-f">Kopieren ist hier nicht möglich. Den Text im Feld markieren und von Hand kopieren.</p>';
+  return h;
 }
 function zusammen(){
   const ps=[...anwesend()].sort((a,b)=>summe(b)-summe(a));
-  let t='KCSB · Kegelabend '+S.datum.split('-').reverse().join('.')+'\n\nStrafen:\n'+ps.map(p=>p+': '+eur(summe(p))).join('\n')+'\nGesamt: '+eur(ps.reduce((a,p)=>a+summe(p),0));
+  let t='KCSB · Kegelabend '+tag(S.datum)+'\n\nStrafen:\n'+ps.map(p=>p+': '+eur(summe(p))).join('\n')+'\nGesamt: '+eur(ps.reduce((a,p)=>a+summe(p),0));
   if(S.runden.length)t+='\n\nSchnaps:\n'+S.runden.map(x=>(x.drink||'?')+' · zahlt '+x.zahlt+' · trinkt '+x.trinkt).join('\n');
   return t;
 }
@@ -664,15 +706,16 @@ function exportDaten(){
     schnapsliste:{hinweise:[],zeilen:S.runden.map(r=>({getraenk:r.drink,zahlt:r.zahlt,trinkt:r.trinkt,durchgestrichen:!!r.bestellt,sicher:true}))}};
 }
 // KCSB1.<JSON, gzip, Base64url ohne =>.<erste 8 Hex-Zeichen von SHA-256 über den Daten-Teil>
-async function machCode(){
-  const gz=new Uint8Array(await new Response(new Blob([JSON.stringify(exportDaten())]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+async function machCode(s){
+  const json=mitStand(s||S,()=>JSON.stringify(exportDaten()));
+  const gz=new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
   const teil=btoa(String.fromCharCode(...gz)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(teil)));
   return 'KCSB1.'+teil+'.'+[...h.slice(0,4)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 function qrBlock(){
   try{const q=qrcode(0,'M');q.addData(S.code,'Byte');q.make();
-    return '<div class="qr">'+q.createSvgTag({cellSize:1,margin:4,scalable:true,title:'QR-Code für die Kasse'})+'<small>KCSB · Kegelabend '+S.datum.split('-').reverse().join('.')+' · erstellt '+S.erstellt.slice(11)+'</small></div>'}
+    return '<div class="qr">'+q.createSvgTag({cellSize:1,margin:4,scalable:true,title:'QR-Code für die Kasse'})+'<small>KCSB · Kegelabend '+tag(S.datum)+' · erstellt '+S.erstellt.slice(11)+'</small></div>'}
   catch(e){return '<p class="hinweis-f">Der QR-Code ließ sich nicht erzeugen. Bitte den Code als Text teilen.</p>'}
 }
 function zeigeErgebnis(){
@@ -685,6 +728,7 @@ const JA={
   buche:d=>buche(d.p,d.v),
   neu:()=>{if(!archivieren())return;const h=hist;S=leer();oeffneOv({k:'start',neu:true});hist=h},
   losneu:()=>{S.los=null;oeffneOv({k:'los'})},
+  abwesend:d=>{S.present.delete(d.p);S.deckel.delete(d.p);oeffneOv({k:'start'})},
   rundeweg:d=>{const i=S.runden.findIndex(r=>r.id===d.id);if(i<0)return;const snap=schnapsSnap();S.runden.splice(i,1);toast('Schnaps-Runde gelöscht',[{typ:'schnaps',snap}])}
 };
 const A={
@@ -698,8 +742,8 @@ const A={
   tview:d=>{S.tview=d.v;S.selP=S.selV=null;S.korr=false},
   korr:()=>{S.korr=!S.korr},
   zelle:d=>tipp(d.p,d.k),
-  selp:d=>{if(S.selV){const k=S.selV;S.selV=null;tipp(d.p,k)}else S.selP=S.selP===d.p?null:d.p},
-  selv:d=>{if(S.selP){const p=S.selP;S.selP=null;tipp(p,d.k)}else S.selV=S.selV===d.k?null:d.k},
+  selp:d=>{if(S.selV){const k=S.selV;S.selV=null;tipp(d.p,k)}else{S.selP=S.selP===d.p?null:d.p;auswahlFrist()}},
+  selv:d=>{if(S.selP){const p=S.selP;S.selP=null;tipp(p,d.k)}else{S.selV=S.selV===d.k?null:d.k;auswahlFrist()}},
   schnapsaendern:()=>oeffneOv({k:'fuenf',drinkNeu:true}),
   ja:()=>{const o=S.ov;S.ov=null;JA[o.aktion](o.daten||{})},
   fb:d=>{const p=S.sheet,e=add({type:d.t,p});vib(30);gebucht(p,d.t==='tor'?'Tor':'Vorlage',[e.id])},
@@ -737,12 +781,12 @@ const A={
   runde:d=>{if(!S.closed)oeffneOv({k:'runde',id:+d.id})},
   bestellt:d=>{const r=S.runden.find(x=>x.id===+d.id);if(!r||S.closed)return;const snap=schnapsSnap();r.bestellt=!r.bestellt;vib(20);toast((r.drink||'Runde')+' von '+r.t+(r.bestellt?' bestellt':' wieder offen'),[{typ:'schnaps',snap}])},
   allebestellt:()=>{const o=S.runden.filter(r=>!r.bestellt);if(!o.length||S.closed)return;const snap=schnapsSnap();o.forEach(r=>{r.bestellt=true});vib(30);toast(o.length+(o.length===1?' Runde':' Runden')+' bestellt',[{typ:'schnaps',snap}])},
-  rundeweg:d=>oeffneOv({k:'confirm',titel:'Runde löschen?',text:'Die Runde verschwindet aus der Schnaps-Liste und aus der Abrechnung. Andere Runden bleiben, wie sie sind.',ok:'Runde löschen',aktion:'rundeweg',daten:{id:+d.id}}),
+  rundeweg:d=>oeffneOv({k:'confirm',titel:'Runde löschen?',text:'Die Runde verschwindet aus der Schnaps-Liste und aus der Abrechnung. Andere Runden bleiben, wie sie sind.',ok:'Runde löschen',gefahr:true,aktion:'rundeweg',daten:{id:+d.id}}),
   sonder:()=>oeffneOv({k:'sonder',p:S.sheet,c:0}),
   plus:d=>{S.ov.c+=+d.c},
   null0:()=>{S.ov.c=0},
-  sonderok:()=>{const o=S.ov;S.ov=null;if(o.c>0){const e=add({type:'sonder',p:o.p,c:o.c});vib(30);gebucht(o.p,'Sonderbetrag · '+eur(o.c),[e.id])}},
-  fbstart:()=>{if(S.closed)return;S.fb=true;toast('Fußball läuft. Tor und Vorlage stehen jetzt unten im Blatt.',[{typ:'fb',wert:false}])},
+  sonderok:()=>{const o=S.ov;S.ov=null;if(o.c>0){const e=add({type:'sonder',p:o.p,c:o.c});vib(30);gebucht(o.p,'Geldbetrag · '+eur(o.c),[e.id])}},
+  fbstart:()=>{if(S.closed)return;S.fb=true;toast('Fußball läuft. Tor und Vorlage stehen jetzt '+(!quer.matches?'unten im Blatt.':S.tview==='zettel'?'oben in der Tabelle.':'vorne bei den Vergehen.'),[{typ:'fb',wert:false}])},
   fbaus:()=>{S.fb=false;if(S.ov&&S.ov.k==='ende'){S.ov=null;toast('Fußballspiel ohne Wertung beendet',[{typ:'fb',wert:true}])}},
   ende:()=>{if(!S.closed)oeffneOv({k:'ende',art:S.fb?'fb':'spiel',sel:new Set(),nul:false,nos:new Set(),b:{}})},
   art:d=>{S.ov.art=d.v},
@@ -769,11 +813,14 @@ const A={
   los:()=>{if(!S.closed)oeffneOv({k:'los'})},
   // Das Los steht sofort fest; die Trommel zeigt es nur. Bestätigen ist der einzige Weg weiter.
   losen:()=>{const {L,topf}=losStand();if(S.closed||L.offen||topf.length<2)return;const a=topf.splice(zufall(topf.length),1)[0],b=topf[zufall(topf.length)];
-    L.offen=[a,b];S.ov.show=true;render();S.ov.show=false;losShow();
-    const txt='Team '+(L.teams.length+1)+': '+a+' und '+b;setTimeout(()=>ansage(txt),ruhig.matches?0:LOS_MS);return 'nr'},
+    L.offen=[a,b];S.ov.show=true;render();S.ov.show=false;losShow('Team '+(L.teams.length+1)+': '+a+' und '+b);return 'nr'},
+  losskip:()=>{if(losEnde)losEnde();return 'nr'},
   losok:()=>{const L=S.los;if(!L||!L.offen)return;L.teams.push(L.offen);L.offen=null},
   losneu:()=>oeffneOv({k:'confirm',titel:'Neu auslosen?',text:'Alle bisher gezogenen Teams werden verworfen.',ok:'Neu auslosen',aktion:'losneu',zurueck:'los'}),
-  anw:d=>{tog(S.present,d.p);if(!S.present.has(d.p))S.deckel.delete(d.p)},
+  anw:d=>{
+    if(S.present.has(d.p)&&hatEintraege(d.p)){oeffneOv({k:'confirm',titel:d.p+' abwesend setzen?',betrag:summe(d.p),gefahr:true,zurueck:'start',ok:'Abwesend setzen',aktion:'abwesend',daten:{p:d.p},
+      text:d.p+' hat heute schon Einträge. Abwesend fehlen sie in Summen und Export, bleiben aber gespeichert und zählen wieder, sobald '+d.p+' wieder anwesend ist.'});return}
+    tog(S.present,d.p);if(!S.present.has(d.p))S.deckel.delete(d.p)},
   deckel:d=>{if(S.present.has(d.p))tog(S.deckel,d.p)},
   gast:()=>{const inp=$('#gast'),v=inp?inp.value.trim():'';if(!v){if(inp)inp.focus();return 'nr'}if(!S.people.some(x=>x.toLowerCase()===v.toLowerCase())){S.people.push(v);S.gaeste.add(v);S.present.add(v)}},
   gastweg:d=>{if(hatEintraege(d.p))return;S.people=S.people.filter(x=>x!==d.p);S.gaeste.delete(d.p);S.present.delete(d.p);S.deckel.delete(d.p)},
@@ -784,6 +831,11 @@ const A={
   ab:()=>oeffneOv({k:'ab'}),
   abok:()=>{S.closed=true;S.fb=false;S.sheet=null;S.sticky=false;S.letzte=null;S.runde={drink:'',zahlt:null};S.erstellt=stempel();zeigeErgebnis()},
   ergebnis:()=>zeigeErgebnis(),
+  archiv:()=>oeffneOv({k:'archiv'}),
+  alt:d=>{const i=+d.i,x=archiv()[i];if(!x)return;oeffneOv({k:'alt',i,code:null});const s=stand(x);if(!s.closed)return;
+    const hier=()=>S.ov&&S.ov.k==='alt'&&S.ov.i===i;
+    machCode(s).then(c=>{if(hier())S.ov.code=c},()=>{if(hier())S.ov.code=''}).then(render)},
+  altteilen:()=>{const c=S.ov&&S.ov.code;if(c&&navigator.share){navigator.share({text:c}).catch(()=>{});return 'nr'}return A.kopie({id:'code'})},
   // ohne Titel: manche Apps setzen ihn vor den Text, dann liest die Kasse den Code nicht
   teilen:()=>{if(navigator.share){navigator.share({text:S.code}).catch(()=>{});return 'nr'}return A.kopie({id:'code'})},
   auf:()=>{S.closed=false;S.ov=null;toast('Abend wieder geöffnet. Beim nächsten Abschluss entsteht ein neuer Code.')},
@@ -794,13 +846,19 @@ const A={
     try{navigator.clipboard.writeText(t).then(ok,nein)}catch(e){nein()}
     return 'nr';
   },
-  neu:()=>{if(S.closed){JA.neu();return}const k=live().length;oeffneOv({k:'confirm',titel:'Diesen Abend verwerfen?',text:'Der Abend ist nicht abgeschlossen und nicht exportiert. '+k+(k===1?' Eintrag geht':' Einträge gehen')+' verloren.',ok:'Verwerfen',aktion:'neu'})}
+  neu:()=>{
+    if(S.closed){oeffneOv({k:'confirm',titel:'Neuen Abend beginnen?',text:'Der abgeschlossene Abend bleibt mit seinem Code unter „Frühere Abende“. Ist der Code schon bei der Kasse?',ok:'Neuer Abend',aktion:'neu',zurueck:'menu'});return}
+    const k=live().length;oeffneOv({k:'confirm',titel:'Diesen Abend verwerfen?',text:'Der Abend ist nicht abgeschlossen und nicht exportiert. '+k+(k===1?' Eintrag geht':' Einträge gehen')+' verloren.',ok:'Verwerfen',aktion:'neu',gefahr:true})}
 };
 
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('[data-a]');if(!el||el.disabled)return;
   if(lp){lp=false;return}
+  // nur echte Tipps sperren; Tastatur braucht länger, die Tests klicken per Skript
+  if(ev.isTrusted&&performance.now()<sperre)return;
   const f=A[el.dataset.a];if(!f)return;
+  // Tablet-Kacheln: Eine halbe Auswahl gilt nur bis zum nächsten anderen Tipp
+  if(!/^sel[pv]$/.test(el.dataset.a)&&(S.selP||S.selV)){S.selP=S.selV=null;clearTimeout(selT)}
   if(f(el.dataset)!=='nr')render();
 });
 document.addEventListener('pointerdown',ev=>{
@@ -828,6 +886,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(S.ov||S.sheet)){
 window.addEventListener('popstate',()=>{if(!hist)return;hist=0;if(S.ov||S.sheet){schliesseOben();render()}});
 
 document.addEventListener('visibilitychange',()=>{if(S)wach()});
+document.addEventListener('change',ev=>{if(ev.target.id==='datum'&&ev.target.value){S.datum=ev.target.value;S.datumFest=true;render()}});
 // Tablet quer: Zettel-Matrix oder Kacheln mit Schnaps-Leiste; sonst Handy-Ansicht
 const quer=matchMedia('(orientation: landscape) and (min-width: 1000px)');
 quer.addEventListener('change',()=>{if(S)render()});
@@ -840,7 +899,7 @@ async function start(){
   HAEUFIG=im('haeufig');SPIEL=im('spielende');WEITERE=im('weitere');
   SCHNELL=d.regeln.einzelwertung_schnelltasten_cent;RUECKFRAGE=d.regeln.rueckfrage_ab_cent;
   try{S=laden()}
-  catch(e){localStorage.setItem(KEY+'.defekt',localStorage.getItem(KEY));S=null} // unlesbaren Stand aufheben statt überschreiben
+  catch(e){try{localStorage.setItem(KEY+'.defekt.'+Date.now(),localStorage.getItem(KEY))}catch(e2){}defekt=true;S=null} // unlesbaren Stand aufheben statt überschreiben
   if(!S){S=leer();oeffneOv({k:'start',neu:true})}
   render();
 }

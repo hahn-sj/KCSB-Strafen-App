@@ -43,8 +43,9 @@ try {
   await bis(() => js(`!!document.querySelector('[data-a="anw"]')`), 'Anwesenheit');
   assert.deepEqual(await js(`[...document.querySelectorAll('[data-a="anw"]')].map(b => b.dataset.p)`),
     ['Ulf', 'Kim', 'Niggel', 'Chris C', 'CV', 'Benno', 'Wenzel', 'Hahn', 'Reidi', 'Kuhni', 'Lomme', 'Winnie']);
-  await klick('[data-a="anw"][data-p="Benno"]');
-  await klick('[data-a="anw"][data-p="Kim"]');
+  // Alle Mitglieder sind vorausgewählt; wer fehlt, wird abgetippt
+  assert.equal(await js(`[...document.querySelectorAll('[data-a="anw"]')].every(b => b.getAttribute('aria-pressed') === 'true')`), true);
+  for (const p of ['Ulf', 'Niggel', 'Chris C', 'CV', 'Wenzel', 'Hahn', 'Reidi', 'Kuhni', 'Lomme', 'Winnie']) await klick(`[data-a="anw"][data-p="${p}"]`);
   await klick('.fuss [data-a="ovzu"]');
 
   // Team-Auslosung: zwei Anwesende ergeben ein Team; ein Dritter bringt Garfield in den Topf und beginnt von vorn
@@ -52,6 +53,8 @@ try {
   const losen = async () => {
     await klick('[data-a="losen"]');
     assert.equal(await js(`getComputedStyle(document.querySelector('[data-a="losok"]')).visibility`), 'hidden');
+    await klick('[data-a="losskip"]');  // ein Tipp auf die Trommel überspringt die Show
+    assert.equal(await js(`getComputedStyle(document.querySelector('[data-a="losok"]')).visibility`), 'visible');
     await klick('[data-a="losok"]');
   };
   // Bleiben zwei übrig, stehen sie ohne Trommel gleich als Team da
@@ -83,6 +86,22 @@ try {
   await klick('.kachel[data-p="Benno"]');
   await klick('[data-a="strich"][data-v="Pudel"]');
   assert.match(await js(benno), /1 Strich.*0,25/);
+
+  // Prelltipp: Ein echter Doppeltipp auf eine Kachel öffnet nur das Blatt und bucht nichts
+  await warte(400);  // nach dem Schließen des Blatts sind echte Tipps kurz gesperrt
+  const [x, y] = await js(`(() => { const r = document.querySelector('.kachel[data-p="Kim"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  for (const type of ['mousePressed', 'mouseReleased', 'mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+  assert.equal(await js(`document.querySelector('#t-blatt')?.textContent + (document.querySelector('.ov') ? ' mit Fenster' : '')`), 'Kim');
+  await klick('[data-a="zu"]');
+  assert.match(await js(`document.querySelector('.kachel[data-p="Kim"]').textContent`), /0 Striche/);
+
+  // Wer schon Einträge hat, wird nur nach Rückfrage abwesend
+  await klick('[data-a="menu"]'); await klick('[data-a="start"]');
+  await klick('[data-a="anw"][data-p="Benno"]');
+  assert.equal(await js(`document.querySelector('#t-ov').textContent`), 'Benno abwesend setzen?');
+  await klick('[data-a="start"]');
+  assert.equal(await js(`document.querySelector('[data-a="anw"][data-p="Benno"]').getAttribute('aria-pressed')`), 'true');
+  await klick('.fuss [data-a="ovzu"]');
 
   // Schnaps: drei Fünfen ergeben eine Runde, „Alle bestellt“ hakt sie ab, sie bleibt aber erhalten
   await klick('[data-a="fuenfblatt"]');
@@ -155,8 +174,19 @@ try {
   assert.deepEqual(d.strafenzettel.spalten.map(s => [s.name, s.striche.map(x => x.vergehen + ' ' + x.anzahl).join(', '), s.siege]),
     [['Kim', 'Alle 9 1', null], ['Benno', 'Pudel 1, Gasse 1', null]]);
   assert.deepEqual(d.schnapsliste.zeilen.map(z => [z.getraenk, z.zahlt, z.trinkt, z.durchgestrichen]), [['Korn', 'Kim', 'Benno', true]]);
+  // Neuer Abend nach dem Abschluss nur nach Rückfrage; der alte bleibt unter „Frühere Abende“ mit demselben Code
+  await klick('[data-a="ovzu"]');
+  await klick('[data-a="menu"]');
+  await klick('[data-a="neu"]');
+  assert.equal(await js(`document.querySelector('#t-ov').textContent`), 'Neuen Abend beginnen?');
+  await klick('[data-a="ja"]');
+  await klick('.fuss [data-a="ovzu"]');
+  await klick('[data-a="menu"]');
+  await klick('[data-a="archiv"]');
+  await klick('[data-a="alt"]');
+  assert.equal(await bis(() => js(`document.querySelector('#code')?.value`), 'Code des früheren Abends'), code);
   assert.deepEqual(fehler, []);
-  console.log('ok: Reihenfolge, Team-Auslosung, Strich, iPad quer (Zelle, Korrigieren, Kacheln, Alle 9, Fußball oben), Speichern, Schnaps bestellt, Neustart offline mit Schriften, Export');
+  console.log('ok: Reihenfolge, Team-Auslosung, Strich, iPad quer (Zelle, Korrigieren, Kacheln, Alle 9, Fußball oben), Speichern, Schnaps bestellt, Neustart offline mit Schriften, Export, Frühere Abende');
   ws.close();
 } finally {
   server.kill();

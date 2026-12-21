@@ -19,7 +19,7 @@ Was bisher entschieden wurde und warum. Neueste Änderungen stehen am Ende.
 | Stammdaten | In der App gepflegt, Kurznamen identisch mit der Kasse | App bleibt autark, Import ordnet über Namen zu |
 | Export | Textcode zum Kopieren und Datei zum Teilen, mit Prüfsumme | Ein reiner Hash enthält keine Daten |
 | Technik | Native Android ist in Ordnung; endgültig erst nach Test der Klickdummys | Getrenntes Projekt, nichts in der Kasse anlegen |
-| Abendstart | Anwesende antippen, Gäste ergänzen, Großer Deckel umschalten | |
+| Abendstart | Alle Mitglieder vorausgewählt, Fehlende abtippen (Nachtrag 21.12.2026, vorher: Anwesende antippen), Gäste ergänzen, Großer Deckel umschalten | |
 | Kachel-Reihenfolge | Wie auf dem Zettel | Der Schriftführer kennt sie vom Papier |
 | Fußball-Modus | „Tor“ und „Vorlage“ nur während des Spiels im Blatt | |
 | Spielende Fußball | Übrige Mitspieler werden automatisch Sieger; „zu Null“ ersetzt die 5 € durch 10 € | Clubregel |
@@ -94,5 +94,16 @@ Wunsch aus dem ersten Kegelabend mit der App: ein Zufallsgenerator für 2er-Spie
 
 - **Knopf:** kleiner Würfel links neben „Fußball starten“ und „Spielende“, am Handy unten, am Tablet unten in der Schnaps-Leiste. Er öffnet das Fenster; erst „Auslosen“ zieht. Nach dem Abschluss ist er weg wie die anderen Spielknöpfe.
 - **Topf:** immer alle Anwesenden samt Gästen, ohne Abwählen. Bei ungerader Zahl liegt „Garfield“ (fiktiv) von Anfang an mit im Topf und kann in jedem Team landen.
-- **Ablauf:** Die Kugeln wirbeln in der Lostrommel, eine läuft in den Auslass, fällt im Bogen auf ihren Platz und öffnet sich zum ersten Namen, dann ebenso die zweite (zusammen etwa 5 Sekunden, Nachtrag 21.12.2026). Bei reduzierter Bewegung steht die Trommel still und die Namen blenden nacheinander ein. Kein Ton, keine Vibration. Das Los gilt: Es gibt nur „Team bestätigen“, danach „Nächstes Team auslosen“. Gezogene sind raus. Sind nur noch zwei im Topf, erscheinen sie ohne Trommel sofort als Team, bestätigt wird trotzdem (Nachtrag 21.12.2026).
+- **Ablauf:** Die Kugeln wirbeln in der Lostrommel, eine läuft in den Auslass, fällt im Bogen auf ihren Platz und öffnet sich zum ersten Namen, dann ebenso die zweite (zusammen etwa 5 Sekunden, Nachtrag 21.12.2026). Bei reduzierter Bewegung steht die Trommel still und die Namen blenden nacheinander ein. Ein Tipp auf Trommel oder Namen überspringt die Show (Nachtrag 21.12.2026). Kein Ton, keine Vibration. Das Los gilt: Es gibt nur „Team bestätigen“, danach „Nächstes Team auslosen“. Gezogene sind raus. Sind nur noch zwei im Topf, erscheinen sie ohne Trommel sofort als Team, bestätigt wird trotzdem (Nachtrag 21.12.2026).
 - **Dauer:** Die Teams bleiben stehen, auch nach einem Neustart, bis „Neu auslosen“ (mit Rückfrage). Ändert sich die Anwesenheit, beginnt die Auslosung von vorn. Ein neuer Abend beginnt ohne Teams.
+
+## Nach der Design-Kritik (21.12.2026)
+
+Eine Impeccable-Kritik der App ergab 29 von 40 Punkten; die schwersten Befunde betrafen falsche Beträge, die niemand bemerkt. Umgesetzt wurden alle P1- und P2-Befunde, dazu drei Änderungen an früheren Festlegungen:
+
+- **Abendstart:** Alle Mitglieder sind vorausgewählt, wer fehlt, wird abgetippt. Meist sind 9–12 von 12 da; auf Papier streicht man auch nur, wer fehlt.
+- **Ziehung:** Ein Tipp auf Trommel oder Namen springt zum Ergebnis. Die Show bleibt, hält aber die Bahn nicht auf.
+- **Begriff:** „versch. Geldbeträge“ wie auf dem Papierzettel (PRODUCT.md), eine einzelne Buchung heißt „Geldbetrag“. Im Export heißt das Feld weiter `geldbetraege`, intern `sonder`.
+- **Schutz vor falschen Beträgen:** Nach jedem Öffnen oder Schließen eines Blatts oder Fensters zählen echte Tipps 350 ms nicht (ein Doppeltipp buchte sonst ein Vergehen). Wer Einträge hat, wird nur nach Rückfrage abwesend. Eine halbe Auswahl in den Tablet-Kacheln verfällt nach 8 Sekunden oder beim nächsten anderen Tipp. Das Datum folgt dem Tag, solange nichts erfasst ist.
+- **Farben:** Rot nur für Marke und die eine Hauptaktion je Bildschirm. Auswahl hell gefüllt, zerstörende Aktionen als rosa Umriss, Fehler-Banner in vollem Rot, das Banner „Abend abgeschlossen“ neutral.
+- **Frühere Abende:** im Menü, nur zum Lesen, mit dem QR-Code des Abends. „Neuer Abend“ fragt auch nach einem Abschluss nach.

@@ -108,7 +108,8 @@ try {
   await handy();
   await cdp('Page.navigate', { url: `http://127.0.0.1:${PORT_APP}/app/` });
   await bis(() => js(`!!document.querySelector('[data-a="anw"]')`), 'Startseite der App');
-  for (const p of ANWESEND) await klick(`[data-a="anw"][data-p="${p}"]`);
+  // Alle Mitglieder sind vorausgewählt; wer fehlt, wird abgetippt
+  for (const p of await js(`[...document.querySelectorAll('[data-a="anw"]')].map(b => b.dataset.p)`)) if (!ANWESEND.includes(p)) await klick(`[data-a="anw"][data-p="${p}"]`);
   await js(`document.querySelector('#gast').value = ${JSON.stringify(GAST)}`);
   await klick('[data-a="gast"]');
   for (const p of DECKEL) await klick(`[data-a="deckel"][data-p="${p}"]`);

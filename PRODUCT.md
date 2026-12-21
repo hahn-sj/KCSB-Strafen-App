@@ -38,7 +38,7 @@ Die App ist auf die Regeln genau dieses Clubs gebaut, nicht auf Kegelstrafen im 
 ## Capabilities and Constraints
 
 - Ein Schriftführer, ein Gerät. Kein Konto, kein Server, komplett offline.
-- Umfang: Anwesenheit, Großer Deckel, alle Vergehen, Sonderbeträge, Essen als Freitext, Fußball (Sieg, Tor, Vorlage) und Schnaps-Liste.
+- Umfang: Anwesenheit, Großer Deckel, alle Vergehen, versch. Geldbeträge, Essen als Freitext, Fußball (Sieg, Tor, Vorlage) und Schnaps-Liste.
 - Die App führt nur Strafensummen. Grundgebühr, Aufteilung der Rechnung und Zahlungen bleiben in der Kasse.
 - Stammdaten werden in der App gepflegt. Die Kurznamen müssen mit der Kasse übereinstimmen, damit der Import zuordnen kann: Ulf, Kim, Niggel, Chris C, CV, Benno, Wenzel, Hahn, Reidi, Kuhni, Lomme, Winnie. Gäste sind pro Abend frei anlegbar.
 - Strafenkatalog wie in der Kasse (gültig ab Januar 2026): Pudel 0,25 €, Gasse 0,50 €, Kackstuhl 0,50 €, Königsmord 0,50 €, Glockenläuten 1,00 €, Alle 9 1,00 €, Kranz Hand 1,00 €, übers Seil springen 1,00 €, verlorenes Spiel 1,50 €, Handy rumspielen 3,00 €, Lustwurf 5,00 €, Fussball verloren 5,00 €, Schnapszahl 7,50 €, 3 Getränke 10,00 €, Fussball zu Null 10,00 €, Perle auf der Bahn 20,00 €, Handy laut 50,00 €. Quelle: `src/kcsb_kasse/stammdaten.py` im Projekt KCSB-Kasse.

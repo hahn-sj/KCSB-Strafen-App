@@ -235,7 +235,7 @@ try {
   const [jahr, monat] = d.datum.split('-').map(Number);
 
   // ===== 3. Kasse: Bildschirmfoto hochladen =====
-  station('3 · Kasse: Bildschirmfoto hochladen', 'Frische Kasse in einem Wegwerf-Ordner, Mitglieder und Katalog aus ihren Startdaten. Das QR-Bildschirmfoto und ein Foto der Rechnung werden zusammen hochgeladen, wie am Rechner.');
+  station('3 · Kasse: Bildschirmfoto hochladen', 'Frische Kasse in einem Wegwerf-Ordner, Mitglieder und Katalog aus ihren Startdaten. Das QR-Bildschirmfoto und ein Foto der Rechnung werden nacheinander hochgeladen.');
   const { abend_id } = py('vorbereiten', daten, String(jahr), String(monat));
   writeFileSync(join(tmp, 'rechnung.json'), JSON.stringify(RECHNUNG));
   py('rechnungsbild', join(tmp, RECHNUNG.datei), join(tmp, 'rechnung.json'));
@@ -257,15 +257,15 @@ try {
     if (b) b.click(); return !!b; })()`), 'Knopf „' + endet + '“', 100);
   };
   await geheZu(`/abend/${abend_id}?reiter=belege`, 'input[type=file]');
-  const { root } = await cdp('DOM.getDocument');
-  const { nodeId } = await cdp('DOM.querySelector', { nodeId: root.nodeId, selector: 'input[type=file]' });
-  await cdp('DOM.setFileInputFiles', { nodeId, files: [qrBild, join(tmp, RECHNUNG.datei)] });
-  let stand = await bis(() => { const s = py('stand', daten); return s.belege.length >= 3 && s; }, 'Belege in der Kasse', 60);
-  // Die Kacheln erscheinen erst, wenn die Kasse beide Uploads verarbeitet hat; notfalls neu laden
-  if (!await bis(() => js(`document.querySelectorAll('.kcsb-kachel').length >= 3`), 'Kacheln', 100).catch(() => false)) {
-    st.text += ' Die dritte Kachel erschien erst nach dem Neuladen der Seite.';
-    await geheZu(`/abend/${abend_id}?reiter=belege`, '.kcsb-kachel');
+  // Nacheinander: Die Kasse baut den Bereich nach jedem Upload neu auf; ein zweiter Upload im selben Zug geht dabei
+  // verloren (NiceGUI 4: „parent slot … has been deleted“). Nach jedem Upload also das neue Dateifeld nehmen.
+  for (const [datei, n] of [[qrBild, 2], [join(tmp, RECHNUNG.datei), 3]]) {
+    const { root } = await cdp('DOM.getDocument');
+    const { nodeId } = await cdp('DOM.querySelector', { nodeId: root.nodeId, selector: 'input[type=file]' });
+    await cdp('DOM.setFileInputFiles', { nodeId, files: [datei] });
+    await bis(() => js(`document.querySelectorAll('.kcsb-kachel').length >= ${n} && !!document.querySelector('input[type=file]')`), 'Belege in der Kasse', 100);
   }
+  let stand = py('stand', daten);
   await foto('07-kasse-belege.png', 'Reiter Belege nach dem Hochladen: Strafenzettel und Schnaps-Liste aus dem QR-Code erkannt, die Rechnung wartet auf die Erkennung', true);
   const beleg = Object.fromEntries(stand.belege.map(b => [b.typ || 'neu', b]));
   pruefe('QR-Code im Bildschirmfoto gefunden: zwei Belege „erkannt“ aus der Strafen-App, Rechnung „neu“',

@@ -86,7 +86,7 @@ try {
 
   await klick('.kachel[data-p="Benno"]');
   await klick('[data-a="strich"][data-v="Pudel"]');
-  assert.match(await js(benno), /1 Strich.*0,25/);
+  assert.match(await js(benno), /0,25\s€/);
 
   // Prelltipp: Ein echter Doppeltipp auf eine Kachel öffnet nur das Blatt und bucht nichts
   await warte(400);  // nach dem Schließen des Blatts sind echte Tipps kurz gesperrt
@@ -94,7 +94,7 @@ try {
   for (const type of ['mousePressed', 'mouseReleased', 'mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
   assert.equal(await js(`document.querySelector('#t-blatt')?.textContent + (document.querySelector('.ov') ? ' mit Fenster' : '')`), 'Kim');
   await klick('[data-a="zu"]');
-  assert.match(await js(`document.querySelector('.kachel[data-p="Kim"]').getAttribute('aria-label')`), /0 Striche/);
+  assert.match(await js(`document.querySelector('.kachel[data-p="Kim"]').getAttribute('aria-label')`), /0,00\s€/);
 
   // Wer schon Einträge hat, wird nur nach Rückfrage abwesend
   await klick('[data-a="menu"]'); await klick('[data-a="start"]');
@@ -163,7 +163,7 @@ try {
 
   server.kill();
   await cdp('Page.reload');
-  assert.match(await bis(() => js(benno), 'Neustart offline'), /2 Striche.*0,75/);
+  assert.match(await bis(() => js(benno), 'Neustart offline'), /0,75\s€/);
   assert.equal(await js('!!navigator.serviceWorker.controller'), true);
   await klick('[data-a="los"]');
   assert.deepEqual(await js(teams), ['Benno+Kim']);

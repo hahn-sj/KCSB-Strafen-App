@@ -90,7 +90,6 @@ p{margin:0}
 .kachel{min-height:96px;border-radius:0;background:none;border:0;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-align:left;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .kn{font-family:var(--anzeige);font-size:24px;line-height:1.05;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .kachel:active{background:var(--flaeche2)}
-.ks{font-size:14px;color:var(--leise)}
 .kb.null{color:var(--leise)}
 .kb{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);min-height:1.2em;margin-top:auto;padding-top:4px}
 .kachel.plus{color:var(--leise);font-size:15px;justify-content:center}
@@ -366,10 +365,10 @@ const anwesend=()=>S.people.filter(p=>S.present.has(p));
 const hatEintraege=p=>S.ev.some(e=>e.p===p&&!e.del)||S.runden.some(r=>r.zahlt===p||r.trinkt===p)||S.runde.zahlt===p;
 const naechste=()=>!S.runde.drink?0:!S.runde.zahlt?1:2;
 const tally=k=>'<s>||||</s> '.repeat(Math.floor(k/5))+'|'.repeat(k%5);
-// Kachel: Name, auf dem Handy die Zahl der Striche, Betrag
-function kachelInhalt(p,mitZahl){const k=striche(p),s=summe(p);
-  return '<span class="kn">'+esc(p)+'</span>'+(mitZahl?'<span class="ks">'+k+(k===1?' Strich':' Striche')+'</span>':'')+'<span class="kb'+(s?'':' null')+'">'+eur(s)+'</span>'}
-const kachelName=p=>{const k=striche(p);return esc(p+': '+k+(k===1?' Strich, ':' Striche, ')+eur(summe(p)))};
+// Kachel: Name und Strafen bisher
+function kachelInhalt(p){const s=summe(p);
+  return '<span class="kn">'+esc(p)+'</span><span class="kb'+(s?'':' null')+'">'+eur(s)+'</span>'}
+const kachelName=p=>esc(p+': '+eur(summe(p)));
 function name(e){return {strich:e.v,sonder:'Geldbetrag '+eur(e.c),tor:'Tor',vorlage:'Vorlage',sieg:'Fußball-Sieg'}[e.type]}
 function vib(x){try{if(navigator.vibrate)navigator.vibrate(x)}catch(e){}}
 function ansage(t){const l=$('#live');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=t},30)}
@@ -447,7 +446,7 @@ function streifen(){
 }
 function vStrafen(){
   return (S.closed?'':streifen())+'<div class="grid'+(S.closed?' gesperrt':'')+'">'+
-  anwesend().map(p=>'<button class="kachel" data-a="person" data-p="'+esc(p)+'" aria-label="'+kachelName(p)+'">'+kachelInhalt(p,true)+'</button>').join('')+
+  anwesend().map(p=>'<button class="kachel" data-a="person" data-p="'+esc(p)+'" aria-label="'+kachelName(p)+'">'+kachelInhalt(p)+'</button>').join('')+
   (S.closed?'':'<button class="kachel plus" data-a="start">+ Weitere Person</button>')+'</div>'+
   (S.closed||S.ev.length?'':'<p class="hinweis">Name antippen, dann Vergehen. Lang drücken hält das Blatt für mehrere Striche offen.</p>');
 }

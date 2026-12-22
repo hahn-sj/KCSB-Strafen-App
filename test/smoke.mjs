@@ -130,6 +130,19 @@ try {
   await klick('.fuss [data-a="zu"]');
   await klick('[data-a="view"][data-v="strafen"]');
 
+  // Zettel: alle Personen gleich breit über die ganze Breite, im Hochformat wie nach dem Abschluss im Querformat
+  const raster = `(() => { const b = [...document.querySelectorAll('.zettel .r1 th:not(.ecke)')].map(e => e.getBoundingClientRect().width), w = document.querySelector('.zwrap');
+    return Math.max(...b) - Math.min(...b) < 1 && Math.abs(document.querySelector('.zettel').offsetWidth - w.clientWidth) <= 1; })()`;
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 820, height: 1180, deviceScaleFactor: 1, mobile: true });
+  await klick('[data-a="view"][data-v="zettel"]');
+  assert.equal(await js(raster), true);
+  await klick('[data-a="view"][data-v="strafen"]');
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1180, height: 820, deviceScaleFactor: 1, mobile: true });
+  await bis(() => js(`!!document.querySelector('.quer .zettel')`), 'Queransicht');
+  await js('S.closed = true, render()');
+  assert.equal(await js(raster), true);
+  await js('S.closed = false, render()');
+
   // iPad quer: Zelle setzt einen Strich, Korrigieren nimmt ihn zurück, Kacheln in beliebiger Reihenfolge
   await cdp('Emulation.setDeviceMetricsOverride', { width: 1180, height: 820, deviceScaleFactor: 1, mobile: true });
   const zelle = `document.querySelector('.z[data-p="Benno"][data-k="Pudel"]')?.textContent`;

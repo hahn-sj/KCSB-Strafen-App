@@ -250,7 +250,7 @@ details[open] summary::before{transform:rotate(45deg)}
 
 .zwrap{flex:1;min-height:0;overflow:auto;border-radius:12px;border:1px solid var(--linie);overscroll-behavior:contain}
 .zettel{border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap}
-.zettel th,.zettel td{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:6px 8px;text-align:center;min-width:64px;background:var(--bg)}
+.zettel th,.zettel td{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:6px 8px;text-align:center;background:var(--bg)}
 .zettel td{font-family:var(--anzeige);font-size:17px;letter-spacing:.08em}
 .zettel s{text-decoration-thickness:2px;text-decoration-color:var(--text)}
 .zettel small{display:block;font-size:14px;color:var(--leise);font-variant-numeric:tabular-nums;font-weight:500}
@@ -260,14 +260,18 @@ details[open] summary::before{transform:rotate(45deg)}
 .zettel .fbk+.fbk th,.zettel .fbk+.fbk td{top:128px}
 .zettel .fbk th{left:0;z-index:3;text-align:left;padding:0 8px;font-weight:500;color:var(--gruen)}
 .zettel .r2 th,.zettel .r2 td{height:34px;padding-top:0;padding-bottom:0;top:46px;background:var(--flaeche2);font-family:var(--lauf);font-size:14px;letter-spacing:0;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
-.zettel tbody th{position:sticky;left:0;z-index:1;background:var(--flaeche);text-align:left;font-weight:500;min-width:136px}
-.zettel .ecke{position:sticky;left:0;z-index:3;text-align:left;min-width:136px}
+.zettel tbody th{position:sticky;left:0;z-index:1;background:var(--flaeche);text-align:left;font-weight:500;white-space:normal}
+.zettel .ecke{position:sticky;left:0;z-index:3;text-align:left;width:112px}
 .zettel .r1 .ecke{padding:0 8px;color:var(--leise);font-weight:500;background:var(--kopf)}
 .zettel .r2 .ecke{color:var(--text);background:var(--flaeche2)}
 .kopfbtn{width:100%;height:46px;font-family:var(--anzeige);font-size:18px;padding:0 8px;text-decoration:underline;text-decoration-color:var(--kachel-rand);text-underline-offset:4px}
 .zettel .fbz td{color:var(--gruen)}
-.zettel:not(.tipp) th,.zettel:not(.tipp) td{min-width:52px}
-.zettel:not(.tipp) tbody th,.zettel:not(.tipp) .ecke{min-width:104px;max-width:120px;white-space:normal}
+/* Alle Personen gleich breit über die ganze Breite; erst unter der Mindestbreite je Spalte wird seitlich gescrollt */
+.zettel{width:100%;table-layout:fixed;min-width:calc(112px + var(--n)*64px)}
+.zettel tbody td{white-space:normal;padding:6px 4px}
+.zettel .r2 td{padding-left:0;padding-right:0}
+.zettel .kopfbtn{padding:0 2px;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:700px){.zettel{min-width:calc(112px + var(--n)*50px)}}
 .zettel .klar td{font-family:var(--lauf);font-size:14px;letter-spacing:0}
 
 /* Team-Auslosung: Lostrommel für 2er-Teams; reiner Zufall, ohne Folgen für den Abend */
@@ -309,13 +313,9 @@ details[open] summary::before{transform:rotate(45deg)}
 .seg2{display:flex;border:1px solid var(--kachel-rand);border-radius:12px;overflow:hidden;flex:none}
 .seg2 button{min-height:46px;padding:0 16px;font-weight:600;color:var(--leise)}
 .seg2 button[aria-pressed="true"]{background:var(--flaeche2);color:var(--text)}
-.zettel.tipp{width:100%;table-layout:fixed}
-.zettel.tipp th,.zettel.tipp td{min-width:0}
+.zettel.tipp{min-width:0}
 .zettel.tipp .ecke{width:128px}
-.zettel.tipp tbody th{white-space:normal}
-.zettel.tipp .kopfbtn{padding:0 2px;overflow:hidden;text-overflow:ellipsis}
 .zettel.tipp tbody td{padding:0}
-.zettel.tipp .klar td{white-space:normal}
 .z{display:block;width:100%;min-height:48px;padding:6px 8px}
 .z .geworfen{font-size:14px;color:var(--leise)}
 .z:active{background:var(--linie)}
@@ -626,7 +626,7 @@ function vZettel(t){
   const ps=anwesend(),L=live(),z=(p,f)=>L.filter(e=>e.p===p&&f(e)).length;
   const row=(l,pr,cells,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><th scope="row">'+l+(pr?'<small>'+pr+'</small>':'')+'</th>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
   const zelle=(p,k,x)=>t?'<button class="z" data-a="zelle" data-p="'+esc(p)+'" data-k="'+esc(k)+'" aria-label="'+esc(titel(k)+', '+p)+'">'+x+'</button>':x;
-  let h='<div class="zwrap"><table class="zettel'+(t?' tipp':'')+'"><thead><tr class="r1"><th class="ecke" scope="col">Vergehen</th>'+ps.map(p=>'<th scope="col"><button class="kopfbtn" data-a="lesen" data-p="'+esc(p)+'">'+esc(p)+'</button></th>').join('')+'</tr>';
+  let h='<div class="zwrap"><table class="zettel'+(t?' tipp':'')+'" style="--n:'+ps.length+'"><thead><tr class="r1"><th class="ecke" scope="col">Vergehen</th>'+ps.map(p=>'<th scope="col"><button class="kopfbtn" data-a="lesen" data-p="'+esc(p)+'">'+esc(p)+'</button></th>').join('')+'</tr>';
   // Während eines Fußballspiels stehen Tor und Vorlage fest oben im Kopf (Tablet), sonst unten
   const fb=([k,l],cls)=>row(l,'',ps.map(p=>{const x=tally(z(p,e=>e.type===k));return k==='sieg'||!S.fb?x:zelle(p,k,x)}),'fbz'+cls);
   const TV=[['tor','Fußball: Tor'],['vorlage','Fußball: Vorlage']],oben=t&&S.fb;

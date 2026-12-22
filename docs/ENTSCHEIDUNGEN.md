@@ -135,7 +135,7 @@ Entstanden in einem Chat am Handy, eingespielt als Patch, danach am PC angepasst
 | `--bg` | Seitengrund | `#14231d` | `#efe4cd` |
 | `--flaeche` | Blätter, Streifen | `#1b2e27` | `#f8f0df` |
 | `--kachel` | Personen, Vergehen | `#22392f` | `#fffaf0` |
-| `--kachel-rand` | Ränder | `#6f8d80` | `#94805f` |
+| `--kachel-rand` | Ränder | `#779488` | `#867456` |
 | `--flaeche2` | ruhige Knöpfe, Zeilen | `#2b463b` | `#e4d5b7` |
 | `--linie` | Trennlinien | `#355246` | `#d3c2a0` |
 | `--text` | Text, Füllung für gewählt | `#f4f3ea` | `#2b1d12` |
@@ -152,4 +152,4 @@ Entstanden in einem Chat am Handy, eingespielt als Patch, danach am PC angepasst
 | `--wahl-betrag` | Betrag auf gewählt | `#5c3d00` | `#ffc9c0` |
 | `--warn` | Warnhinweis | `#4a3a12` | `#f3d3c8` |
 
-Der Name `--rot` blieb aus der Zeit der Clubfarben, damit der Umbau klein bleibt; auf der Kreidetafel ist die Farbe gelb. Kontraste für Text in Chromium mindestens 4,5:1. Offen: Ansicht auf iPad und Pixel bei Kneipenlicht; das rote Logo wirkt auf Tafelgrün etwas fremd.
+Der Name `--rot` blieb aus der Zeit der Clubfarben, damit der Umbau klein bleibt; auf der Kreidetafel ist die Farbe gelb. Kontraste für Text in Chromium mindestens 4,5:1. Ränder (`--kachel-rand`) mindestens 3:1 auf jeder Fläche, auch auf `--flaeche2` und im Kopf; dafür am 22.12.2026 nachgedunkelt bzw. aufgehellt (Bierdeckel `#94805f` → `#867456`, Kreidetafel `#6f8d80` → `#779488`). `--linie` ist reine Gestaltung und braucht das nicht. Offen: Ansicht auf iPad und Pixel bei Kneipenlicht; das rote Logo wirkt auf Tafelgrün etwas fremd.

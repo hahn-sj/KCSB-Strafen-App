@@ -73,7 +73,7 @@ Ergebnis 29 von 40 Punkten, Details in `KRITIK-2026-11-17.md`. Entscheidungen da
 ## Änderungswünsche (19.11.2026)
 
 - **Fußball auf dem Tablet:** Während eines Fußballspiels stehen die Zeilen Tor und Vorlage in der Zettel-Matrix fest oben im Kopf, direkt unter der Summe, und scrollen nie weg; nach Spielende wieder unten. Die Sieg-Zeile bleibt unten, weil Siege über Spielende gebucht werden. In der Kachel-Ansicht stehen Tor und Vorlage während des Spiels vorne. Bewusste Ausnahme vom Grundsatz „Tasten wechseln nie ihren Platz“, damit beim Fußball schnell erfasst werden kann.
-- **Alle 9 und Kranz Hand:** Der Werfer wird angetippt, zahlt aber nicht. Alle anderen Anwesenden, auch Gäste, bekommen je einen Strich zu 1,00 €. Keine Rückfrage; „Rückgängig“ nimmt die ganze Buchung zurück. Wer geworfen hat, wird nicht gespeichert, auch nicht im Export. Begründung: Die Kasse rechnet nur Striche × Preis je Person, die Striche müssen also bei den Zahlenden stehen.
+- **Alle 9 und Kranz Hand:** Der Werfer wird angetippt, zahlt aber nicht. Alle anderen Anwesenden, auch Gäste, bekommen je einen Strich zu 1,00 €. Keine Rückfrage; „Rückgängig“ nimmt die ganze Buchung zurück. Wer geworfen hat, geht nicht in den Export (seit 22.12.2026 auf dem Gerät gespeichert, siehe unten). Begründung: Die Kasse rechnet nur Striche × Preis je Person, die Striche müssen also bei den Zahlenden stehen.
 
 ## Export eingebaut (19.11.2026)
 
@@ -163,3 +163,13 @@ Gewählt: Rückmeldung beim Erfassen und der Schnaps-Streifen. Bewusst nicht: ei
 - **Toast** kommt in 200 ms von unten und blendet nach 5 s in 160 ms aus. **Seitenwechsel** (Reiter und Zettel/Kacheln): Inhalt in 180 ms aus der Richtung des angetippten Reiters.
 - **Schnaps:** Jede 5 schreibt den Namen in 300 ms von links nach rechts ins Feld. Die dritte 5 zeigt die fertige Runde 0,9 s im Streifen, dann ist er leer; in „Fertige Runden“ leuchtet die neue Zeile kurz im Akzent auf.
 - **Bewegung reduzieren:** keine Verschiebung, nur Überblendungen von 120–200 ms; die fertige Runde wird trotzdem kurz gezeigt, weil sie Information ist.
+
+## Alle 9 und Kranz Hand als eine Buchung (22.12.2026)
+
+Anlass: dritte Impeccable-Kritik (F2) und eine Analyse des Ablaufs. Nach Ablauf des Toasts (5 s) ließ sich eine falsche Alle-9-Buchung nur Strich für Strich bei allen Zahlenden entfernen; in der Zettel-Matrix blieb die angetippte Zelle leer, Korrigieren nahm nur einen Strich bei einer Person.
+
+- **Eine Buchung:** Die Striche hängen über eine gemeinsame Kennung zusammen. Minus im Blatt, Korrigieren am Tablet (auf einer Zelle der Zahlenden oder des Werfers) und das Minus beim Werfer fragen „Alle 9 von Benno (22:14) entfernen?“ mit Gesamtbetrag und nehmen dann alle Striche zurück; „Rückgängig“ bringt sie wieder.
+- **Werfer gespeichert:** Entscheidung des Nutzers. Der Werfer steht auf dem Gerät an der Buchung, damit sich eine Korrektur dem Wurf zuordnen lässt. Er geht nicht in den Export; die Kasse bekommt wie bisher nur die Striche der Zahlenden.
+- **Sichtbar:** Im Blatt des Werfers steht „Alle 9 geworfen · 11 andere“. In der Matrix zeigt die angetippte Zelle kurz „geworfen“, die ganze Zeile leuchtet auf.
+- **Randfall:** Ist außer dem Werfer niemand da, wird nichts gebucht, mit Hinweis.
+- Die Regel selbst (Werfer zahlt nicht, keine Rückfrage beim Buchen) bleibt unverändert.

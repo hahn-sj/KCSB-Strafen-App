@@ -73,7 +73,7 @@ Schließen: nach unten wischen, Zurück-Geste, Esc oder Tipp über das Blatt.
 
 Ab 5 € fragt die App einmal nach, mit Person und Vergehen im Titel („CV: Handy laut?“) und dem Betrag groß. Mehrere Striche für eine Person: Kachel lang drücken oder im Blatt „Offen lassen“; dann bleibt das Blatt offen und der Kopf zeigt die letzte Aktion.
 
-Bei „Alle 9“ und „Kranz Hand“ zahlt der Werfer nicht: Alle anderen Anwesenden, auch Gäste, bekommen je einen Strich. Erfasst wird mit denselben zwei Tipps (Werfer, Vergehen); wer geworfen hat, wird nicht gespeichert. Die Hinweisleiste zeigt „Benno · Alle 9 · 11 andere je 1,00 €“; „Rückgängig“ nimmt die ganze Buchung zurück. Neben dem Preis steht „alle anderen“.
+Bei „Alle 9“ und „Kranz Hand“ zahlt der Werfer nicht: Alle anderen Anwesenden, auch Gäste, bekommen je einen Strich. Erfasst wird mit denselben zwei Tipps (Werfer, Vergehen). Die Buchung bleibt eine Einheit: Im Blatt des Werfers steht „Alle 9 geworfen · 11 andere“, und Minus, Korrigieren oder das Minus bei einem Zahlenden fragen „Alle 9 von Benno (22:14) entfernen?“ und nehmen dann alle Striche zurück. In der Zettel-Matrix zeigt die angetippte Zelle kurz „geworfen“, die ganze Zeile leuchtet auf. Die Hinweisleiste zeigt „Benno · Alle 9 · 11 andere je 1,00 €“; „Rückgängig“ nimmt die ganze Buchung zurück. Neben dem Preis steht „alle anderen“.
 
 ### Fußball
 

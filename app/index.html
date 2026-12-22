@@ -311,6 +311,7 @@ details[open] summary::before{transform:rotate(45deg)}
 .zettel.tipp tbody td{padding:0}
 .zettel.tipp .klar td{white-space:normal}
 .z{display:block;width:100%;min-height:48px;padding:6px 8px}
+.z .geworfen{font-size:14px;color:var(--leise)}
 .z:active{background:var(--linie)}
 .tk{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:16px}
 .pg{grid-template-columns:1fr 1fr}
@@ -417,9 +418,17 @@ function gebucht(p,txt,ids){
 }
 function buche(p,v){
   if(!ANDERE_ZAHLEN.includes(v)){const e=add({type:'strich',p,v,c:preis[v]});vib(30);gebucht(p,v+' · '+eur(e.c),[e.id]);return}
-  const ids=anwesend().filter(x=>x!==p).map(x=>add({type:'strich',p:x,v,c:preis[v]}).id);
+  const andere=anwesend().filter(x=>x!==p);
+  if(!andere.length){toast('Außer '+p+' ist niemand da · nichts gebucht');return}
+  // eine Buchung: g verbindet die Striche, w ist der Werfer (nur auf dem Gerät, der Export zählt nur die Striche der Zahlenden)
+  const g=++n,ids=andere.map(x=>add({type:'strich',p:x,v,c:preis[v],g,w:p}).id);
+  if(blitz&&blitz.p===p)blitz.geworfen=true;
   vib([30,60,30]);gebucht(p,v+' · '+ids.length+' andere je '+eur(preis[v]),ids);
 }
+const gruppe=g=>live().filter(e=>e.g===g);
+// Entfernen nimmt immer die ganze Buchung, nach Rückfrage
+function gruppeFrage(g){const L=gruppe(g);if(!L.length)return;const e=L[0];
+  oeffneOv({k:'confirm',titel:e.v+' von '+e.w+' ('+e.t+') entfernen?',betrag:L.reduce((s,x)=>s+x.c,0),text:L.length+' Striche je '+eur(e.c)+', bei allen außer '+e.w+'.',ok:L.length+' Striche entfernen',gefahr:true,aktion:'gruppeweg',daten:{g}})}
 function auswahlFrist(){clearTimeout(selT);selT=setTimeout(()=>{if(S.selP||S.selV){S.selP=S.selV=null;render()}},8000)}
 function ziel(z){return z==='aktuell'?S.runde:S.runden.find(r=>r.id===+z)}
 
@@ -488,7 +497,9 @@ function render(){
     const kb=kc.querySelector('.kb');if(kb&&b[1]>a[1])kb.animate([{color:farbe('--rot')},{color:farbe('--text')}],{duration:1400,easing:'ease-in'});
   });
   vorher=jetzt;
-  if(blitz){const sel='[data-p="'+CSS.escape(blitz.p)+'"]',z=$('.z'+sel+'[data-k="'+CSS.escape(blitz.k)+'"]');blitz=null;
+  if(blitz){const sel='[data-p="'+CSS.escape(blitz.p)+'"]',z=$('.z'+sel+'[data-k="'+CSS.escape(blitz.k)+'"]'),gw=blitz.geworfen;blitz=null;
+    if(z&&gw){const zr=z.closest('tr');[...zr.querySelectorAll('.z')].forEach(c=>c.animate([{backgroundColor:farbe('--rot')+'40'},{backgroundColor:'transparent'}],{duration:900,easing:'ease-out'}));
+      const m=document.createElement('span');m.className='geworfen';m.textContent='geworfen';z.append(m);m.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:1800}).finished.then(()=>m.remove(),()=>{})}
     if(z)[z,z.closest('tr').firstElementChild,$('.kopfbtn'+sel)].forEach(el=>el&&el.animate([{backgroundColor:farbe('--rot')+'66'},{backgroundColor:'transparent'}],{duration:800,easing:'ease-out'}))}
   S.neu=null;
   if(histOk&&ebene&&!hist){try{history.pushState({kcsb:1},'');hist=1}catch(e){histOk=false}}
@@ -640,6 +651,8 @@ function tipp(p,k){
   if(k==='essen'){S.korr=false;oeffneOv({k:'essenEdit',p,from:'zelle'});return}
   if(S.korr){
     S.korr=false;const e=[...live()].reverse().find(x=>x.p===p&&passt(k,x));
+    const w=!e&&ANDERE_ZAHLEN.includes(k)&&[...live()].reverse().find(x=>x.w===p&&x.v===k);
+    if(w||(e&&e.g)){gruppeFrage((w||e).g);return}
     if(!e){toast('Bei '+p+' gibt es dort nichts zu entfernen.');return}
     e.del=true;vib(20);toast(p+' · '+name(e)+' entfernt',[{typ:'undel',ids:[e.id]}]);return;
   }
@@ -653,6 +666,7 @@ function blatt(){
   const p=S.sheet,L=live().filter(e=>e.p===p),zu=S.closed||S.lesen,rows=[];
   V.forEach(([v,c])=>{const k=L.filter(e=>e.type==='strich'&&e.v===v).length;if(k)rows.push({l:v,n:k,b:k*c,a:'data-k="'+esc(v)+'"'})});
   L.filter(e=>e.type==='sonder').forEach(e=>rows.push({l:'Geldbetrag',n:1,b:e.c,a:'data-id="'+e.id+'"'}));
+  [...new Set(live().filter(e=>e.w===p).map(e=>e.g))].forEach(g=>{const G=gruppe(g);rows.push({l:G[0].v+' geworfen · '+G.length+' andere',n:1,b:null,a:'data-g="'+g+'"'})});
   [['sieg','Fußball-Sieg'],['tor','Tor'],['vorlage','Vorlage']].forEach(([t,l])=>{const k=L.filter(e=>e.type===t).length;if(k)rows.push({l,n:k,b:null,a:'data-k="'+t+'"'})});
   const heute=rows.length?'<ul class="hl'+(zu?' lesen':'')+'">'+rows.map(r=>'<li><span class="hn">'+r.n+'×</span><span>'+esc(r.l)+'</span><span class="hb">'+(r.b===null?'':eur(r.b))+'</span>'+(zu?'':'<button class="minus" data-a="minus" '+r.a+' aria-label="'+esc(r.l)+' bei '+esc(p)+' einmal entfernen">'+MINUS+'</button>')+'</li>').join('')+'</ul>':'<p class="leer-s">Heute noch nichts eingetragen.</p>';
   const zeile=v=>'<button class="vz" data-a="strich" data-v="'+esc(v)+'"><span>'+esc(v)+'</span><span class="pr">'+prText(v)+'</span></button>';
@@ -825,6 +839,8 @@ function zeigeErgebnis(){
 
 const tog=(s,p)=>{s.has(p)?s.delete(p):s.add(p)};
 const JA={
+  gruppeweg:d=>{const L=gruppe(d.g);if(!L.length)return;const e=L[0],ids=L.map(x=>{x.del=true;return x.id}),txt=e.v+' von '+e.w+' entfernt';vib(20);
+    if(S.sheet){S.letzte={p:S.sheet,txt,undo:[{typ:'undel',ids}]};ansage(S.sheet+' · '+txt)}else toast(txt,[{typ:'undel',ids}])},
   buche:d=>buche(d.p,d.v),
   neu:()=>{if(!archivieren())return;const h=hist;S=leer();oeffneOv({k:'start',neu:true});hist=h},
   losneu:()=>{S.los=null;oeffneOv({k:'los'})},
@@ -862,9 +878,11 @@ const A={
   fb:d=>{const p=S.sheet,e=add({type:d.t,p});vib(30);gebucht(p,d.t==='tor'?'Tor':'Vorlage',[e.id])},
   minus:d=>{
     const p=S.sheet,fb=['tor','vorlage','sieg'];let e;
+    if(d.g){gruppeFrage(+d.g);return}
     if(d.id)e=S.ev.find(x=>x.id===+d.id&&!x.del);
     else e=[...live()].reverse().find(x=>x.p===p&&(fb.includes(d.k)?x.type===d.k:x.type==='strich'&&x.v===d.k));
-    if(!e)return;e.del=true;vib(20);S.letzte={p,txt:name(e)+' entfernt',undo:[{typ:'undel',ids:[e.id]}]};ansage(p+' · '+name(e)+' entfernt');
+    if(!e)return;if(e.g){gruppeFrage(e.g);return}
+    e.del=true;vib(20);S.letzte={p,txt:name(e)+' entfernt',undo:[{typ:'undel',ids:[e.id]}]};ansage(p+' · '+name(e)+' entfernt');
   },
   letzteundo:()=>{const l=S.letzte;rueck(l.undo);S.letzte={p:l.p,txt:'Rückgängig gemacht',undo:null};ansage('Rückgängig gemacht')},
   toastundo:()=>{const t=S.toast;S.toast=null;clearTimeout(tt);if(t)rueck(t.undo);toast('Rückgängig gemacht')},

@@ -147,7 +147,16 @@ try {
   // Alle 9: Benno wirft, Kim zahlt
   await klick('[data-a="tview"][data-v="zettel"]');
   await klick('.z[data-p="Benno"][data-k="Alle 9"]');
-  assert.deepEqual(await js(`['Benno','Kim'].map(p => document.querySelector('.z[data-p="'+p+'"][data-k="Alle 9"]').textContent)`), ['', '|']);
+  const alle9 = `['Benno','Kim'].map(p => document.querySelector('.z[data-p="'+p+'"][data-k="Alle 9"]').textContent)`;
+  assert.deepEqual(await js(alle9), ['geworfen', '|']);  // die Zelle des Werfers zeigt kurz „geworfen“
+  // Korrigieren an einer Zelle der Zahlenden nimmt nach Rückfrage die ganze Buchung, Rückgängig bringt sie zurück
+  await klick('[data-a="korr"]');
+  await klick('.z[data-p="Kim"][data-k="Alle 9"]');
+  assert.match(await js(`document.querySelector('.ov .titel').textContent`), /^Alle 9 von Benno/);
+  await klick('.ov [data-a="ja"]');
+  assert.equal(await js(`document.querySelector('.z[data-p="Kim"][data-k="Alle 9"]').textContent`), '');
+  await klick('[data-a="toastundo"]');
+  assert.equal(await js(`document.querySelector('.z[data-p="Kim"][data-k="Alle 9"]').textContent`), '|');
 
   // Fußball: Tor und Vorlage fest oben, auch nach dem Scrollen direkt unter der Summe
   await klick('[data-a="fbstart"]');

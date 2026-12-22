@@ -2,6 +2,8 @@
 
 Stand 21.12.2026. Umgesetzt am selben Tag mit den Entscheidungen in Abschnitt 7. Grundlage: zweite Impeccable-Kritik (Gegenentwurf D, Befunde F13, F18, F24). Annahmen sind mit *(Annahme)* markiert und vor dem Bau zu bestätigen.
 
+> **Nachtrag 22.12.2026:** Die Farben hier (Schwarz, Rot, Weiß) sind überholt. Seit den Farbschemen Bierdeckel und Kreidetafel gelten die Rollen sinngemäß weiter (Akzent statt Rot, Textfarbe statt Weiß), die Werte stehen in `docs/ENTSCHEIDUNGEN.md`, Abschnitt „Farbschemen“.
+
 ## 1. Auftrag und Publikum
 
 Der Schriftführer erfasst am Kegeltisch Strafen, einhändig, bei wenig Licht und mit Ablenkung; Mitglieder schauen zwischendurch aufs Gerät. Heute sieht die App aus wie jede dunkle Karten-App: gleiche gerundete Kacheln, Kapitälchen-Überschriften, kein Logo. Ziel ist eine Optik, die man sofort als **den KCSB-Zettel** wiedererkennt, ohne an Tempo oder Lesbarkeit zu verlieren.

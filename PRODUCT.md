@@ -56,7 +56,7 @@ Die App ist auf die Regeln genau dieses Clubs gebaut, nicht auf Kegelstrafen im 
 
 - Name: KC Spritney Biers, Kürzel KCSB.
 - Logo-Dateien im Projekt KCSB-Kasse unter `src/kcsb_kasse/ui/statisch/`: `kcsb_logo.svg`, `kcsb_logo_schwarz.svg`, `kcsb_logo_schwarz.png`, `kcsb.png`.
-- Clubfarben, wie in Kasse und Abrechnungs-PDF verwendet: Schwarz #111111 und Rot #C8102E. Im Konzept bestätigt: dunkle Darstellung in den Clubfarben.
+- Clubfarben, wie in Kasse und Abrechnungs-PDF verwendet: Schwarz #111111 und Rot #C8102E. Die App nutzt seit 22.12.2026 eigene Farbschemen in der Clubwelt Kneipe: Bierdeckel (hell, Voreinstellung) und Kreidetafel (dunkel), umschaltbar in jeder Ansicht. Rot bleibt Akzent im Bierdeckel und im Logo.
 - Begriffe des Clubs werden wörtlich übernommen: Spitznamen, Vergehen wie im Katalog (Pudel, Gasse, Kackstuhl, Königsmord …), Großer Deckel, versch. Geldbeträge.
 
 ## Evidence on Hand

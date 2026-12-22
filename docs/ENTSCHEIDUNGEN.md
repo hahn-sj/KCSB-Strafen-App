@@ -27,7 +27,7 @@ Was bisher entschieden wurde und warum. Neueste Änderungen stehen am Ende.
 | Versch. Geldbeträge | Für Spiele mit Einzelwertung, Beträge je nach Abschneiden | Keine festen Staffeln |
 | Essen | Freitext | |
 | Hauptleiste | Strafen, Schnaps, Zettel (damals noch Verlauf); Seltenes im Menü | |
-| Erscheinungsbild | Dunkel, Clubfarben Schwarz und Rot, Hochformat, Bildschirm bleibt an | |
+| Erscheinungsbild | Zwei Farbschemen: Bierdeckel (hell, Voreinstellung) und Kreidetafel (dunkel), Bildschirm bleibt an | Bis 21.12.2026 dunkel in Schwarz und Rot, siehe „Farbschemen“ |
 | Abschluss | Lückenprüfung, Summen, Sperren, Wiederöffnen möglich, frühere Abende einsehbar | |
 | Schnaps-Details | Aussucher nicht exportieren; eine Person darf mehrere Rollen haben; Fünfen zählen in jedem Spiel; angefangener Zyklus verfällt | |
 | Einzelwertung | Schnelltasten 0,25 €, 0,50 €, 1 €, 2 €; mehrfaches Tippen addiert | |
@@ -117,3 +117,39 @@ Zweite Impeccable-Kritik: 28 von 40, 1 P1 und 9 P2. Umgesetzt wurden P1 und P2, 
 - **Vergehen überall in Gruppen:** Auch der Zettel zeigt häufige, dann weitere Vergehen, „versch. Geldbeträge“, zuletzt die Spielende-Strafen bei den Fußball-Zeilen. Damit weicht der Zettel bewusst von der Reihenfolge des Papierzettels ab; Blatt, Kacheln und Zettel haben dieselbe Ordnung. Der Export ist davon nicht berührt.
 - **Weiter:** QR-Code passt sich der Bildschirmhöhe an (auf dem Tablet war er abgeschnitten); flache Bildschirme (Handy quer) scrollen das ganze Blatt; Hinweis im Menü, wenn die App nur im Browser-Tab läuft (dort kann Safari den Speicher löschen); im Blattkopf steht, was heute gebucht ist; auf dem Tablet erscheint die Rückmeldung über der Matrix und die getroffene Zelle leuchtet kurz auf; der Streifen heißt „+5 · Getränk · zahlt · trinkt“.
 - **Optik „Strichliste“** (umgesetzt, siehe `docs/ENTWURF-STRICHLISTE.md`): Club-Logo im Kopf (farbig, Kopie aus der Kasse); Kacheln als Raster mit feinen Linien statt Karten (auf Handy und Tablet wieder eigene Felder mit Fläche, Rand und 8 px Abstand, Nachtrag 21.12.2026: sonst heben sie sich nicht genug voneinander ab); Beträge weiß, ein gestiegener Betrag leuchtet kurz rot; Fünferbündel auf den Kacheln wieder entfernt (Nachtrag 21.12.2026: ergeben dort keinen Sinn, die Kachel zeigt nur noch Name und Strafen bisher, die Zahl der Striche ist für den Club nicht interessant); Überschriften in normaler Schrift mit Linie statt Kapitälchen. Gilt für Handy und Tablet-Kacheln.
+
+## Farbschemen (22.12.2026)
+
+Entstanden in einem Chat am Handy, eingespielt als Patch, danach am PC angepasst.
+
+- **PWA bleibt.** Eine native iOS-App bringt beim Design kaum etwas, bräuchte einen Mac oder Cloud-Build und läuft kostenlos installiert nur 7 Tage.
+- **Zwei Schemen:** Bierdeckel (hell) ist die Voreinstellung, Kreidetafel (dunkel) die Alternative. Das bisherige Schwarz-Rot ist nicht mehr wählbar.
+- **Umschalten:** von Hand über den Sonne/Mond-Knopf im Kopf, in jeder Ansicht (Handy und Tablet), nicht nach der Geräteeinstellung. Das Symbol zeigt, wohin umgeschaltet wird. Die Wahl gehört zum Gerät: `kcsb.schema` im `localStorage`, nicht im Abend und nicht im Export.
+- **Übergang:** Die neuen Farben breiten sich als Kreis vom Knopf aus (View Transitions API, eingebaut, keine Bibliothek), das Symbol dreht sich hinein. Ohne View Transitions dreht nur das Symbol; bei „Bewegung reduzieren“ wechselt es sofort.
+- **Fußball** ist auf der Kreidetafel hellblau statt grün, weil Grün auf Tafelgrün untergeht.
+- **Druckgefühl:** Tasten und Kacheln gehen beim Drücken in 60 ms auf 96 % und in 180 ms zurück. Zettelzellen bleiben still, sonst springen sie aus dem Raster. Entfällt bei „Bewegung reduzieren“.
+- **Nicht gewollt:** fallende Kegel oder ähnliche Effekte beim Umschalten.
+
+| Variable | Zweck | Kreidetafel | Bierdeckel |
+| --- | --- | --- | --- |
+| `--bg` | Seitengrund | `#14231d` | `#efe4cd` |
+| `--flaeche` | Blätter, Streifen | `#1b2e27` | `#f8f0df` |
+| `--kachel` | Personen, Vergehen | `#22392f` | `#fffaf0` |
+| `--kachel-rand` | Ränder | `#6f8d80` | `#94805f` |
+| `--flaeche2` | ruhige Knöpfe, Zeilen | `#2b463b` | `#e4d5b7` |
+| `--linie` | Trennlinien | `#355246` | `#d3c2a0` |
+| `--text` | Text, Füllung für gewählt | `#f4f3ea` | `#2b1d12` |
+| `--leise` | Nebentext | `#b3c4ba` | `#67543f` |
+| `--rot` | Akzent, Hauptaktion | `#f2cf5b` | `#b3202c` |
+| `--rosa` | Akzent als Text | `#f7dc84` | `#a51b27` |
+| `--gruen` | nur Fußball | `#8fd3f0` | `#23683f` |
+| `--gruen-tief` | Fußball-Zeilen im Zettel | `#17394a` | `#d5e6d3` |
+| `--kopf` | Kopf und Navigation | `#0d1914` | `#2b1d12` |
+| `--tinte` | Text auf gewählt | `#14231d` | `#fffaf0` |
+| `--auf-rot` | Text auf Akzent | `#1c1a10` | `#ffffff` |
+| `--auf-gruen` | Text auf Fußballfarbe | `#06222e` | `#ffffff` |
+| `--toast-knopf` | Rückgängig | `#7a5200` | `#ffb3a8` |
+| `--wahl-betrag` | Betrag auf gewählt | `#5c3d00` | `#ffc9c0` |
+| `--warn` | Warnhinweis | `#4a3a12` | `#f3d3c8` |
+
+Der Name `--rot` blieb aus der Zeit der Clubfarben, damit der Umbau klein bleibt; auf der Kreidetafel ist die Farbe gelb. Kontraste für Text in Chromium mindestens 4,5:1. Offen: Ansicht auf iPad und Pixel bei Kneipenlicht; das rote Logo wirkt auf Tafelgrün etwas fremd.

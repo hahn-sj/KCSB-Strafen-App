@@ -161,10 +161,18 @@ try {
   await bis(() => js(benno), 'zurück zur Handy-Ansicht');
   await js('navigator.serviceWorker.ready.then(() => true)');
 
+  // Farbschema: Bierdeckel ist voreingestellt, der Knopf im Kopf schaltet um, die Wahl übersteht den Neustart
+  const farbschema = `[document.documentElement.dataset.schema, getComputedStyle(document.body).backgroundColor].join(' ')`;
+  assert.equal(await js(farbschema), 'bierdeckel rgb(239, 228, 205)');
+  await klick('.kopf [data-a="schema"]');
+  await bis(async () => (await js(farbschema)) === 'kreidetafel rgb(20, 35, 29)', 'dunkles Schema');
+  await bis(() => js(`document.querySelector('.kopf [data-a="schema"]').getAttribute('aria-pressed') === 'true'`), 'Knopf gedrückt');
+
   server.kill();
   await cdp('Page.reload');
   assert.match(await bis(() => js(benno), 'Neustart offline'), /0,75\s€/);
   assert.equal(await js('!!navigator.serviceWorker.controller'), true);
+  assert.equal(await js(farbschema), 'kreidetafel rgb(20, 35, 29)');
   await klick('[data-a="los"]');
   assert.deepEqual(await js(teams), ['Benno+Kim']);
   await klick('[data-a="ovzu"]');

@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#2b1d12">
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format("woff2")}
@@ -18,16 +18,26 @@
 :root{
   /* Layout: Handy hochkant. Kopf oben, Inhalt scrollt, Aktionen und Navigation in der Daumenzone.
      Blätter fahren von unten hoch; was am häufigsten getippt wird, liegt in ihrem festen unteren Teil. */
-  --bg:#100e0e; --flaeche:#1b1717; --kachel:#2a2424; --kachel-rand:#6b605c; --flaeche2:#332c2c; --linie:#3d3535;
-  --text:#f3eeea; --leise:#b0a69f; --rot:#c8102e; --rot-tief:#5a0a17; --rosa:#ff9aa7; --gruen:#46b874; --gruen-tief:#12301f;
+  /* Farbschema Kreidetafel (dunkel); Bierdeckel (hell, Voreinstellung) steht darunter. --rot heißt aus der Zeit der Clubfarben so und ist die Akzentfarbe. */
+  --bg:#14231d; --flaeche:#1b2e27; --kachel:#22392f; --kachel-rand:#6f8d80; --flaeche2:#2b463b; --linie:#355246;
+  --text:#f4f3ea; --leise:#b3c4ba; --rot:#f2cf5b; --rosa:#f7dc84; --gruen:#8fd3f0; --gruen-tief:#17394a;
+  --kopf:#0d1914; --tinte:#14231d; --auf-rot:#1c1a10; --auf-gruen:#06222e; --toast-knopf:#7a5200; --wahl-betrag:#5c3d00; --warn:#4a3a12; --druck:1.3;
   --anzeige:"Barlow Condensed","Arial Narrow",sans-serif; --lauf:"Barlow","Helvetica Neue",Arial,sans-serif;
   --r-s:10px; --r-m:14px; --r-l:22px;
   color-scheme:dark;
 }
+:root[data-schema="bierdeckel"]{
+  --bg:#efe4cd; --flaeche:#f8f0df; --kachel:#fffaf0; --kachel-rand:#94805f; --flaeche2:#e4d5b7; --linie:#d3c2a0;
+  --text:#2b1d12; --leise:#67543f; --rot:#b3202c; --rosa:#a51b27; --gruen:#23683f; --gruen-tief:#d5e6d3;
+  --kopf:#2b1d12; --tinte:#fffaf0; --auf-rot:#ffffff; --auf-gruen:#ffffff; --toast-knopf:#ffb3a8; --wahl-betrag:#ffc9c0; --warn:#f3d3c8; --druck:.92;
+  color-scheme:light;
+}
+/* Kopf, Navigation und Namenszeile bleiben auch im hellen Schema dunkel */
+[data-schema="bierdeckel"] :is(.kopf,.nav,.zettel .r1 th){--text:#fffaf0; --leise:#d9c7a8; --flaeche2:#4a3524; --tinte:#2b1d12; color:var(--text)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-color:var(--linie) transparent;scrollbar-width:thin}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--text);font-family:var(--lauf);font-size:16px;line-height:1.35}
-::selection{background:var(--rot);color:#fff}
+::selection{background:var(--rot);color:var(--auf-rot)}
 button,input,textarea{font:inherit;color:inherit}
 input,textarea{caret-color:var(--rosa);accent-color:var(--rot)}
 ::placeholder{color:var(--leise);opacity:1}
@@ -45,16 +55,16 @@ p{margin:0}
 
 #app{position:relative;height:100%;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
 
-.kopf{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:3px solid var(--rot);background:#000;flex:none}
+.kopf{display:flex;align-items:center;gap:10px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:3px solid var(--rot);background:var(--kopf);flex:none}
 .marke{display:flex;align-items:center;gap:10px;line-height:1.1;margin-right:auto;min-width:0}
 .logo{height:44px;width:auto;flex:none}
 .marke span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .marke span{font-size:14px;color:var(--leise)}
 .pill{font-size:14px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap;flex:none}
-.pill.fb{background:var(--gruen);color:#04180c}
+.pill.fb{background:var(--gruen);color:var(--auf-gruen)}
 .banner{display:grid;grid-template-columns:auto 1fr;gap:10px 8px;padding:12px 16px;background:var(--flaeche2);border-bottom:1px solid var(--linie);flex:none}
-.banner.fehler{background:var(--rot);color:#fff}
-.banner.fehler small{color:#fff}
+.banner.fehler{background:var(--rot);color:var(--auf-rot)}
+.banner.fehler small{color:var(--auf-rot)}
 .banner span{grid-column:1/-1;display:flex;flex-direction:column}
 .banner small{color:var(--leise);font-size:14px}
 .banner .lnk{margin:0;justify-self:start}
@@ -62,20 +72,27 @@ p{margin:0}
 
 .btn{min-height:48px;padding:0 14px;border-radius:12px;background:var(--flaeche2);font-weight:600}
 .btn.ghost{background:none;border:1px solid var(--kachel-rand)}
-.btn.rot{background:var(--rot);color:#fff}
+.btn.ikon{width:48px;padding:0;display:grid;place-items:center;flex:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.btn.rot{background:var(--rot);color:var(--auf-rot)}
 .btn.gruen-r{background:none;border:1px solid var(--gruen);color:var(--gruen)}
-.btn.an{background:var(--text);color:#161313}
+.btn.an{background:var(--text);color:var(--tinte)}
 .btn.weg{background:none;border:1px solid var(--rosa);color:var(--rosa)}
 .btn:disabled{background:var(--flaeche2);color:var(--leise);border-color:transparent}
 .btn.breit{width:100%;min-height:52px;font-size:17px}
-.btn:active:not(:disabled),.vt:active,.vz:active:not(:disabled),.chip:active:not(:disabled),.pk:active,.minus:active{filter:brightness(1.3)}
+.btn:active:not(:disabled),.vt:active,.vz:active:not(:disabled),.chip:active:not(:disabled),.pk:active,.minus:active{filter:brightness(var(--druck))}
+/* Druckgefühl: Tasten geben beim Tippen nach; Zettelzellen nicht, sie würden aus dem Raster springen */
+@media (prefers-reduced-motion:no-preference){
+.btn,.vt,.vz,.chip,.pk,.kachel,.minus,.haken,.streifen{transition:transform .18s cubic-bezier(.2,1.6,.4,1)}
+:is(.btn,.vt,.vz,.chip,.pk,.kachel,.minus,.haken,.streifen):active:not(:disabled){transform:scale(.96);transition-duration:.06s}
+}
 
 .main{flex:1;overflow-y:auto;padding:12px 16px 16px;min-height:0}
 .main.fix{overflow:hidden;display:flex;flex-direction:column;padding-bottom:8px}
 
 .streifen{width:100%;display:flex;align-items:stretch;gap:12px;background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:var(--r-m);padding:10px 12px;margin-bottom:12px;text-align:left}
 .streifen:disabled{opacity:.55}
-.s5{font-family:var(--anzeige);font-size:22px;width:44px;border-radius:10px;background:var(--rot);color:#fff;display:grid;place-items:center;flex:none}
+.s5{font-family:var(--anzeige);font-size:22px;width:44px;border-radius:10px;background:var(--rot);color:var(--auf-rot);display:grid;place-items:center;flex:none}
 .sls{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;min-width:0}
 .sl{display:flex;flex-direction:column;min-width:0}
 .sl small{font-size:14px;color:var(--leise)}
@@ -88,7 +105,7 @@ p{margin:0}
 /* Kacheln als Zettelraster: feine Linien statt Karten, Striche als Fünferbündel */
 .grid,.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));border-top:1px solid var(--linie);border-left:1px solid var(--linie)}
 .kachel{min-height:96px;border-radius:0;background:none;border:0;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-align:left;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.kn{font-family:var(--anzeige);font-size:24px;line-height:1.05;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.kn{padding-bottom:.14em;font-family:var(--anzeige);font-size:24px;line-height:1.05;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .kachel:active{background:var(--flaeche2)}
 .kb.null{color:var(--leise)}
 .kb{font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);min-height:1.2em;margin-top:auto;padding-top:4px}
@@ -105,11 +122,11 @@ p{margin:0}
 .dock{position:relative;flex:none}
 .akt{display:flex;gap:8px;padding:8px 16px;border-top:1px solid var(--linie);background:var(--bg)}
 .akt .btn{flex:1;min-height:52px}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);background:#000;border-top:1px solid var(--linie);padding-bottom:env(safe-area-inset-bottom)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--kopf);border-top:1px solid var(--linie);padding-bottom:env(safe-area-inset-bottom)}
 .nav button{min-height:60px;font-size:15px;font-weight:600;color:var(--leise);border-top:3px solid transparent}
 .nav button[aria-current="page"]{color:var(--text);border-top-color:var(--rot)}
-.toast{position:absolute;left:12px;right:12px;bottom:calc(100% + 12px);background:var(--text);color:#161313;border-radius:12px;padding:6px 6px 6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:4}
-.toast button{min-height:44px;padding:0 12px;color:var(--rot);font-weight:700;flex:none}
+.toast{position:absolute;left:12px;right:12px;bottom:calc(100% + 12px);background:var(--text);color:var(--tinte);border-radius:12px;padding:6px 6px 6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:4}
+.toast button{min-height:44px;padding:0 12px;color:var(--toast-knopf);font-weight:700;flex:none}
 
 .schleier{position:absolute;inset:0;background:rgba(0,0,0,.62);z-index:5}
 .schleier.ov-s{z-index:7}
@@ -147,7 +164,8 @@ p{margin:0}
 .drei{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .drei .btn{padding:0 6px;font-size:15px}
 .vt{min-height:58px;border-radius:12px;background:var(--kachel);border:1px solid var(--kachel-rand);padding:6px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;font-weight:600;line-height:1.2}
-.vt.gruen{background:var(--gruen);border-color:var(--gruen);color:#04180c;font-size:19px;align-items:center}
+.vt.gruen{background:var(--gruen);border-color:var(--gruen);color:var(--auf-gruen);font-size:19px;align-items:center}
+.vt.gruen .pr{color:inherit}
 .pr{font-size:14px;font-weight:500;color:var(--leise);font-variant-numeric:tabular-nums}
 .liste{display:flex;flex-direction:column;gap:8px}
 .vz{min-height:52px;border-radius:12px;background:var(--flaeche2);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:500;width:100%}
@@ -159,20 +177,20 @@ p{margin:0}
 .rz.best .vz{color:var(--leise)}
 .rz.best .vz b{text-decoration:line-through}
 .haken{width:52px;flex:none;border-radius:12px;border:1px solid var(--kachel-rand);display:grid;place-items:center;color:var(--leise)}
-.haken[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#161313}
+.haken[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--tinte)}
 .haken:disabled{border-color:transparent}
 .zeile .haken{align-self:stretch}
 .dkopf{width:52px;margin:0 0 4px auto;text-align:center;font-size:14px;line-height:1.1;font-weight:600;color:var(--leise)}
 .offen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:8px}
 .offen span{font-weight:600}
-.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;margin-left:6px;border-radius:12px;background:var(--rot);color:#fff;font-size:14px}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;margin-left:6px;border-radius:12px;background:var(--rot);color:var(--auf-rot);font-size:14px}
 .gefahr{margin-top:20px;padding-top:12px;border-top:1px solid var(--linie)}
 .rosatext{color:var(--rosa)}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:48px;padding:0 14px;border-radius:12px;background:var(--flaeche2);font-weight:600;font-variant-numeric:tabular-nums}
-.chip.an{background:var(--text);color:#161313}
-.chip.sieg.an{background:var(--gruen);color:#04180c}
+.chip.an{background:var(--text);color:var(--tinte)}
+.chip.sieg.an{background:var(--gruen);color:var(--auf-gruen)}
 .chip:disabled{opacity:.4}
 .chip.gross{flex:1;text-align:left;font-family:var(--anzeige);font-size:22px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zeile{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -224,7 +242,7 @@ details[open] summary::before{transform:rotate(45deg)}
 .summen td{padding:9px 0;border-bottom:1px solid var(--linie)}
 .summen td:last-child{text-align:right;font-weight:600}
 .summen tr.ges td{border-bottom:0;font-weight:700}
-.hinweis-f{background:#3d1419;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
+.hinweis-f{background:var(--warn);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:8px}
 /* QR-Code immer schwarz auf weiß und ganz auf dem Bildschirm, damit das Bildschirmfoto lesbar ist */
 .qr{background:#fff;color:#111;border-radius:12px;padding-bottom:10px;text-align:center;max-width:min(100%,max(240px,calc(100dvh - 430px)));margin:8px auto 12px}
 .qr svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
@@ -237,14 +255,14 @@ details[open] summary::before{transform:rotate(45deg)}
 .zettel s{text-decoration-thickness:2px;text-decoration-color:var(--text)}
 .zettel small{display:block;font-size:14px;color:var(--leise);font-variant-numeric:tabular-nums;font-weight:500}
 .zettel thead th,.zettel thead td{position:sticky;z-index:2}
-.zettel .r1 th{top:0;height:46px;background:#000;padding:0}
+.zettel .r1 th{top:0;height:46px;background:var(--kopf);padding:0}
 .zettel .fbk th,.zettel .fbk td{top:80px;height:48px;padding:0;background:var(--gruen-tief)}
 .zettel .fbk+.fbk th,.zettel .fbk+.fbk td{top:128px}
 .zettel .fbk th{left:0;z-index:3;text-align:left;padding:0 8px;font-weight:500;color:var(--gruen)}
 .zettel .r2 th,.zettel .r2 td{height:34px;padding-top:0;padding-bottom:0;top:46px;background:var(--flaeche2);font-family:var(--lauf);font-size:14px;letter-spacing:0;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
 .zettel tbody th{position:sticky;left:0;z-index:1;background:var(--flaeche);text-align:left;font-weight:500;min-width:136px}
 .zettel .ecke{position:sticky;left:0;z-index:3;text-align:left;min-width:136px}
-.zettel .r1 .ecke{padding:0 8px;color:var(--leise);font-weight:500;background:#000}
+.zettel .r1 .ecke{padding:0 8px;color:var(--leise);font-weight:500;background:var(--kopf)}
 .zettel .r2 .ecke{color:var(--text);background:var(--flaeche2)}
 .kopfbtn{width:100%;height:46px;font-family:var(--anzeige);font-size:18px;padding:0 8px;text-decoration:underline;text-decoration-color:var(--kachel-rand);text-underline-offset:4px}
 .zettel .fbz td{color:var(--gruen)}
@@ -255,7 +273,7 @@ details[open] summary::before{transform:rotate(45deg)}
 /* Team-Auslosung: Lostrommel für 2er-Teams; reiner Zufall, ohne Folgen für den Abend */
 .akt .btn.wuerfel{flex:none;width:56px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;line-height:1}
 .wuerfel svg{width:22px;height:22px}
-.trommel{position:relative;isolation:isolate;width:180px;height:180px;margin:6px auto 0;border-radius:50%;border:3px solid var(--kachel-rand);background:radial-gradient(circle at 50% 36%,#2e2626,var(--bg) 74%);transition:border-color .3s}
+.trommel{position:relative;isolation:isolate;width:180px;height:180px;margin:6px auto 0;border-radius:50%;border:3px solid var(--kachel-rand);background:radial-gradient(circle at 50% 36%,var(--flaeche2),var(--bg) 74%);transition:border-color .3s}
 .trommel::before{content:'';position:absolute;left:20%;top:11%;width:36%;height:17%;border-radius:50%;background:rgba(255,255,255,.07);transform:rotate(-26deg);z-index:1}
 .trommel::after{content:'';position:absolute;left:50%;bottom:-16px;width:32px;height:16px;margin-left:-16px;border-radius:0 0 9px 9px;background:var(--kachel-rand);z-index:-1}
 .trommel.dreht{border-color:var(--rot)}
@@ -263,7 +281,7 @@ details[open] summary::before{transform:rotate(45deg)}
 .kugel{--c:var(--text)}.kugel:nth-child(3n){--c:var(--rot)}.kugel:nth-child(3n+2){--c:var(--rosa)}
 .lteam{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;min-height:80px;margin-top:24px;text-align:center}
 .lteam small{flex-basis:100%;color:var(--leise);font-size:14px}
-.lname{font-family:var(--anzeige);font-size:30px;line-height:1;padding:10px 18px;border-radius:999px;background:var(--text);color:#161313}
+.lname{font-family:var(--anzeige);font-size:30px;line-height:1;padding:10px 18px;border-radius:999px;background:var(--text);color:var(--tinte)}
 .lname.garfield,.lliste .gf{background:#f28c28;color:#161313}
 .und{font-family:var(--anzeige);font-size:24px;color:var(--leise)}
 .lflug,.lfall{display:inline-block}
@@ -299,8 +317,8 @@ details[open] summary::before{transform:rotate(45deg)}
 .pg{grid-template-columns:1fr 1fr}
 .pg .kachel{min-height:72px}
 .vg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kachel.an,.vt.an{border-color:var(--text);background:var(--text);color:#161313}
-.kachel.an .kb,.vt.an .pr{color:#5a0a17}
+.kachel.an,.vt.an{border-color:var(--text);background:var(--text);color:var(--tinte)}
+.kachel.an .kb,.vt.an .pr{color:var(--wahl-betrag)}
 </style>
 </head>
 <body>
@@ -310,7 +328,11 @@ details[open] summary::before{transform:rotate(45deg)}
 <script>
 // Stammdaten kommen aus daten/stammdaten.json (wie in der KCSB-Kasse), siehe start() unten.
 let M,V,HAEUFIG,SPIEL,WEITERE,SCHNELL,preis,RUECKFRAGE;
-const KEY='kcsb.abend',ARCHIV='kcsb.archiv';
+const KEY='kcsb.abend',ARCHIV='kcsb.archiv',SCHEMA='kcsb.schema';
+const farbe=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+// Farbschema gehört zum Gerät, nicht zum Abend: eigener Schlüssel, kommt nicht in den Export
+function schema(name){document.documentElement.dataset.schema=name;document.querySelector('meta[name="theme-color"]').content=farbe('--kopf')}
+try{schema(localStorage.getItem(SCHEMA)==='kreidetafel'?'kreidetafel':'bierdeckel')}catch(e){schema('bierdeckel')}
 const DATEN=['datum','datumFest','erstellt','people','gaeste','present','deckel','ev','runde','runden','drinks','fb','essen','closed','los'];
 let losEnde=null,speicherFehler=false,defekt=false,wl=null,lage='',sperre=0,selT=null;
 // Clubregel: Bei diesen Vergehen zahlt der Werfer nicht, sondern alle anderen Anwesenden je einen Strich
@@ -425,17 +447,21 @@ function render(){
     if(g)g.focus();else if(t.length)t[t.length-1].focus({preventScroll:true});S.fokus=false}
   const jetzt={};S.people.forEach(p=>{jetzt[p]=[striche(p),summe(p)]});
   if(vorher)S.people.forEach(p=>{const a=vorher[p],b=jetzt[p];if(!a||(a[0]===b[0]&&a[1]===b[1]))return;const kc=$('.kachel[data-p="'+CSS.escape(p)+'"]');if(!kc)return;
-    const kb=kc.querySelector('.kb');if(kb&&b[1]>a[1])kb.animate([{color:'#ff4a5c'},{color:'#f3eeea'}],{duration:1400,easing:'ease-in'});
+    const kb=kc.querySelector('.kb');if(kb&&b[1]>a[1])kb.animate([{color:farbe('--rot')},{color:farbe('--text')}],{duration:1400,easing:'ease-in'});
   });
   vorher=jetzt;
   if(blitz){const sel='[data-p="'+CSS.escape(blitz.p)+'"]',z=$('.z'+sel+'[data-k="'+CSS.escape(blitz.k)+'"]');blitz=null;
-    if(z)[z,z.closest('tr').firstElementChild,$('.kopfbtn'+sel)].forEach(el=>el&&el.animate([{backgroundColor:'rgba(255,154,167,.4)'},{backgroundColor:'transparent'}],{duration:800,easing:'ease-out'}))}
+    if(z)[z,z.closest('tr').firstElementChild,$('.kopfbtn'+sel)].forEach(el=>el&&el.animate([{backgroundColor:farbe('--rot')+'66'},{backgroundColor:'transparent'}],{duration:800,easing:'ease-out'}))}
   S.neu=null;
   if(histOk&&ebene&&!hist){try{history.pushState({kcsb:1},'');hist=1}catch(e){histOk=false}}
 }
 function kopf(){return '<header class="kopf"><div class="marke"><img class="logo" src="kcsb_logo.svg" alt="KC Spritney Biers"><span>Kegelabend '+tag(S.datum)+'</span></div>'+(S.fb?'<span class="pill fb">Fußball läuft</span>':'')+(quer.matches?
   '<div class="seg2">'+[['zettel','Zettel'],['kacheln','Kacheln']].map(([v,l])=>'<button data-a="tview" data-v="'+v+'" aria-pressed="'+(S.tview===v)+'">'+l+'</button>').join('')+'</div>'+
-  (S.closed?'':'<button class="btn '+(S.korr?'an':'ghost')+'" data-a="korr" aria-pressed="'+S.korr+'">Korrigieren</button>'):'')+'<button class="btn ghost" data-a="menu">Menü</button></header>'}
+  (S.closed?'':'<button class="btn '+(S.korr?'an':'ghost')+'" data-a="korr" aria-pressed="'+S.korr+'">Korrigieren</button>'):'')+schemaKnopf()+'<button class="btn ghost" data-a="menu">Menü</button></header>'}
+// Hell/Dunkel im Kopf, damit es in jeder Ansicht erreichbar ist; das Symbol zeigt, wohin umgeschaltet wird
+function schemaKnopf(){const dunkel=document.documentElement.dataset.schema==='kreidetafel';
+  return '<button class="btn ghost ikon" data-a="schema" aria-label="Dunkle Farben" aria-pressed="'+dunkel+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'+
+    (dunkel?'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>':'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>')+'</svg></button>'}
 function banner(){return (speicherFehler?'<div class="banner fehler" role="alert"><span><b>Speichern fehlgeschlagen</b><small>Einträge gehen beim Schließen der App verloren, vermutlich ist der Gerätespeicher voll. Bitte zusätzlich auf Papier notieren.</small></span></div>':'')+
   (defekt?'<div class="banner fehler" role="alert"><span><b>Gespeicherter Abend nicht lesbar</b><small>Er ist auf diesem Gerät gesichert, seine Einträge fehlen hier aber. Bitte auf Papier nachtragen.</small></span></div>':'')+(S.closed?'<div class="banner" role="status"><span><b>Abend abgeschlossen</b><small>Änderungen sind gesperrt.</small></span><button class="btn an" data-a="ergebnis">Ergebnis</button><button class="lnk" data-a="auf">Wieder öffnen</button></div>':'')}
 function nav(){
@@ -518,7 +544,7 @@ function losShow(txt){
     const t=tr.getBoundingClientRect(),ox=t.left+t.width/2,oy=t.top+t.height/2+108,ganz=LOS_FLUG+160+400,zu='circle(12px at 50% 50%)';
     flug.forEach((f,i)=>{
       const fall=f.firstElementChild,n=fall.querySelector('.lname'),b=n.getBoundingClientRect(),cs=getComputedStyle(n),los=LOS_FALL[i];
-      const kugel={clipPath:zu,backgroundColor:f.dataset.c||'#c8102e',color:'transparent'};
+      const kugel={clipPath:zu,backgroundColor:f.dataset.c||farbe('--rot'),color:'transparent'};
       f.animate([{transform:'translateX('+(ox-b.left-b.width/2)+'px)'},{transform:'none'}],{duration:LOS_FLUG,delay:los,easing:'cubic-bezier(.45,0,.55,1)',fill:'backwards'});
       fall.animate([{transform:'translateY('+(oy-b.top-b.height/2)+'px)'},{transform:'none'}],{duration:LOS_FLUG,delay:los,easing:'cubic-bezier(.35,0,.85,.55)',fill:'backwards'});
       // beim Zurückfedern nimmt die Kugel die Farbe des Namens an, dann öffnet sie sich wie eine Blende (72 % = halbe Diagonale)
@@ -770,6 +796,16 @@ const JA={
 const A={
   view:d=>{S.view=d.v},
   menu:()=>oeffneOv({k:'menu'}),
+  schema:()=>{const v=document.documentElement.dataset.schema==='kreidetafel'?'bierdeckel':'kreidetafel',k=$('[data-a="schema"]');
+    const wechsel=()=>{schema(v);try{localStorage.setItem(SCHEMA,v)}catch(e){}render()};
+    const dreh=()=>{const i=$('[data-a="schema"] svg');if(i)i.animate([{transform:'rotate(-120deg) scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.34,1.56,.64,1)'})};
+    if(ruhig.matches||!k){wechsel();return 'nr'}
+    if(!document.startViewTransition){wechsel();dreh();return 'nr'}
+    // neue Farben breiten sich als Kreis vom Knopf aus (View Transitions), das Symbol dreht sich hinein
+    const b=k.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(wechsel).ready.then(()=>{dreh();
+      document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+rad+'px at '+x+'px '+y+'px)']},{duration:560,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{});
+    return 'nr'},
   ovzu:()=>{S.ov=null},
   zu:()=>{S.sheet=null;S.sticky=false;S.letzte=null},
   person:d=>oeffneSheet(d.p,false),
@@ -927,6 +963,7 @@ document.addEventListener('contextmenu',ev=>{if(ev.target.closest('.kachel'))ev.
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&(S.ov||S.sheet)){schliesseOben();render()}});
 window.addEventListener('popstate',()=>{if(!hist)return;hist=0;if(S.ov||S.sheet){schliesseOben();render()}});
 
+document.addEventListener('touchstart',()=>{},{passive:true}); // sonst zeigt Safari auf iPad und iPhone :active nicht
 document.addEventListener('visibilitychange',()=>{if(S)wach()});
 document.addEventListener('change',ev=>{if(ev.target.id==='datum'&&ev.target.value){S.datum=ev.target.value;S.datumFest=true;render()}});
 // Tablet quer: Zettel-Matrix oder Kacheln mit Schnaps-Leiste; sonst Handy-Ansicht

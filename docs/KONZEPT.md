@@ -141,7 +141,7 @@ Zwei Ansichten, umschaltbar im Kopf; beide gefallen, welche bleibt, ist offen. U
 - **Zettel:** Matrix wie der Papierzettel, ein Tipp in eine Zelle setzt einen Strich. Zeilen für Vergehen, versch. Geldbeträge, Fußball (Sieg, Tor, Vorlage) und Essen; Summenzeile unten fest.
 - **Kacheln:** links die Personen, rechts alle Vergehen als große Tasten, gruppiert wie im Personenblatt (häufige zuerst, dann „Weitere Vergehen“, zuletzt „Sonst über Spielende“). Person und Vergehen in beliebiger Reihenfolge antippen; eine halbe Auswahl verfällt nach 8 Sekunden oder beim nächsten anderen Tipp.
 - **Rechte Leiste:** Schnaps mit drei Feldern. Bei der ersten 5 stehen dort Getränke-Tasten mit „+ Anderes“, danach die Namen für Zahler und Trinker. Darunter die fertigen Runden und unten „Spielende“.
-- **Korrigieren:** Taste im Kopf. Der nächste Tipp auf eine Zelle oder ein Vergehen entfernt dort einen Strich, danach schaltet sich der Modus ab.
+- **Korrigieren:** Taste im Kopf. Der nächste Tipp auf eine Zelle oder ein Vergehen entfernt dort einen Strich, danach schaltet sich der Modus ab. Solange er an ist, rahmt ein roter Rand Matrix oder Kacheln, oben steht eine Leiste mit „Abbrechen“. Der Toast hat am Tablet einen festen Platz in der Leiste über „Spielende“ und verdeckt keine Zelle.
 
 ## Daten und Stammdaten
 

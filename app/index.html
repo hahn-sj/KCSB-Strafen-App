@@ -179,6 +179,7 @@ p{margin:0}
 .haken[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--tinte)}
 .haken:disabled{border-color:transparent}
 .zeile .haken{align-self:stretch}
+.hilfe{margin:0}.hilfe dt{font-weight:700;margin-top:14px}.hilfe dt:first-child{margin-top:0}.hilfe dd{margin:2px 0 0;color:var(--leise)}
 .dkopf{width:52px;margin:0 0 4px auto;text-align:center;font-size:14px;line-height:1.1;font-weight:600;color:var(--leise)}
 .offen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--flaeche);border:1px solid var(--kachel-rand);border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:8px}
 .offen span{font-weight:600}
@@ -231,7 +232,7 @@ details[open] summary::before{transform:rotate(45deg)}
 
 .pruef{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .pruef li{background:var(--flaeche2);border-radius:10px;padding:6px 6px 6px 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px}
-.pruef li.warn{font-weight:600}
+.pruef li.warn{font-weight:600;background:var(--warn)}
 .pruef li.ok{background:var(--gruen-tief)}
 .pruef .btn{flex:none}
 .betrag{font-family:var(--anzeige);font-size:44px;font-variant-numeric:tabular-nums;line-height:1.05}
@@ -295,8 +296,13 @@ details[open] summary::before{transform:rotate(45deg)}
 
 /* Tablet quer */
 .quer{flex:1;display:flex;min-height:0;position:relative}
-.quer>.toast{left:16px;right:336px;bottom:16px;max-width:600px;margin:0 auto}
+/* fester Platz, damit der Toast nie Zellen verdeckt und die Leiste beim Erscheinen nicht springt */
+.rail .meldung{flex:none;min-height:76px;padding:8px 12px 0;border-top:1px solid var(--linie)}
+.rail .meldung .toast{position:static}
 .quer .main{min-width:0}
+.main.korr .zwrap,.main.korr .tk{outline:3px solid var(--rot);outline-offset:2px;border-radius:12px}
+.main.korr .z:active,.main.korr .vt:active,.main.korr .kachel:active{background:var(--warn)}
+.korr-hin{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--warn);border-radius:10px;padding:4px 4px 4px 12px;margin-bottom:10px;font-weight:600}
 .rail{width:320px;flex:none;display:flex;flex-direction:column;border-left:1px solid var(--linie);background:var(--flaeche)}
 .rail-in{flex:1;overflow-y:auto;padding:0 16px 16px;min-height:0}
 .rail .akt{background:var(--flaeche)}
@@ -482,7 +488,7 @@ function render(){
   const ebene=!!(S.sheet||S.ov),inert=ebene?' inert':'',q=quer.matches,vkey=q?'q'+S.tview:S.view;
   const views={strafen:vStrafen,schnaps:vSchnaps,zettel:vZettel},toastH=S.toast&&!ebene?toastHtml():'';
   app.innerHTML='<div class="vorne"'+inert+' style="display:contents">'+kopf()+banner()+(q?
-    '<div class="quer">'+toastH+'<main class="main'+(S.tview==='zettel'?' fix':'')+'">'+(S.tview==='zettel'?vZettel(!S.closed):vKacheln())+'</main><aside class="rail"><div class="rail-in">'+rail()+'</div><div class="dock">'+(S.closed?'':aktionen())+'</div></aside></div>':
+    '<div class="quer"><main class="main'+(S.tview==='zettel'?' fix':'')+(S.korr?' korr':'')+'">'+(S.tview==='zettel'?vZettel(!S.closed):vKacheln())+'</main><aside class="rail"><div class="rail-in">'+rail()+'</div><div class="meldung">'+toastH+'</div><div class="dock">'+(S.closed?'':aktionen())+'</div></aside></div>':
     '<main class="main'+(S.view==='zettel'?' fix':'')+'">'+views[S.view]()+'</main><div class="dock">'+toastH+(S.view==='strafen'&&!S.closed?aktionen():'')+nav()+'</div>')+
     '</div>'+(S.sheet?blatt():'')+(S.ov?overlay():'');
   if(altV===vkey){const m2=$('.main');if(m2)m2.scrollTop=pos.m;const z2=$('.zwrap');if(z2){z2.scrollTop=pos.zt;z2.scrollLeft=pos.zl}const r2=$('.rail-in');if(r2)r2.scrollTop=pos.r}
@@ -611,7 +617,7 @@ function rundenListe(){
   let h='<h3>Fertige Runden</h3>';
   if(!fertig.length)return h+'<p class="leer-s">Noch keine fertige Runde. Drei Fünfen ergeben eine Runde.</p>';
   if(offen.length>1&&!S.closed)h+='<div class="offen"><span>Offen: '+esc(zaehlen(offen.map(r=>r.drink||'ohne Getränk')).map(([d,k])=>k+'× '+d).join(', '))+'</span><button class="btn" data-a="allebestellt">Alle bestellt</button></div>';
-  h+='<div class="liste">'+fertig.map(x=>'<div class="rz'+(x.bestellt?' best':'')+'"><button class="vz" data-a="runde" data-id="'+x.id+'"'+(S.closed?' disabled':'')+'><span><b>'+esc(x.drink||'Getränk nachtragen')+'</b><br><span class="pr">'+esc(x.zahlt)+' zahlt · '+esc(x.trinkt)+' trinkt'+(x.bestellt?' · bestellt':'')+'</span></span><span class="pr">'+x.t+'</span></button>'+
+  h+='<p class="dkopf" aria-hidden="true">bestellt</p><div class="liste">'+fertig.map(x=>'<div class="rz'+(x.bestellt?' best':'')+'"><button class="vz" data-a="runde" data-id="'+x.id+'"'+(S.closed?' disabled':'')+'><span><b>'+esc(x.drink||'Getränk nachtragen')+'</b><br><span class="pr">'+esc(x.zahlt)+' zahlt · '+esc(x.trinkt)+' trinkt'+(x.bestellt?' · bestellt':'')+'</span></span><span class="pr">'+x.t+'</span></button>'+
     '<button class="haken" data-a="bestellt" data-id="'+x.id+'" aria-pressed="'+!!x.bestellt+'" aria-label="'+esc((x.drink||'Runde')+' von '+x.t)+' bestellt"'+(S.closed?' disabled':'')+'>'+(x.bestellt?HAKEN:'')+'</button></div>').join('')+'</div>';
   return h+(S.closed||S.runden.some(r=>r.bestellt)?'':'<p class="hinweis">Haken heißt bestellt; die Runde bleibt für die Abrechnung erhalten. Runde antippen, um das Getränk zu ändern oder sie zu löschen.</p>');
 }
@@ -631,17 +637,18 @@ function vZettel(t){
   h+=row('versch. Geldbeträge','',ps.map(p=>{const s=L.filter(e=>e.p===p&&e.type==='sonder').reduce((a,e)=>a+e.c,0);return zelle(p,'sonder',s?eur(s):'')}),'klar');
   h+=SPIEL.map(zr).join('')+[['sieg','Fußball: Sieg'],...(oben?[]:TV)].map(x=>fb(x,'')).join('');
   h+=row('Essen','',ps.map(p=>zelle(p,'essen',esc(S.essen[p]||''))),'klar');
-  const hin=t&&S.korr?'Korrigieren: Der nächste Tipp entfernt dort einen Eintrag.':S.ev.length?'':!t?'Namen antippen zum Nachschauen. Seitlich wischen für weitere Personen.':'Tipp in eine Zelle setzt einen Strich. Namen antippen für die Einzelansicht.';
-  return h+'</tbody></table></div>'+(hin?'<p class="hinweis'+(S.korr?' rosatext':'')+'">'+hin+'</p>':'');
+  const hin=t&&S.korr?'':S.ev.length?'':!t?'Namen antippen zum Nachschauen. Seitlich wischen für weitere Personen.':'Tipp in eine Zelle setzt einen Strich. Namen antippen für die Einzelansicht.';
+  return (t?korrHin('Der nächste Tipp in eine Zelle entfernt dort einen Eintrag.'):'')+h+'</tbody></table></div>'+(hin?'<p class="hinweis">'+hin+'</p>':'');
 }
+const korrHin=t=>S.korr?'<div class="korr-hin" role="status"><span>Korrigieren: '+t+'</span><button class="btn ghost" data-a="korr">Abbrechen</button></div>':'';
 function vKacheln(){
   const P=S.selP,n=k=>P?live().filter(e=>e.p===P&&passt(k,e)).length:0;
   const vt=(k,pr,cls)=>'<button class="vt'+(cls||'')+(S.selV===k?' an':'')+'" data-a="selv" data-k="'+esc(k)+'" aria-pressed="'+(S.selV===k)+'"><span>'+esc(titel(k))+'</span><span class="pr">'+pr+(n(k)?' · '+n(k)+'×':'')+'</span></button>';
-  return '<div class="tk"><section><h3>Person</h3><div class="pg">'+anwesend().map(p=>'<button class="kachel'+(P===p?' an':'')+'" data-a="selp" data-p="'+esc(p)+'" aria-pressed="'+(P===p)+'" aria-label="'+kachelName(p)+'">'+kachelInhalt(p)+'</button>').join('')+
+  return korrHin('Person und Vergehen antippen, dort wird ein Eintrag entfernt.')+'<div class="tk"><section><h3>Person</h3><div class="pg">'+anwesend().map(p=>'<button class="kachel'+(P===p?' an':'')+'" data-a="selp" data-p="'+esc(p)+'" aria-pressed="'+(P===p)+'" aria-label="'+kachelName(p)+'">'+kachelInhalt(p)+'</button>').join('')+
     '</div></section><section><h3>'+(P?'Vergehen für '+esc(P):S.selV?'Jetzt Person wählen':'Vergehen')+'</h3><div class="vg">'+(S.fb?vt('tor','Fußball',' gruen')+vt('vorlage','Fußball',' gruen'):'')+HAEUFIG.map(v=>vt(v,prText(v))).join('')+'</div>'+
     '<h3>Weitere Vergehen</h3><div class="vg">'+WEITERE.map(v=>vt(v,prText(v))).join('')+vt('sonder','frei')+vt('essen',P&&S.essen[P]?esc(S.essen[P]):'Freitext')+'</div>'+
     '<h3>Sonst über Spielende</h3><div class="vg">'+SPIEL.map(v=>vt(v,prText(v))).join('')+'</div></section></div>'+
-    (S.korr?'<p class="hinweis rosatext">Korrigieren: Person und Vergehen antippen, dort wird ein Eintrag entfernt.</p>':S.ev.length?'':'<p class="hinweis">Person und Vergehen antippen, Reihenfolge egal.</p>');
+    (S.korr?'':S.ev.length?'':'<p class="hinweis">Person und Vergehen antippen, Reihenfolge egal.</p>');
 }
 const titel=k=>({sonder:'versch. Geldbeträge',tor:'Tor',vorlage:'Vorlage',essen:'Essen'}[k]||k);
 const passt=(k,e)=>k==='sonder'?e.type==='sonder':k==='tor'||k==='vorlage'?e.type===k:e.type==='strich'&&e.v===k;
@@ -695,7 +702,7 @@ function overlay(){
     const items=S.closed?
       '<button class="vz" data-a="ergebnis"><span>Ergebnis und Export</span></button><button class="vz" data-a="auf"><span>Abend wieder öffnen</span></button>':
       '<button class="vz" data-a="start"><span>Anwesenheit und Gäste</span><span class="pr">'+ps.length+' da</span></button><button class="vz" data-a="essen"><span>Essen</span><span class="pr">'+mitEssen+' von '+ps.length+'</span></button><button class="vz" data-a="ab"><span>Abend abschließen</span></button>';
-    const fa=archiv().length,alt='<button class="vz" data-a="archiv"><span>Frühere Abende</span><span class="pr">'+fa+'</span></button>';
+    const fa=archiv().length,alt='<button class="vz" data-a="archiv"><span>Frühere Abende</span><span class="pr">'+fa+'</span></button><button class="vz" data-a="hilfe"><span>Kurzanleitung</span></button>';
     const tab=!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone;
     return rahmen('Menü',(tab?'<p class="hinweis-f" style="margin:0 0 12px">Im Browser-Tab kann das Gerät gespeicherte Abende nach Wochen ohne Nutzung löschen. Über „Teilen“ → „Zum Home-Bildschirm“ installieren.</p>':'')+'<div class="liste">'+items+alt+'</div><div class="gefahr"><button class="vz" data-a="neu"><span class="rosatext">Neuen Abend beginnen</span><span class="pr">'+(S.closed?'dieser bleibt gespeichert':'verwirft diesen Abend')+'</span></button></div>','<button class="btn breit" data-a="ovzu">Schließen</button>');
   }
@@ -769,6 +776,17 @@ function overlay(){
     h+='</ul><h3>Strafen pro Person</h3><table class="summen">'+ps.map(p=>'<tr><td>'+esc(p)+'</td><td>'+eur(summe(p))+'</td></tr>').join('')+'<tr class="ges"><td>Gesamt</td><td>'+eur(ges)+'</td></tr></table>';
     const luecken=fehlt.length||ohne||nb||S.fb||weg.length;
     return rahmen('Abend abschließen',h,'<div class="zwei weit-r"><button class="btn ghost" data-a="ovzu">Abbrechen</button><button class="btn rot" data-a="abok">'+(luecken?'Trotzdem abschließen':'Abschließen')+'</button></div>');
+  }
+  if(o.k==='hilfe'){
+    const P=[['Strich','Person antippen, dann Vergehen. Ab 5,00 € kommt eine Rückfrage.'],
+      ['Mehrere Striche','Person lang drücken oder im Blatt „Offen lassen“: Das Blatt bleibt offen, bis du „Schließen“ tippst.'],
+      ['Falsch gebucht','Gleich danach „Rückgängig“ im Hinweis. Später im Blatt der Person beim Eintrag auf Minus tippen.'],
+      ['Alle 9, Kranz Hand','Den Werfer antippen, er zahlt nicht; alle anderen bekommen einen Strich. Entfernen nimmt immer die ganze Buchung.'],
+      ['5er-Schnaps','Erste 5: Getränk wählen. Zweite 5: wer zahlt. Dritte 5: wer trinkt. Fertige Runden unter Schnaps abhaken, wenn bestellt.'],
+      ['Spielende','Verlierer wählen; beim Fußball bekommen alle anderen einen Sieg, abwählbar.'],
+      ['Tablet quer','Tipp in eine Zelle setzt einen Strich. „Korrigieren“, dann Zelle: dort wird ein Eintrag entfernt.'],
+      ['Ende','Menü → Abend abschließen. Vom Code ein Bildschirmfoto machen und in Originalgröße an den eigenen Rechner mailen, dann in der Kasse hochladen.']];
+    return rahmen('Kurzanleitung','<dl class="hilfe">'+P.map(([t,x])=>'<dt>'+t+'</dt><dd>'+x+'</dd>').join('')+'</dl>','<button class="btn breit" data-a="menu">Zurück</button>');
   }
   if(o.k==='archiv'){
     const a=archiv().map((x,i)=>[i,stand(x)]).reverse();
@@ -963,6 +981,7 @@ const A={
   abok:()=>{S.closed=true;S.fb=false;S.sheet=null;S.sticky=false;S.letzte=null;S.runde={drink:'',zahlt:null};S.erstellt=stempel();zeigeErgebnis()},
   ergebnis:()=>zeigeErgebnis(),
   archiv:()=>oeffneOv({k:'archiv'}),
+  hilfe:()=>oeffneOv({k:'hilfe'}),
   alt:d=>{const i=+d.i,x=archiv()[i];if(!x)return;oeffneOv({k:'alt',i,code:null});const s=stand(x);if(!s.closed)return;
     const hier=()=>S.ov&&S.ov.k==='alt'&&S.ov.i===i;
     machCode(s).then(c=>{if(hier())S.ov.code=c},()=>{if(hier())S.ov.code=''}).then(render)},

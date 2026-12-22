@@ -173,3 +173,13 @@ Anlass: dritte Impeccable-Kritik (F2) und eine Analyse des Ablaufs. Nach Ablauf 
 - **Sichtbar:** Im Blatt des Werfers steht „Alle 9 geworfen · 11 andere“. In der Matrix zeigt die angetippte Zelle kurz „geworfen“, die ganze Zeile leuchtet auf.
 - **Randfall:** Ist außer dem Werfer niemand da, wird nichts gebucht, mit Hinweis.
 - Die Regel selbst (Werfer zahlt nicht, keine Rückfrage beim Buchen) bleibt unverändert.
+
+## Dritte Design-Kritik (22.12.2026)
+
+Impeccable-Kritik: 30 von 40, 1 P1 und 6 P2. Umgesetzt wurden F1–F4, F6 und F7; F5 (+5 in die Aktionsleiste) bleibt bewusst offen, der Streifen bleibt oben. F2 steht im Abschnitt „Alle 9 und Kranz Hand als eine Buchung“.
+
+- **Toast am Tablet** hat einen festen Platz in der Leiste über „Spielende“. Er verdeckt keine Zelle mehr, sonst traf der nächste Zellentipp „Rückgängig“ statt eines Strichs.
+- **Korrigieren am Tablet:** roter Rahmen um Matrix oder Kacheln und oben eine Leiste mit „Abbrechen“.
+- **Lückenprüfung:** Warnungen auf getönter Fläche, reine Hinweise bleiben ruhig.
+- **Kurzanleitung** im Menü: Strich, mehrere Striche, Korrigieren, Alle 9, 5er-Schnaps, Spielende, Tablet, Ende. Für Vertretungen, denen die Einweisungstexte nach dem ersten Eintrag fehlen.
+- **„bestellt“** steht als Spaltenkopf über den Haken der fertigen Runden.

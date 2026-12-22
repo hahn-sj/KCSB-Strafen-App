@@ -340,7 +340,7 @@ const prText=v=>eur(preis[v])+(ANDERE_ZAHLEN.includes(v)?' · alle anderen':'');
 const HAKEN='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MINUS='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.5 10h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const WUERFEL='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8" cy="8" r="1.6"/><circle cx="16" cy="8" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></g></svg>';
-let blitz=null,vorher=null;
+let blitz=null,vorher=null,toastVorher=null,schnapsVorher=null,rundeT=null;
 const GARFIELD='Garfield',ruhig=matchMedia('(prefers-reduced-motion: reduce)');
 // Ziehung, Zeiten in ms: Kugel 1 und 2 fallen, Flug bis zur Landung, Trommel läuft aus, danach „Team bestätigen“
 const LOS_FALL=[1500,3300],LOS_FLUG=560,LOS_DREH=4400,LOS_MS=4600,AUS='cubic-bezier(.16,1,.3,1)';
@@ -399,7 +399,7 @@ const kachelName=p=>esc(p+': '+eur(summe(p)));
 function name(e){return {strich:e.v,sonder:'Geldbetrag '+eur(e.c),tor:'Tor',vorlage:'Vorlage',sieg:'Fußball-Sieg'}[e.type]}
 function vib(x){try{if(navigator.vibrate)navigator.vibrate(x)}catch(e){}}
 function ansage(t){const l=$('#live');if(!l)return;l.textContent='';setTimeout(()=>{l.textContent=t},30)}
-function toast(txt,undo){S.toast={txt,undo:undo||null};ansage(txt);clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;const el=$('.toast');if(el)el.remove()},5000)}
+function toast(txt,undo){S.toast={txt,undo:undo||null};ansage(txt);clearTimeout(tt);tt=setTimeout(()=>{S.toast=null;const el=$('.toast');if(el)el.animate([{opacity:1},{opacity:0,transform:ruhig.matches?'none':'translateY(6px)'}],{duration:160,easing:'ease-in'}).finished.then(()=>el.remove(),()=>{})},5000)}
 function rueck(ops){(ops||[]).forEach(u=>{
   if(u.typ==='del')u.ids.forEach(id=>{const e=S.ev.find(x=>x.id===id);if(e)e.del=true});
   if(u.typ==='undel')u.ids.forEach(id=>{const e=S.ev.find(x=>x.id===id);if(e)e.del=false});
@@ -423,6 +423,43 @@ function buche(p,v){
 function auswahlFrist(){clearTimeout(selT);selT=setTimeout(()=>{if(S.selP||S.selV){S.selP=S.selV=null;render()}},8000)}
 function ziel(z){return z==='aktuell'?S.runde:S.runden.find(r=>r.id===+z)}
 
+// Bewegung nach dem Neuaufbau: nur Rückmeldung und Zustand, nichts davon hält einen Tipp auf
+const TABS=['strafen','schnaps','zettel','qzettel','qkacheln'];
+function abgang(el,schl){
+  // geschlossene Ebene fährt als stilles Abbild nach unten weg; das echte Blatt ist schon weg
+  if(!el&&!schl)return;const app=$('#app');
+  [el,schl].forEach(x=>{if(!x)return;x.classList.remove('rein','zurueck');x.classList.add('abgang');x.inert=true;app.append(x)});
+  const fertig=x=>a=>a.finished.then(()=>x.remove(),()=>x.remove());
+  if(el)fertig(el)(el.animate(ruhig.matches?[{opacity:1},{opacity:0}]:[{transform:el.style.transform||'none'},{transform:'translateY(calc(100% + 56px))'}],{duration:ruhig.matches?120:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+  if(schl)fertig(schl)(schl.animate([{opacity:1},{opacity:0}],{duration:ruhig.matches?120:180,easing:'ease-in',fill:'forwards'}));
+}
+// warte: eine Ebene fährt gerade weg; die Tinte beginnt erst, wenn das Feld zu sehen ist
+function tinte(b,warte){if(!b)return;b.animate(ruhig.matches?[{opacity:0},{opacity:1}]:[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:ruhig.matches?150:300,delay:warte?(ruhig.matches?120:160):0,easing:'cubic-bezier(.25,.8,.35,1)',fill:'backwards'})}
+function bewegung(altV,vkey,blatt,sb,ov,so){
+  abgang(blatt,blatt?sb:null);abgang(ov,ov?so:null);
+  // Seitenwechsel: Inhalt kommt aus der Richtung des angetippten Reiters
+  const m=$('.main');
+  if(altV&&altV!==vkey&&m){const d=Math.sign(TABS.indexOf(vkey)-TABS.indexOf(altV));
+    m.animate([{opacity:.4,transform:ruhig.matches?'none':'translateX('+d*16+'px)'},{opacity:1,transform:'none'}],{duration:180,easing:AUS})}
+  // Toast kommt von unten
+  if(S.toast!==toastVorher){const t=$('.toast');if(S.toast&&t)t.animate([{opacity:0,transform:ruhig.matches?'none':'translateY(12px)'},{opacity:1,transform:'none'}],{duration:200,easing:AUS});toastVorher=S.toast}
+  // Schnaps: jede 5 schreibt ihren Namen wie Tinte ins Feld
+  const r=S.runde,jetzt={d:r.drink,z:r.zahlt,n:S.runden.length},a=schnapsVorher,w=!!(blatt||ov);schnapsVorher=jetzt;
+  if(!a)return;
+  const felder=i=>[...document.querySelectorAll('.sls .sl:nth-child('+(i+1)+') b,.slots .slot:nth-child('+(i+1)+') b')];
+  if(jetzt.n>a.n){
+    const x=S.runden[S.runden.length-1],rz=$('.rz');
+    if(rz)rz.animate([{backgroundColor:farbe('--rot')+'40'},{backgroundColor:'transparent'}],{duration:900,easing:'ease-out'});
+    // Streifen zeigt kurz die fertige Runde, dann ist er wieder leer für die nächste
+    const st=$('.streifen .sls');
+    if(st&&x){clearTimeout(rundeT);const leer=st.innerHTML;
+      st.querySelectorAll('.sl').forEach((sl,i)=>{const b=sl.querySelector('b');sl.classList.remove('dran');b.classList.remove('frei');b.textContent=[x.drink,x.zahlt,x.trinkt][i]||'–'});
+      tinte(st.querySelector('.sl:nth-child(3) b'),w);
+      rundeT=setTimeout(()=>{if(!st.isConnected)return;st.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-in'}).finished.then(()=>{if(!st.isConnected)return;st.innerHTML=leer;st.animate([{opacity:0},{opacity:1}],{duration:160,easing:AUS})},()=>{})},900)}
+    return}
+  if(jetzt.d&&!a.d)felder(0).forEach(b=>tinte(b,w));
+  if(jetzt.z&&!a.z)felder(1).forEach(b=>tinte(b,w));
+}
 function render(){
   // Datum des Abends: der Tag, an dem erfasst wird, nicht der Tag des Zurücksetzens (Kasse prüft den Monat)
   if(!S.closed&&!S.datumFest&&!S.ev.length&&!S.runden.length&&!S.runde.drink)S.datum=heute();
@@ -432,6 +469,7 @@ function render(){
   const app=$('#app'),m=$('.main'),z=$('.zwrap'),ib=$('.blatt .inhalt'),io=$('.ov .inhalt');
   const ri=$('.rail-in'),pos={m:m?m.scrollTop:0,zt:z?z.scrollTop:0,zl:z?z.scrollLeft:0,ib:ib?ib.scrollTop:0,io:io?io.scrollTop:0,r:ri?ri.scrollTop:0};
   const altV=app.dataset.v,altO=app.dataset.o,altS=app.dataset.s,okey=S.ov?S.ov.k+(S.ov.id||''):'';
+  const altBlatt=$('.ebene.blatt:not(.abgang)'),altOv=$('.ebene.ov:not(.abgang)'),altSb=$('.schleier:not(.ov-s):not(.abgang)'),altSo=$('.schleier.ov-s:not(.abgang)');
   const ebene=!!(S.sheet||S.ov),inert=ebene?' inert':'',q=quer.matches,vkey=q?'q'+S.tview:S.view;
   const views={strafen:vStrafen,schnaps:vSchnaps,zettel:vZettel},toastH=S.toast&&!ebene?toastHtml():'';
   app.innerHTML='<div class="vorne"'+inert+' style="display:contents">'+kopf()+banner()+(q?
@@ -442,6 +480,7 @@ function render(){
   if(S.sheet&&altS===S.sheet&&S.neu!=='sheet'){const e=$('.blatt .inhalt');if(e)e.scrollTop=pos.ib}
   if(S.ov&&altO===okey&&S.neu!=='ov'){const e=$('.ov .inhalt');if(e)e.scrollTop=pos.io}
   app.dataset.v=vkey;app.dataset.o=okey;app.dataset.s=S.sheet||'';
+  bewegung(altV,vkey,!S.sheet&&altBlatt,altSb,!S.ov&&altOv,altSo);
   if(S.fokus){const t=document.querySelectorAll('.ebene .titel'),g=S.ov&&S.ov.k==='essenEdit'&&!Object.keys(S.essen).length&&$('#gericht');
     if(g)g.focus();else if(t.length)t[t.length-1].focus({preventScroll:true});S.fokus=false}
   const jetzt={};S.people.forEach(p=>{jetzt[p]=[striche(p),summe(p)]});

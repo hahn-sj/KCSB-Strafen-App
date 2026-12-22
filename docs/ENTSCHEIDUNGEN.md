@@ -153,3 +153,13 @@ Entstanden in einem Chat am Handy, eingespielt als Patch, danach am PC angepasst
 | `--warn` | Warnhinweis | `#4a3a12` | `#f3d3c8` |
 
 Der Name `--rot` blieb aus der Zeit der Clubfarben, damit der Umbau klein bleibt; auf der Kreidetafel ist die Farbe gelb. Kontraste für Text in Chromium mindestens 4,5:1. Ränder (`--kachel-rand`) mindestens 3:1 auf jeder Fläche, auch auf `--flaeche2` und im Kopf; dafür am 22.12.2026 nachgedunkelt bzw. aufgehellt (Bierdeckel `#94805f` → `#867456`, Kreidetafel `#6f8d80` → `#779488`). `--linie` ist reine Gestaltung und braucht das nicht. Offen: Ansicht auf iPad und Pixel bei Kneipenlicht; das rote Logo wirkt auf Tafelgrün etwas fremd.
+
+## Bewegung beim Erfassen (22.12.2026)
+
+Gewählt: Rückmeldung beim Erfassen und der Schnaps-Streifen. Bewusst nicht: ein Hochzählen des Gesamtbetrags am Ende.
+
+- **Grundsatz:** Bewegung kommt nach dem Buchen und hält keinen Tipp auf. Alles mit der Web Animations API, nur `transform`, `opacity` und `clip-path`, keine Bibliothek.
+- **Schließen:** Blatt und Fenster fahren als stilles Abbild in 180 ms nach unten weg (Öffnen 240 ms), der Schleier blendet aus. Das echte Blatt ist da schon weg, Tipps gehen sofort an die Seite darunter.
+- **Toast** kommt in 200 ms von unten und blendet nach 5 s in 160 ms aus. **Seitenwechsel** (Reiter und Zettel/Kacheln): Inhalt in 180 ms aus der Richtung des angetippten Reiters.
+- **Schnaps:** Jede 5 schreibt den Namen in 300 ms von links nach rechts ins Feld. Die dritte 5 zeigt die fertige Runde 0,9 s im Streifen, dann ist er leer; in „Fertige Runden“ leuchtet die neue Zeile kurz im Akzent auf.
+- **Bewegung reduzieren:** keine Verschiebung, nur Überblendungen von 120–200 ms; die fertige Runde wird trotzdem kurz gezeigt, weil sie Information ist.

@@ -158,7 +158,7 @@ Die App führt eigene Stammdaten (`daten/stammdaten.json`) und speichert jeden S
 
 - **Farben:** zwei Schemen, umschaltbar über den Sonne/Mond-Knopf im Kopf. Bierdeckel (hell, Voreinstellung): Pappbeige, Kacheln heller mit Rand, Rot für die Hauptaktion. Kreidetafel (dunkel): Tafelgrün, Gelb als Akzent, Fußball hellblau. Beträge in Textfarbe, Auswahl in Textfarbe gefüllt. Werte in `docs/ENTSCHEIDUNGEN.md`, Abschnitt „Farbschemen“.
 - **Schrift:** Barlow Condensed für Namen und Zahlen in Kacheln, Barlow für Text. Beträge in Tabellenziffern. Keine Schrift unter 14 px.
-- **Bewegung:** Blätter fahren in etwa 0,2 s hoch; bei reduzierter Bewegung ohne Animation. Vibration kurz beim Strich, doppelt bei Sammelbuchung.
+- **Bewegung:** Blätter fahren in etwa 0,2 s hoch und beim Schließen schneller wieder nach unten weg (auch nach dem Wischen). Der Toast kommt von unten, ein Seitenwechsel schiebt den Inhalt kurz aus der Richtung des Reiters herein. Jede 5 schreibt ihren Namen wie Tinte ins Schnapsfeld; die dritte zeigt die fertige Runde kurz im Streifen, in der Liste leuchtet sie auf. Bei reduzierter Bewegung bleiben nur kurze Überblendungen. Vibration kurz beim Strich, doppelt bei Sammelbuchung.
 - **Gerät:** Handy hochkant, Tablet quer; die App erzwingt keine Ausrichtung mehr, weil dasselbe Manifest für beide gilt. Bildschirm bleibt während eines offenen Abends an.
 
 ## Ausbaustufen und offene Entscheidungen
